@@ -7,7 +7,7 @@ topics:
   - slug: paging
     summary: 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証）
   - slug: postgres-features
-    summary: PostgreSQL の便利な機能の一覧
+    summary: PostgreSQL の便利な機能（排他制約・Range型・SKIP LOCKED・Advisory Lock・インデックス・JSONB・RLS・Extension など）
   - slug: postgres-lock
     summary: PostgreSQL のロックの仕組み
   - slug: postgres-mvcc
