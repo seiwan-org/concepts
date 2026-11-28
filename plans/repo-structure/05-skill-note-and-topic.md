@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: implementing-in-progress
+status: implementing-done
 ---
 
 # Step5: 自作スキル — メモ作成（scratch）と解説トピック作成（knowledge）
@@ -69,3 +69,5 @@ status: implementing-in-progress
 
 - Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「触るファイル」「ルール更新ポイント」から AGENTS.md を外し、索引の参照先を分野 `README.md` に変えた（`knowledge/README.md` はトピックを持たない）。
 - Step3 着手前（2026-11-28）: トピック一覧が `topics.yaml` の SSOT になったので、手順4を `topics.yaml` の編集＋`just index` に変えた。
+- Step5 実行（2026-11-28）: スキル名はプランどおりで確定。`references/` の雛形は作らず、手本として `knowledge/db/postgres-mvcc/` を指す形にした（規約は knowledge/AGENTS.md にあり、雛形を置くと二重になるため）。起動時に今日の日付・git の user.name・分野一覧を動的コンテキスト注入で渡す。
+- 試用（2026-11-28）: scratch-note で `scratch/2026-11/postgres-hot-update.md` を作り、knowledge-topic でその内容を `knowledge/db/postgres-mvcc/05-hot-update.md` に昇格させた。試用で見つけた点をスキルに反映（scratch-note: 既存トピックと重なる部分はリンクにする。knowledge-topic: 既存の節を掘り下げる章ならその節から1行リンクを張る、分野一覧の取得を `ls -d knowledge/*/` に修正）。メモ・章ともにユーザー回答で残す。メモは「まだわからないこと」だけにした。

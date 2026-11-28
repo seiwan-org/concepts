@@ -9,7 +9,7 @@ status: implementing-in-progress
 - [x] [02-migrate-content.md](02-migrate-content.md) — maikuma/・sekishiro/ の既存ノートを新構成へ移す
 - [x] [03-lint.md](03-lint.md) — 構成ルールの検査スクリプトと justfile
 - [x] [04-install-skills.md](04-install-skills.md) — 既製スキルの導入と .agents/skills のシンボリックリンク
-- [ ] [05-skill-note-and-topic.md](05-skill-note-and-topic.md) — 自作スキル: メモ作成（scratch）・解説トピック作成（knowledge）
+- [x] [05-skill-note-and-topic.md](05-skill-note-and-topic.md) — 自作スキル: メモ作成（scratch）・解説トピック作成（knowledge）
 - [ ] [06-skill-diagram.md](06-skill-diagram.md) — 自作スキル: 図解（writing-mermaid-diagrams を土台に改造）
 
 # リポジトリ構成の統一とエージェント運用の整備 - 概要
@@ -133,3 +133,4 @@ status: implementing-in-progress
 - Step3 着手前（2026-11-28）: 分野 README のトピック一覧は `knowledge/{分野}/topics.yaml` を SSOT にして `just index` で生成することに決定。「目標の構成」「主要な決定事項」「変更/新規ファイル一覧」を更新。
 - Step3（2026-11-28）: `tools/lint_repo.py`・`tools/build_index.py`・`justfile` を作成。検査項目を少し足した（詳細は 03-lint.md「実行中に判明した変更」）。Step5 のスキルは `just index`・`just lint` を呼ぶ。
 - Step4（2026-11-28）: 未確定事項（imagegen の扱い）を決定し、「主要な決定事項」に追記。3スキル・`.agents/skills` シンボリックリンク・`.gitignore`・README を計画どおり作成。
+- Step5（2026-11-28）: `scratch-note`・`knowledge-topic` を作成し、1件ずつ試用して直した。試用の成果（`scratch/2026-11/postgres-hot-update.md`・`knowledge/db/postgres-mvcc/05-hot-update.md`）は残す。詳細は 05-skill-note-and-topic.md「実行中に判明した変更」。

@@ -19,6 +19,8 @@
 
 | スキル | 用途 | 前提条件 |
 | --- | --- | --- |
+| `scratch-note` | 気になったことを `scratch/` に短期メモとして書く | なし |
+| `knowledge-topic` | 長期の解説トピックを `knowledge/` に作る・書き足す（scratch からの昇格も） | なし |
 | `interactive-learning` | ブラウザで進めるクイズと読み物。学習記録は `~/.interactive-learning/` に保存される | Python 3.11 以上 |
 | `writing-mermaid-diagrams` | Mermaid 図の書き方 | なし（`TAVILY_API_KEY` があれば Web 検索も使う） |
 | `imagegen-cli` | 解説用の画像・アイコンの生成 | `imagegen` CLI と `OPENAI_API_KEY` か `GEMINI_API_KEY`。使う人だけ用意する。無ければこのスキルが使えないだけで、ほかに影響はない |
