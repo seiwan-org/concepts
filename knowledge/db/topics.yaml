@@ -2,6 +2,8 @@
 topics:
   - slug: index
     summary: インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル）
+  - slug: nosql-basics
+    summary: NoSQL の基礎と種類（RDB との違い・CAP・データモデリング・DynamoDB / Cosmos DB への橋渡し）
   - slug: paging
     summary: 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証）
   - slug: postgres-features

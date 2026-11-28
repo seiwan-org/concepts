@@ -7,6 +7,7 @@
 | トピック | 内容 |
 | --- | --- |
 | [index](index/README.md) | インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル） |
+| [nosql-basics](nosql-basics/README.md) | NoSQL の基礎と種類（RDB との違い・CAP・データモデリング・DynamoDB / Cosmos DB への橋渡し） |
 | [paging](paging/README.md) | 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証） |
 | [postgres-features](postgres-features/README.md) | PostgreSQL の便利な機能の一覧 |
 | [postgres-lock](postgres-lock/README.md) | PostgreSQL のロックの仕組み |
