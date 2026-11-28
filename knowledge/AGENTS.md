@@ -64,7 +64,7 @@ updated: 2026-11-28             # 最後に中身を更新した日（YYYY-MM-DD
   ```
 
 - 関連トピックへは相対リンクで張る（例: `../postgres-lock/README.md`）。
-- 画像は `assets/` に置き、相対パスで参照する。
+- 図（Mermaid・画像・`index.html`）の選び方と描き方は [diagram スキル](../.claude/skills/diagram/SKILL.md) に従う。画像は `assets/` に置き、相対パスで参照する。
 
 ## 追記か新規トピックか
 

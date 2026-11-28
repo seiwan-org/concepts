@@ -26,6 +26,7 @@ description: Writes a short-lived study memo under scratch/YYYY-MM/ in this repo
    - 手順1で knowledge に重なる箇所が見つかっていたら、そこへ相対リンクを張り、重ならない部分だけを書く。
    - 調べてわかったことと、まだわからないこと（調べかけの点）を分けて書く。
    - 調べた出典は URL を残す。
+   - 図が要るときは Mermaid だけを使う（diagram スキル）。scratch には画像・HTML を作らない。
    - 一段落ついたら `status: done` にする（ユーザーに確認してからでよい）。
 4. **`just lint` を実行し、エラーを0にする。**
 5. 作ったファイルのパスをユーザーに伝える。

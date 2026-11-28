@@ -1,7 +1,7 @@
 ---
 name: knowledge-topic
 # 規約の正本: knowledge/AGENTS.md（フォルダ構成・frontmatter・本文の書き方・追記か新規か）。このファイルには手順と判断だけを書く
-# 対になるスキル: scratch-note（短期の書き留め）。図が要るときは図解スキル（writing-mermaid-diagrams）
+# 対になるスキル: scratch-note（短期の書き留め）。図が要るときは diagram スキル
 description: Creates or extends a long-lived, systematic explanation topic under knowledge/{分野}/{トピック}/ in this repository — a reference meant to be reread, with a target reader and goal, a README table of contents and numbered chapter files. Use when asked to "解説をまとめて", "knowledge に追加して", "トピックを作って", "この scratch を knowledge にまとめて/昇格して", or to add a chapter to an existing topic. Not for quick jottings or half-finished research; those go to scratch/ via the scratch-note skill.
 ---
 
@@ -38,7 +38,7 @@ description: Creates or extends a long-lived, systematic explanation topic under
 - 新規トピック: `knowledge/{分野}/{トピック}/README.md`（frontmatter は `authors`・`created`・`updated` の3つだけ）と `NN-{slug}.md` を作る。1ファイルで足りるなら README だけでよい。
 - 追記: 次の番号で `NN-{slug}.md` を足し、README の目次と `updated` を更新する。自分が `authors` にいなければ追加する。新しい章が既存の章の節を掘り下げるものなら、その節の末尾から新しい章へ1行リンクを張る。
 - 依頼者が `authors` にいないトピックを大きく書き換えるときは、先に確認する（ルート AGENTS.md「ガードレール」）。
-- 図が要る箇所は図解スキル（writing-mermaid-diagrams）を使う。画像は `assets/` に置く。
+- 図が要る箇所は diagram スキルを使う（形式の選び方・置き場所もそちら）。
 - 調べた事実の出典は本文中に URL で残す。
 
 ### 4. 索引と lint

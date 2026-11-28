@@ -9,6 +9,7 @@
 - `scratch/YYYY-MM/{slug}.md`。`YYYY-MM` は書いた月、`{slug}` は英小文字のケバブケース。
 - 長くなったら `scratch/YYYY-MM/{slug}/` フォルダにして、中に `README.md` を置いてよい。
 - 月フォルダの索引は作らない。
+- 図は Mermaid だけを本文に書く。画像・HTML は作らない（消す前提のため。必要なら knowledge へ昇格してから作る）。描き方は [diagram スキル](../.claude/skills/diagram/SKILL.md)。
 
 ## frontmatter
 

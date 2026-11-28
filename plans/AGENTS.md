@@ -49,3 +49,15 @@
 ## 導入先固有の運用
 
 使えるサブエージェント・スキル、ルールファイルの格納先など、導入先プロジェクト固有の運用はこの節に書き足す。
+
+### このリポジトリで使えるスキル
+
+実体は `.claude/skills/`（`.agents/skills` はそこへのシンボリックリンク）。
+
+| スキル | 用途 |
+| --- | --- |
+| `scratch-note` | 短期の勉強メモを `scratch/YYYY-MM/` に書く |
+| `knowledge-topic` | 長期の解説トピックを `knowledge/{分野}/{トピック}/` に作る・書き足す |
+| `diagram` | 図の形式（Mermaid・画像・`index.html`）を選び、GitHub と VS Code で崩れない Mermaid を書く |
+| `imagegen-cli` | 画像を生成する（課金あり。依頼か了承があるときだけ） |
+| `interactive-learning` | ブラウザで解くクイズ・読み物を作る |

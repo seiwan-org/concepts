@@ -62,6 +62,20 @@ LIMIT 20;
 
 `hot_pct` が低いテーブルは、残りの非 HOT 更新がどちらの条件で外れたかを見ます。
 
+```mermaid
+flowchart TD
+    %% n_tup_upd の内訳を、HOT の2条件のどちらで外れたかに振り分ける
+    upd["UPDATE された行<br>n_tup_upd"] --> samePage{"新版は同じページに<br>入ったか"}
+    samePage -->|"いいえ: n_tup_newpage_upd"| noSpace["条件2で外れた<br>ページの空き不足"]
+    samePage -->|はい| idxCol{"インデックス列を<br>変えたか"}
+    idxCol -->|"いいえ: n_tup_hot_upd"| hot["HOT 更新"]
+    idxCol -->|はい: 残り| idxChange["条件1で外れた<br>インデックス列の更新"]
+    noSpace -.->|対策| ff["fillfactor を下げる"]
+    idxChange -.->|対策| review["インデックスを見直す"]
+    class hot ok
+    classDef ok fill:#cbe9d9,stroke:#176b56
+```
+
 - **`n_tup_newpage_upd` が多い** → 条件2（ページの空き）で外れている。更新の多いテーブルなら `fillfactor` を下げて（例: 90）ページに空きを残すと、HOT が増えやすい。
 - **`n_tup_upd - n_tup_hot_upd - n_tup_newpage_upd` が多い** → 新版は同じページに入ったのに HOT にならなかった。つまり条件1（インデックス列を変えた）で外れている。更新している列にインデックスが本当に必要かを見直す。カバリングインデックスの `INCLUDE` 列も対象になる点に注意（[インデックス: カバリング](../index/02-covering.md)）。
 

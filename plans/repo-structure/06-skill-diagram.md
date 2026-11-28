@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step6: 自作スキル — 図解（writing-mermaid-diagrams を土台に改造）
@@ -62,3 +62,5 @@ status: planning-breakdown
 ## 実行中に判明した変更
 
 - Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「やること」「ルール更新ポイント」からルート `AGENTS.md` を外した。
+- Step6 実行（2026-11-28）: スキル名は `diagram`、scratch は Mermaid だけ（画像・HTML は作らない）とユーザー回答で確定。`scratch/AGENTS.md` にも1行足した。`remove-skills` はフォルダの無いエントリを扱えない（`--force` でも exit 4）ため、gitignore 済みの `.skill-tools/manifest.json` からエントリを直接外した。`lint_repo.py` は変更不要。README.md のスキル一覧と `knowledge-topic`・`scratch-note` の図解スキルへの参照も更新。
+- 試用（2026-11-28）: `knowledge/db/postgres-mvcc/05-hot-update.md` §4 に非 HOT 更新の振り分けフローを1つ描き、mermaid-cli で描画を確認。試用で見つけた点をスキルに反映（ラベル内改行 `<br>` は可、エージェントは mermaid-cli＋手元の Chrome で PNG にして確認する）。
