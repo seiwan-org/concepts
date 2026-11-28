@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-in-progress
 ---
 
 # Step5: 自作スキル — メモ作成（scratch）と解説トピック作成（knowledge）
