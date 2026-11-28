@@ -1,0 +1,62 @@
+---
+type: Plan Step
+status: planning-breakdown
+---
+
+# Step4: 既製スキルの導入と .agents/skills のシンボリックリンク
+
+## やること
+
+- skill-tools で次の3つを `.claude/skills/` へ入れる。
+  - `imagegen-cli` — そのまま使う
+  - `interactive-learning` — そのまま使う
+  - `writing-mermaid-diagrams` — ステップ6で図解スキルに改造する土台
+- `.agents/skills` を `../.claude/skills` へのシンボリックリンクとして作り、コミットする。
+- `.gitignore` に `.skill-tools/` を足す。
+- ルート `AGENTS.md` のスキル一覧と `README.md` に、入れたスキルと前提条件（imagegen の CLI と API キー）を書く。
+
+## 読むべきファイル
+
+### 導入の手順
+
+- skill-tools-cli スキル — `install-skills` の `--dry-run`・配置先・manifest の扱い
+- 各スキルの `SKILL.md` frontmatter の `meta.requires_*` — 前提となる CLI・環境変数
+  - `imagegen-cli`: `imagegen` CLI（`uv tool install --editable tools/llm/imagegen`、AI リポジトリ側で実行）と `OPENAI_API_KEY` か `GEMINI_API_KEY`
+  - `interactive-learning`: Python 3.11 以上のみ
+  - `writing-mermaid-diagrams`: `tav-lit`・`tav-cli` に任意で依存（無くても大半は使える）
+
+### 実行推奨コマンド
+
+- `skill-tools install-skills imagegen-cli interactive-learning writing-mermaid-diagrams --dry-run`
+- `skill-tools config show` — source が `/Users/seiwan/C/AI` の local になっていること
+
+## 触るファイル
+
+- `.claude/skills/imagegen-cli/`・`.claude/skills/interactive-learning/`・`.claude/skills/writing-mermaid-diagrams/`（新規。skill-tools がコピー）
+- `.agents/skills`（新規。シンボリックリンク）
+- `.gitignore`（変更）
+- `AGENTS.md`・`README.md`（変更。スキル一覧）
+
+## 決定事項
+
+- `.skill-tools/manifest.json` はコミットしない（ローカルの絶対パスが入る）。そのため Se4ki6 さん側では `update-skills` が使えず、スキルの更新は seiwan 側で行ってコミットする運用になる。
+- シンボリックリンクは相対パスで張る（`ln -s ../.claude/skills .agents/skills`）。clone 先の場所に依存しないようにする。
+
+### 注意点／落とし穴
+
+- `writing-mermaid-diagrams` はステップ6で書き換えるため、以後 `update-skills` で上書きしない。ステップ6で名前を変え、skill-tools の管理から外す。
+- `imagegen-cli` は課金が発生する。ルート `AGENTS.md` のガードレール（依頼があるときだけ）とそろえる。
+- Windows で clone するとシンボリックリンクがただのテキストファイルになることがある。2人とも Mac なら問題ないが、README に一言書く。
+
+### 着手前にユーザーに確認すること
+
+- imagegen を使えない人がいる場合の扱い（README に「使う人だけ CLI を入れる」と書く想定）
+
+## ルール更新ポイント
+
+- `AGENTS.md`「スキル」節（このステップ）: 3つのスキルを1行ずつ。`writing-mermaid-diagrams` は「ステップ6で置き換え予定」とは書かず、ステップ6の完了時に差し替える。
+
+## 進め方
+
+- **実行主体**: メインエージェント。
+- **TODO化**: 「dry-run 確認 → install」「シンボリックリンクと .gitignore」「AGENTS.md・README 追記」の3項目、1コミット。

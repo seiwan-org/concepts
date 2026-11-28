@@ -13,7 +13,7 @@ status: planning-breakdown
   - `writing-mermaid-diagrams` — ステップ6で図解スキルに改造する土台
 - `.agents/skills` を `../.claude/skills` へのシンボリックリンクとして作り、コミットする。
 - `.gitignore` に `.skill-tools/` を足す。
-- ルート `AGENTS.md` のスキル一覧と `README.md` に、入れたスキルと前提条件（imagegen の CLI と API キー）を書く。
+- `README.md` に、入れたスキルと前提条件（imagegen の CLI と API キー）を書く。ルート `AGENTS.md` にはスキル一覧を置かない（Step1 で決定）。
 
 ## 読むべきファイル
 
@@ -35,7 +35,7 @@ status: planning-breakdown
 - `.claude/skills/imagegen-cli/`・`.claude/skills/interactive-learning/`・`.claude/skills/writing-mermaid-diagrams/`（新規。skill-tools がコピー）
 - `.agents/skills`（新規。シンボリックリンク）
 - `.gitignore`（変更）
-- `AGENTS.md`・`README.md`（変更。スキル一覧）
+- `README.md`（変更。スキルと前提条件）
 
 ## 決定事項
 
@@ -54,9 +54,13 @@ status: planning-breakdown
 
 ## ルール更新ポイント
 
-- `AGENTS.md`「スキル」節（このステップ）: 3つのスキルを1行ずつ。`writing-mermaid-diagrams` は「ステップ6で置き換え予定」とは書かず、ステップ6の完了時に差し替える。
+- なし（ルート `AGENTS.md` にはスキル一覧を置かない。使えるスキルの一覧はステップ6で `plans/AGENTS.md`「導入先固有の運用」にまとめる）。
 
 ## 進め方
 
 - **実行主体**: メインエージェント。
-- **TODO化**: 「dry-run 確認 → install」「シンボリックリンクと .gitignore」「AGENTS.md・README 追記」の3項目、1コミット。
+- **TODO化**: 「dry-run 確認 → install」「シンボリックリンクと .gitignore」「README 追記」の3項目、1コミット。
+
+## 実行中に判明した変更
+
+- Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「やること」「触るファイル」「ルール更新ポイント」から AGENTS.md への追記を外した。

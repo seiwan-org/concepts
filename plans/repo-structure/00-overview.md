@@ -1,11 +1,11 @@
 ---
 type: Plan
-status: planning-breakdown
+status: implementing-in-progress
 ---
 
 ## 実装ステータス
 
-- [ ] [01-root-rules.md](01-root-rules.md) — ルート・knowledge/・scratch/ のルールと索引を作る
+- [x] [01-root-rules.md](01-root-rules.md) — ルート・knowledge/・scratch/ のルールと索引を作る
 - [ ] [02-migrate-content.md](02-migrate-content.md) — maikuma/・sekishiro/ の既存ノートを新構成へ移す
 - [ ] [03-lint.md](03-lint.md) — 構成ルールの検査スクリプトと justfile
 - [ ] [04-install-skills.md](04-install-skills.md) — 既製スキルの導入と .agents/skills のシンボリックリンク
@@ -28,14 +28,14 @@ status: planning-breakdown
 
 ```text
 /
-├── README.md            # 人向けの索引（分野の一覧と、このリポジトリの使い方）
+├── README.md            # 人向けの入口（このリポジトリの使い方）
 ├── AGENTS.md            # 全体ルールの正本（探し方・置き場所の決め方・ガードレール）
 ├── CLAUDE.md            # `@./AGENTS.md` の1行だけ
 ├── justfile             # lint・index などのコマンド
 ├── knowledge/           # 長期の参考書
 │   ├── AGENTS.md        # トピックの書き方（README 目次・番号付きファイル・assets/）
 │   ├── CLAUDE.md
-│   ├── README.md        # 全トピックの索引（1トピック1行）
+│   ├── README.md        # 分野の一覧（トピックは書かない）
 │   └── {分野}/          # db, network, os ... 必要になったら作る
 │       ├── README.md    # この分野のトピック一覧
 │       └── {トピック}/
@@ -70,13 +70,15 @@ status: planning-breakdown
 | 長期は `knowledge/`、短期は `scratch/` とトップフォルダで分ける | フォルダ名を見るだけで、残すものか消すものかがわかる。frontmatter で分けると見た目で区別できない（ユーザー回答） |
 | 人別フォルダをやめ、トピック中心にする。書いた人は `authors` に入れる | 同じトピックが2か所にできるのを防ぎ、探す場所を1つにする（ユーザー回答） |
 | `knowledge/` は 分野/トピック の2段 | トピックが数十件になっても索引を分けて持てる（ユーザー回答） |
+| トピックの一覧は分野の `README.md` だけに置く。`knowledge/README.md` は分野の一覧だけ | 全トピックの表を1か所に持つとすぐ破綻する（Step1 実行中のユーザー指摘） |
 | `scratch/` は `YYYY-MM/` の月フォルダで、手で消す | 仕組みは最小限にする。見直しは月単位で足りる（ユーザー回答） |
 | 画像は各トピックの `assets/`、HTML 図解はトピック直下の `index.html` | トピックごと移動・削除してもリンクが切れない（ユーザー回答） |
 | AGENTS.md は ルート・`knowledge/`・`scratch/` の3か所だけ。分野・トピックには置かない | ルールが散らばると、どれが優先か曖昧になる（learning-template の方針）。分野・トピックには人向けの README だけ置く |
 | `CLAUDE.md` はどの階層でも `@./AGENTS.md` の1行だけ | 正本を1つにする（learning-template の方針） |
 | スキルの実体は `.claude/skills/`、`.agents/skills` はそこへのシンボリックリンク | 管理箇所を1つにしたまま、Codex など他のエージェントからも使えるようにする（ユーザー回答） |
 | 既製スキルは skill-tools で入れ、`.skill-tools/manifest.json` は gitignore する | manifest にローカルの絶対パスが入るため（skill-tools の注意事項） |
-| `plans/` の中身は変更しない。ルートの AGENTS.md から1行で参照する | 導入済みの plans テンプレートの手順どおり |
+| `plans/` の中身は変更しない。ルートの AGENTS.md からは参照しない | ルート AGENTS.md は knowledge/scratch の運用ルールに絞る。プランやスキルの話を混ぜない（Step1 実行中のユーザー指摘） |
+| ルート AGENTS.md にスキル一覧を置かない | 同上。スキルは `.claude/skills/` から自動で見つかる |
 | 昇格（scratch → knowledge）用のスキルは作らない。手順は `scratch/AGENTS.md` に書く | ユーザーが自作スキルの対象に選ばなかった。必要になったら足す |
 
 ## 未確定事項（実行前・実行中に確認する）
@@ -84,7 +86,7 @@ status: planning-breakdown
 - [02] `sekishiro/paging/` の分野を `db` にするか、`system-design` などの別の分野にするか（API 設計・UX も扱っているため）。
 - [02] `maikuma/` 側のファイル名（`postgres-mvcc-basics.md` など）を `NN-{slug}.md` の番号付きにそろえるか。推奨はそろえる（読む順がファイル名でわかり、sekishiro 側とも同じ形になる）。
 - [02] `sekishiro/paging/todo.md`（「ベストプラクティスをまとめたい」というメモ）を `scratch/` に移すか、消すか。
-- [03] `knowledge/README.md` の索引を手で書くか、スクリプトで生成するか。推奨は生成（手で書く一覧は古くなりやすい。knowledge-vault の方針）。
+- [03] 分野 `README.md` のトピック一覧を手で書くか、スクリプトで生成するか。推奨は生成（手で書く一覧は古くなりやすい。knowledge-vault の方針）。
 - [04] `imagegen-cli` は `imagegen` CLI と API キー（OpenAI か Gemini）が必要。Se4ki6 さん側の環境で使えない場合の扱い（README に「使う人だけ導入」と書くか）。
 
 ## 変更/新規ファイル一覧
@@ -103,7 +105,7 @@ status: planning-breakdown
 
 ### 変更
 
-- `README.md`（索引に書き換え）
+- `README.md`（入口に書き換え）
 - `.gitignore`（`.skill-tools/` を追加）
 
 ### 移動（中身はリンク修正のみ）
@@ -113,13 +115,16 @@ status: planning-breakdown
 
 ## ルール更新ポイント
 
-- `AGENTS.md`（ステップ1, 新規）: 全体ルール。探し方・置き場所の決め方・ガードレール・`plans/AGENTS.md` への参照・スキルの一覧。
+- `AGENTS.md`（ステップ1, 新規）: 全体ルール。役割・置き場所の決め方・探し方・書いた後に更新するもの・ガードレール。
 - `knowledge/AGENTS.md`・`scratch/AGENTS.md`（ステップ1, 新規）: それぞれの書き方。ステップ2で実際のノートを移したときに合わない点があれば、その場で直す。
 - `AGENTS.md`（ステップ3）: 「作業の最後に `just lint` を実行する」を追記。
-- `AGENTS.md`（ステップ4〜6）: スキル一覧の節に、入れた・作ったスキルを1行ずつ追記。
 - `plans/AGENTS.md`「導入先固有の運用」節（ステップ6の後）: このリポジトリで使えるスキルを書き足す。
 
 ## 進め方
 
 - **TODO化**: 実装ステップの各項目を1つの TODO にする。1ステップ＝1コミットを目安にする。
 - **確認**: 未確定事項は該当ステップに着手する前にユーザーに聞く。ステップの途中で好みが分かれる判断（文面・命名・粒度）が出たら、その都度聞いてから進める。
+
+## 実行中に判明した変更
+
+- Step1（2026-11-28）: `knowledge/README.md` は分野一覧だけにし、ルート `AGENTS.md` にプラン・スキルの話を置かないことにした。「目標の構成」「主要な決定事項」「ルール更新ポイント」と Step3〜6 を更新。

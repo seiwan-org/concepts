@@ -13,7 +13,7 @@ status: planning-breakdown
   - **置き場所**: 画像は `knowledge/{分野}/{トピック}/assets/`、HTML はトピック直下の `index.html`、Mermaid は本文に直接書く。scratch では画像・HTML を作らない（消す前提のため）かどうかは着手前にユーザーに確認する。
   - **このリポジトリの表示先**: GitHub と VS Code のプレビューで崩れないこと（元のスキルの環境差分の節から、この2つに関係する部分だけ残す）。
 - 不要な部分（Claude Artifacts など、このリポジトリで使わない表示先の説明）を削る。
-- ルート `AGENTS.md`・`knowledge/AGENTS.md` の図解の記述をこのスキルへのリンクに差し替える。`plans/AGENTS.md`「導入先固有の運用」にスキル一覧を書き足す。
+- `knowledge/AGENTS.md` の図解の記述をこのスキルへのリンクに差し替える。`plans/AGENTS.md`「導入先固有の運用」にスキル一覧を書き足す。
 
 ## 読むべきファイル
 
@@ -51,10 +51,14 @@ status: planning-breakdown
 
 ## ルール更新ポイント
 
-- `AGENTS.md`・`knowledge/AGENTS.md`（このステップ）: 図解の使い分けはスキルを正本にし、AGENTS.md からはリンクだけにする。
+- `knowledge/AGENTS.md`（このステップ）: 図解の使い分けはスキルを正本にし、AGENTS.md からはリンクだけにする。
 - `plans/AGENTS.md`「導入先固有の運用」（このステップ）: 使えるスキル（`scratch-note`・`knowledge-topic`・`diagram`・`imagegen-cli`・`interactive-learning`）を一覧にする。
 
 ## 進め方
 
 - **実行主体**: メインエージェント。削る部分・足す部分の案をユーザーに見せてから書き換える。
 - **TODO化**: 「改名と管理外し」「内容の改造」「AGENTS.md の差し替え」の3項目。最後に1つのトピックで Mermaid 図を1つ描いて試す。
+
+## 実行中に判明した変更
+
+- Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「やること」「ルール更新ポイント」からルート `AGENTS.md` を外した。

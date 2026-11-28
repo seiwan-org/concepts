@@ -10,7 +10,7 @@ status: planning-breakdown
 - `tools/lint_repo.py` を作る（Python 標準ライブラリのみ。`uv run tools/lint_repo.py` で動く）。
 - ルートに `justfile` を作り、`just lint` で lint と `plans/lint_plans.py` を両方実行する。
 - ルート `AGENTS.md` に「作業の最後に `just lint` を実行する」を追記する。
-- （索引を生成する場合）`tools/build_index.py` で `knowledge/README.md` と分野 `README.md` のマーカー区間を生成し、`just index` で実行する。lint は生成結果との差分を検査する。
+- （索引を生成する場合）`tools/build_index.py` で分野 `README.md` のマーカー区間を生成し、`just index` で実行する。lint は生成結果との差分を検査する。
 
 ### 検査項目
 
@@ -20,7 +20,7 @@ status: planning-breakdown
 | 分野・トピックの階層に `AGENTS.md`・`CLAUDE.md` が無い | エラー |
 | 各トピックに `README.md` があり、frontmatter に `authors`・`created`・`updated` がある | エラー |
 | トピック内の本文ファイル名が `NN-{slug}.md`（README・index.html・assets/ を除く） | エラー（ステップ2でそろえない判断なら警告） |
-| 全トピックが `knowledge/README.md` と分野 `README.md` に載っている | エラー |
+| 全トピックが分野 `README.md` に載っている。全分野が `knowledge/README.md` に載っている | エラー |
 | Markdown の相対リンクの先が存在する（`knowledge/`・`scratch/`・ルートの md） | エラー |
 | `scratch/` 直下が `YYYY-MM/` だけで、メモに `author`・`date`・`status` がある | エラー |
 | `scratch/` の月フォルダのうち、今月から2か月以上前のもの | 警告（見直しの合図。消すのは人の判断） |
@@ -69,3 +69,7 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。
 - **TODO化**: 「lint 本体」「（生成なら）索引生成」「justfile と AGENTS.md 追記」の2〜3項目。最後に移行済みのノートに対して `just lint` がエラー0で終わることを確認する。
+
+## 実行中に判明した変更
+
+- Step1 実行中（2026-11-28）: `knowledge/README.md` にトピック一覧を持たないことになった。索引の検査・生成の対象を分野 `README.md` に変えた（「やること」「決定事項」の表）。

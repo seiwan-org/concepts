@@ -1,15 +1,15 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step1: ルート・knowledge/・scratch/ のルールと索引を作る
 
 ## やること
 
-- ルートに `AGENTS.md`（正本）・`CLAUDE.md`（`@./AGENTS.md` の1行）を作り、`README.md` を人向けの索引に書き換える。
-- `knowledge/` と `scratch/` に、それぞれ `AGENTS.md`・`CLAUDE.md` を置く。`knowledge/README.md`（全トピック索引）の骨組みも作る。
-- この時点では中身の移動はしない（ステップ2）。索引は空、またはステップ2で入る予定のトピックを仮で書く。
+- ルートに `AGENTS.md`（正本）・`CLAUDE.md`（`@./AGENTS.md` の1行）を作り、`README.md` を人向けの入口に書き換える。
+- `knowledge/` と `scratch/` に、それぞれ `AGENTS.md`・`CLAUDE.md` を置く。`knowledge/README.md`（分野の一覧。トピックは書かない）も作る。
+- この時点では中身の移動はしない（ステップ2）。分野一覧にはステップ2で作る予定の `db` だけを書く。
 
 ### ルート `AGENTS.md` に書く節
 
@@ -17,11 +17,9 @@ status: planning-breakdown
 | --- | --- |
 | このリポジトリの役割 | 長期の参考書（`knowledge/`）と短期メモ（`scratch/`）の2つ。どちらに置くかの判断基準 |
 | 置き場所の決め方 | 「何度も読み返す・体系立てて書く → knowledge」「気になったことの書き留め・調べかけ → scratch」。迷ったら scratch に置き、後で昇格する |
-| 探し方 | まず `knowledge/README.md`（索引）→ 該当分野の `README.md` → トピックの `README.md` の順に辿る。無関係なトピックは開かない。全文検索は `rg` を `knowledge/` と `scratch/` に絞って使う |
-| 書いた後に更新するもの | 索引（`knowledge/README.md`・分野 `README.md`）。ステップ3で `just lint` を追記 |
+| 探し方 | まず `knowledge/README.md`（分野の一覧）→ 該当分野の `README.md` → トピックの `README.md` の順に辿る。無関係なトピックは開かない。全文検索は `rg` を `knowledge/` と `scratch/` に絞って使う |
+| 書いた後に更新するもの | トピックの増減は分野 `README.md`、分野の増減は `knowledge/README.md`。ステップ3で `just lint` を追記 |
 | ガードレール | 他の人が書いたトピックを大きく書き換えるときは先に確認する。`temp/` は参照専用で編集しない。外部サービスへの課金を伴う操作（画像生成など）は依頼があるときだけ |
-| プラン | 「リポジトリの構成や仕組みを変える前のプランは `plans/AGENTS.md` に従う」を1行 |
-| スキル | 使えるスキルの一覧（ステップ4〜6で追記） |
 
 ### `knowledge/AGENTS.md` に書く節
 
@@ -54,7 +52,6 @@ status: planning-breakdown
 
 ### 導入済みのプラン運用
 
-- `plans/README.md`「導入手順」3 — ルート AGENTS.md への参照の足し方
 
 ## 触るファイル
 
@@ -73,7 +70,7 @@ status: planning-breakdown
 ### 注意点／落とし穴
 
 - 文面は好みが出るので、3ファイルの下書きができた時点で一度ユーザーに見せる。
-- 索引に書くトピック名とフォルダ名がずれやすい。ステップ3の lint で検査する前提にする。
+- 分野 README のトピック一覧とフォルダ名がずれやすい。ステップ3の lint で検査する前提にする。
 
 ## ルール更新ポイント
 
@@ -83,3 +80,7 @@ status: planning-breakdown
 
 - **実行主体**: メインエージェント。文面はユーザーとやり取りしながら決める。
 - **TODO化**: 「ルート3ファイル」「knowledge/ 3ファイル」「scratch/ 2ファイル」の3項目。
+
+## 実行中に判明した変更
+
+- ユーザー指摘（2026-11-28）: `knowledge/README.md` は分野一覧だけにし、トピック一覧は分野 `README.md` に置く（全トピックの表はすぐ破綻する）。ルート `AGENTS.md` から「プラン」「スキル」の節を外した。「やること」「ルート AGENTS.md に書く節」「読むべきファイル」「注意点」を更新。ルート `README.md` の分野表も同じ理由で外した。

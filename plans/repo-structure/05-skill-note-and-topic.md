@@ -13,7 +13,7 @@ status: planning-breakdown
 
 - 起動の例: 「〜についてメモして」「〜が気になったので書いておいて」
 - 手順:
-  1. `knowledge/README.md` と `rg` で、同じ話題のトピックがすでにないか確かめる。あれば「knowledge の既存トピックに追記するか、scratch に書くか」をユーザーに聞く。
+  1. 分野の `README.md` と `rg` で、同じ話題のトピックがすでにないか確かめる。あれば「knowledge の既存トピックに追記するか、scratch に書くか」をユーザーに聞く。
   2. `scratch/{今月}/` に `{slug}.md` を作る（frontmatter: `author`・`date`・`status: open`）。
   3. 調べた内容を書く。出典 URL を残す。
   4. `just lint` を実行する。
@@ -22,10 +22,10 @@ status: planning-breakdown
 
 - 起動の例: 「〜の解説をまとめて」「〜を knowledge に追加して」「この scratch を knowledge にまとめて」
 - 手順:
-  1. 置き場所を決める: 既存の分野・トピックを索引から探し、新規か追記かを決める（判断基準は `knowledge/AGENTS.md`）。迷ったらユーザーに聞く。
+  1. 置き場所を決める: 既存の分野・トピックを `knowledge/README.md`（分野一覧）→ 分野 `README.md` の順に探し、新規か追記かを決める（判断基準は `knowledge/AGENTS.md`）。迷ったらユーザーに聞く。
   2. 対象読者とゴールをユーザーと決める。
   3. `README.md`（frontmatter・目次）と `NN-{slug}.md` を書く。図が要る箇所は図解スキル（ステップ6）を使う。
-  4. 索引を更新し（生成方式なら `just index`）、`just lint` を実行する。
+  4. 分野 `README.md` のトピック一覧を更新し（生成方式なら `just index`）、`just lint` を実行する。
   5. scratch から作った場合は、元の scratch ファイルを消してよいかユーザーに聞く。
 
 ## 読むべきファイル
@@ -44,7 +44,6 @@ status: planning-breakdown
 
 - `.claude/skills/scratch-note/SKILL.md`（新規）
 - `.claude/skills/knowledge-topic/SKILL.md`（新規。必要なら `references/` に README の雛形）
-- `AGENTS.md`（変更。スキル一覧に2行追加）
 
 ## 決定事項
 
@@ -59,9 +58,13 @@ status: planning-breakdown
 
 ## ルール更新ポイント
 
-- `AGENTS.md`「スキル」節（このステップ）: 2つのスキルを追加。
+- なし（ルート `AGENTS.md` にはスキル一覧を置かない）。
 
 ## 進め方
 
 - **実行主体**: メインエージェント。SKILL.md の下書きができたらユーザーに見せ、試用してから確定する。
 - **TODO化**: 「scratch-note 作成と試用」「knowledge-topic 作成と試用」の2項目、それぞれ1コミット。
+
+## 実行中に判明した変更
+
+- Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「触るファイル」「ルール更新ポイント」から AGENTS.md を外し、索引の参照先を分野 `README.md` に変えた（`knowledge/README.md` はトピックを持たない）。
