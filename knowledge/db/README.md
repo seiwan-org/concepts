@@ -12,5 +12,6 @@
 | [postgres-features](postgres-features/README.md) | PostgreSQL の便利な機能の一覧 |
 | [postgres-lock](postgres-lock/README.md) | PostgreSQL のロックの仕組み |
 | [postgres-mvcc](postgres-mvcc/README.md) | PostgreSQL の MVCC の仕組み |
+| [postgres-partitioning](postgres-partitioning/README.md) | PostgreSQL のパーティショニング（RANGE / LIST / HASH・プルーニング・制約・ATTACH / DETACH 運用・シャーディングとの違い） |
 | [postgres-privileges](postgres-privileges/README.md) | PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール） |
 <!-- topics:end -->

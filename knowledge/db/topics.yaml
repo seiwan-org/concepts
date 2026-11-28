@@ -12,5 +12,7 @@ topics:
     summary: PostgreSQL のロックの仕組み
   - slug: postgres-mvcc
     summary: PostgreSQL の MVCC の仕組み
+  - slug: postgres-partitioning
+    summary: PostgreSQL のパーティショニング（RANGE / LIST / HASH・プルーニング・制約・ATTACH / DETACH 運用・シャーディングとの違い）
   - slug: postgres-privileges
     summary: PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール）
