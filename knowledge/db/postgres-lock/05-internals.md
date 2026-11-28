@@ -1,9 +1,9 @@
 # 発展: ロックの内部 ― ロックテーブル、fast-path、LWLock
 
-対象: [PostgreSQLのロックの基礎](./postgres-lock-basics.md) を読んだ人
+対象: [PostgreSQLのロックの基礎](./01-basics.md) を読んだ人
 ゴール: `pg_locks` に出てこない「ロック待ち」（`wait_event_type = LWLock`）の正体と、**パーティションやインデックスが多いと高負荷時に急に遅くなる** 理由を説明できるようになる
 
-関連: [ジョブキュー](./postgres-lock-job-queue.md) / [外部キーと暗黙の行ロック](./postgres-lock-foreign-key.md)
+関連: [ジョブキュー](./04-job-queue.md) / [外部キーと暗黙の行ロック](./03-foreign-key.md)
 
 ---
 
@@ -153,7 +153,7 @@ T4: UPDATE t ... WHERE id = 1;  （待ち）
 | `BufferContent` | 個々のバッファページ | 同じページへの集中アクセス（連番主キーの右端ページ、ホットな行） |
 | `WALWrite` / `WALInsert` | WAL の書き込み | コミットが多すぎる、ディスクが遅い |
 | `SubtransSLRU` | サブトランザクション情報 | SAVEPOINT を大量に使う（後述） |
-| `MultiXactMemberSLRU` / `MultiXactOffsetSLRU` | MultiXact 情報 | 同じ行への共有ロック集中（→ [外部キー](./postgres-lock-foreign-key.md) §6） |
+| `MultiXactMemberSLRU` / `MultiXactOffsetSLRU` | MultiXact 情報 | 同じ行への共有ロック集中（→ [外部キー](./03-foreign-key.md) §6） |
 | `XactSLRU` | コミット状態（`pg_xact`） | 古いトランザクションのコミット状態を大量に参照 |
 
 ### サブトランザクションの罠

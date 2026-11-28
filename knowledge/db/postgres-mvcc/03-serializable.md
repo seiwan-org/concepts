@@ -1,9 +1,9 @@
 # 発展: Serializable と異常現象 ― スナップショットだけでは防げないもの
 
-対象: [PostgreSQLのMVCCの基礎](./postgres-mvcc-basics.md) §6 を読んだ人
+対象: [PostgreSQLのMVCCの基礎](./01-basics.md) §6 を読んだ人
 ゴール: Repeatable Read（スナップショット分離）でも起きる **write skew** を説明でき、それを **ロック・制約・Serializable（SSI）** のどれで防ぐべきか選べるようになる
 
-関連: [VACUUMと膨張](./postgres-mvcc-vacuum-bloat.md) / [InnoDB との比較](./postgres-mvcc-vs-innodb.md) / [ロックの基礎](../postgres-lock/postgres-lock-basics.md)
+関連: [VACUUMと膨張](./02-vacuum-bloat.md) / [InnoDB との比較](./04-vs-innodb.md) / [ロックの基礎](../postgres-lock/01-basics.md)
 
 ---
 

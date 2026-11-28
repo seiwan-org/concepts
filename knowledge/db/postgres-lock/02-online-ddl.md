@@ -1,9 +1,9 @@
 # エッジケース: 止めずにスキーマを変える ― オンラインDDL
 
-対象: [PostgreSQLのロックの基礎](./postgres-lock-basics.md) を読んだ人
+対象: [PostgreSQLのロックの基礎](./01-basics.md) を読んだ人
 ゴール: 「この ALTER TABLE は本番で流して大丈夫か？」を、**取るロックの強さ** と **保持する時間（テーブル書き換え・全件スキャンの有無）** の2軸で判断できるようになる
 
-関連: [外部キーと暗黙の行ロック](./postgres-lock-foreign-key.md) / [MVCC: VACUUMと膨張](../postgres-mvcc/postgres-mvcc-vacuum-bloat.md)
+関連: [外部キーと暗黙の行ロック](./03-foreign-key.md) / [MVCC: VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md)
 
 ---
 
@@ -86,7 +86,7 @@ PG11 以降、**揮発性でない（行ごとに値が変わらない）デフ�
 6. 古いカラムを削除           ALTER TABLE t DROP COLUMN id_old;               （一瞬）
 ```
 
-ステップ3のバッチ更新は行ロックしか取らず、こまめに COMMIT すれば他の処理を長く待たせません（ただし大量の古い版が出るので VACUUM が追いつくか見ておく → [VACUUMと膨張](../postgres-mvcc/postgres-mvcc-vacuum-bloat.md)）。
+ステップ3のバッチ更新は行ロックしか取らず、こまめに COMMIT すれば他の処理を長く待たせません（ただし大量の古い版が出るので VACUUM が追いつくか見ておく → [VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md)）。
 
 ### 3.3 `SET NOT NULL`
 
@@ -119,7 +119,7 @@ ALTER TABLE users DROP CONSTRAINT users_email_nn;
 
 `NOT VALID` の時点で **新しく入る行には制約が効きます**。既存行の検証だけを後回しにする、という意味です。
 
-外部キーを普通に `ADD FOREIGN KEY` すると、検証スキャンの間ずっと **親テーブルにも SHARE ROW EXCLUSIVE** がかかり、親への INSERT/UPDATE/DELETE が止まります。子テーブルのマイグレーションなのに親側のサービスが止まる、という事故になりやすいので要注意です（→ [外部キーと暗黙の行ロック](./postgres-lock-foreign-key.md)）。
+外部キーを普通に `ADD FOREIGN KEY` すると、検証スキャンの間ずっと **親テーブルにも SHARE ROW EXCLUSIVE** がかかり、親への INSERT/UPDATE/DELETE が止まります。子テーブルのマイグレーションなのに親側のサービスが止まる、という事故になりやすいので要注意です（→ [外部キーと暗黙の行ロック](./03-foreign-key.md)）。
 
 ### 3.5 主キー・ユニーク制約の追加
 

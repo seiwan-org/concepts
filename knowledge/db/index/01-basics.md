@@ -252,7 +252,7 @@ CREATE INDEX idx_email_name ON users (email, name);
 SELECT name FROM users WHERE email = 'taro@example.com';  -- インデックスだけで完結
 ```
 
-→ 詳しくは [エッジケース: カバリングインデックス](./db-index-covering.md)
+→ 詳しくは [エッジケース: カバリングインデックス](./02-covering.md)
 
 ### 5.6 実際に使われているか確認する
 

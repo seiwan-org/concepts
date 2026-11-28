@@ -1,9 +1,9 @@
 # エッジケース: カバリングインデックス（Index-Only Scan）
 
-対象: [DBインデックスの基礎](./db-index-basics.md) を読んだ人
+対象: [DBインデックスの基礎](./01-basics.md) を読んだ人
 ゴール: 「インデックスだけで答えを返す」とはどういうことか、なぜ速いのか、そして **カバーしているのに速くならないケース** を説明できるようになる
 
-関連: [ページ分割とフラグメンテーション](./db-index-page-split.md) / [更新途中でDBが落ちたら](./db-index-crash-recovery.md) / [LSM-Tree](./db-index-lsm-tree.md)
+関連: [ページ分割とフラグメンテーション](./03-page-split.md) / [更新途中でDBが落ちたら](./04-crash-recovery.md) / [LSM-Tree](./05-lsm-tree.md)
 
 ---
 
@@ -180,7 +180,7 @@ Index Only Scan は「インデックスに元の値がそのまま入ってい�
 |---|---|
 | B-Tree | できる |
 | GiST / SP-GiST | 演算子クラスによってはできる |
-| GIN（[全文検索](./db-index-fulltext.md)・配列・JSONB） | **できない**（単語に分解して持っており、元の値を復元できない） |
+| GIN（[全文検索](./06-fulltext.md)・配列・JSONB） | **できない**（単語に分解して持っており、元の値を復元できない） |
 | BRIN / Hash | できない |
 
 ---

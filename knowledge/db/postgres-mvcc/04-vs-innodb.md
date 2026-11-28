@@ -1,9 +1,9 @@
 # 比較: PostgreSQL と MySQL（InnoDB）の MVCC ― 追記型と undo 型
 
-対象: [PostgreSQLのMVCCの基礎](./postgres-mvcc-basics.md) を読んだ人
+対象: [PostgreSQLのMVCCの基礎](./01-basics.md) を読んだ人
 ゴール: 同じ「MVCC」でも、**古い版をどこに置くか** で何が変わるのか（VACUUM の有無、UPDATE のコスト、長いトランザクションの痛み方、分離レベルの挙動）を説明できるようになる
 
-関連: [VACUUMと膨張](./postgres-mvcc-vacuum-bloat.md) / [Serializable と異常現象](./postgres-mvcc-serializable.md) / [インデックス: カバリング](../db-index/db-index-covering.md) / [インデックス: LSM-Tree](../db-index/db-index-lsm-tree.md)
+関連: [VACUUMと膨張](./02-vacuum-bloat.md) / [Serializable と異常現象](./03-serializable.md) / [インデックス: カバリング](../index/02-covering.md) / [インデックス: LSM-Tree](../index/05-lsm-tree.md)
 
 ---
 
@@ -25,7 +25,7 @@ Oracle も InnoDB と同じ undo 型、SQL Server の RCSI（Read Committed Snap
 
 ### 行の隠し列
 
-InnoDB のテーブルは **主キー順の B+Tree（クラスタ化インデックス）** そのものです（→ [カバリングインデックス](../db-index/db-index-covering.md)）。各行には隠し列があります。
+InnoDB のテーブルは **主キー順の B+Tree（クラスタ化インデックス）** そのものです（→ [カバリングインデックス](../index/02-covering.md)）。各行には隠し列があります。
 
 | 隠し列 | 意味 | PostgreSQL で近いもの |
 |---|---|---|
@@ -112,7 +112,7 @@ PostgreSQL 側は HOT 更新（基礎編 §7）、PG14 のボトムアップ削�
 | 判断材料 | Visibility Map（ページ全体が全員に見えるか） | ページの `PAGE_MAX_TRX_ID`（ページを最後に変えたトランザクション） |
 | 見えるか分からないとき | ヒープを読みに行く（Heap Fetches） | クラスタ化インデックスを読みに行く |
 
-詳しくは [カバリングインデックス](../db-index/db-index-covering.md) §3 で扱っています。
+詳しくは [カバリングインデックス](../index/02-covering.md) §3 で扱っています。
 
 ### 3.5 ロールバックとクラッシュリカバリ
 
@@ -130,7 +130,7 @@ PostgreSQL 側は HOT 更新（基礎編 §7）、PG14 のボトムアップ削�
 | トランザクションIDのサイズ | **32bit**（約42億） | **48bit**（約281兆） |
 | 周回対策 | **凍結（freeze）が必須**。怠ると書き込み停止 | 実質不要 |
 
-PostgreSQL の運用で語られる「wraparound 事故」は、InnoDB には基本的にありません（→ [VACUUMと膨張](./postgres-mvcc-vacuum-bloat.md) §6）。
+PostgreSQL の運用で語られる「wraparound 事故」は、InnoDB には基本的にありません（→ [VACUUMと膨張](./02-vacuum-bloat.md) §6）。
 
 ---
 
@@ -189,7 +189,7 @@ SELECT * FROM t WHERE id BETWEEN 10 AND 20 FOR UPDATE;
 - 利点: 予約の重複チェックのような「存在しない行」を条件にした処理を、ロックで守れる
 - 欠点: **INSERT がブロックされ、デッドロックが増える**。インデックスが効かないと広い範囲がロックされる
 
-PostgreSQL にはギャップロックがありません。同じ問題は、排他制約や Serializable（SSI、待たせない述語ロック）で解きます（→ [Serializable と異常現象](./postgres-mvcc-serializable.md)）。
+PostgreSQL にはギャップロックがありません。同じ問題は、排他制約や Serializable（SSI、待たせない述語ロック）で解きます（→ [Serializable と異常現象](./03-serializable.md)）。
 
 ### Serializable
 

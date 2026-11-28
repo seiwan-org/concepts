@@ -1,6 +1,16 @@
+---
+authors: [seiwan]
+created: 2026-11-28
+updated: 2026-11-28
+---
+
 # Postgres の MVCC の仕組み
 
-- [PostgreSQLのMVCCの基礎](postgres-mvcc-basics.md)
-- エッジケース: [VACUUM が追いつかない ― 膨張と autovacuum のチューニング](postgres-mvcc-vacuum-bloat.md)
-- 発展: [Serializable と異常現象 ― スナップショットだけでは防げないもの](postgres-mvcc-serializable.md)
-- 比較: [PostgreSQL と MySQL（InnoDB）の MVCC ― 追記型と undo 型](postgres-mvcc-vs-innodb.md)
+PostgreSQL で読み取りと書き込みがぶつからない仕組み（MVCC）を基礎から学び、VACUUM・Serializable・InnoDB との比較まで扱う。
+
+| 順番 | ドキュメント | 内容 |
+| --- | --- | --- |
+| 01 | [PostgreSQLのMVCCの基礎](./01-basics.md) | 行の版とスナップショット |
+| 02 | [エッジケース: VACUUM が追いつかない](./02-vacuum-bloat.md) | 膨張と autovacuum のチューニング |
+| 03 | [発展: Serializable と異常現象](./03-serializable.md) | スナップショットだけでは防げないもの |
+| 04 | [比較: PostgreSQL と MySQL（InnoDB）の MVCC](./04-vs-innodb.md) | 追記型と undo 型 |

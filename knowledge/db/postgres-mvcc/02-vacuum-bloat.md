@@ -1,9 +1,9 @@
 # エッジケース: VACUUM が追いつかない ― 膨張（bloat）と autovacuum のチューニング
 
-対象: [PostgreSQLのMVCCの基礎](./postgres-mvcc-basics.md) を読んだ人
+対象: [PostgreSQLのMVCCの基礎](./01-basics.md) を読んだ人
 ゴール: 「テーブルが膨れて遅くなった」「autovacuum が終わらない」「wraparound の警告が出た」を、**VACUUM がなぜ掃除できなかったのか** で説明し、手を打てるようになる
 
-関連: [Serializable と異常現象](./postgres-mvcc-serializable.md) / [InnoDB との比較](./postgres-mvcc-vs-innodb.md) / [ロック: ジョブキュー](../postgres-lock/postgres-lock-job-queue.md) / [インデックス: ページ分割と断片化](../db-index/db-index-page-split.md)
+関連: [Serializable と異常現象](./03-serializable.md) / [InnoDB との比較](./04-vs-innodb.md) / [ロック: ジョブキュー](../postgres-lock/04-job-queue.md) / [インデックス: ページ分割と断片化](../index/03-page-split.md)
 
 ---
 
@@ -128,7 +128,7 @@ autovacuum は、テーブルごとに次の条件を満たすと VACUUM しま�
 
 10億行のテーブルでは、2億個のゴミが溜まるまで掃除されません（PG18 では上限 `autovacuum_vacuum_max_threshold`（デフォルト1億）が追加されました）。
 
-INSERT だけのテーブルは、PG13 以降は挿入件数でも起動します（`autovacuum_vacuum_insert_threshold` / `..._insert_scale_factor`）。これがないと Visibility Map が更新されず、Index-Only Scan が効かない（→ [カバリングインデックス](../db-index/db-index-covering.md)）、凍結がまとめて来る、といった問題がありました。
+INSERT だけのテーブルは、PG13 以降は挿入件数でも起動します（`autovacuum_vacuum_insert_threshold` / `..._insert_scale_factor`）。これがないと Visibility Map が更新されず、Index-Only Scan が効かない（→ [カバリングインデックス](../index/02-covering.md)）、凍結がまとめて来る、といった問題がありました。
 
 ### 起動しても遅い: コスト制限
 
@@ -165,7 +165,7 @@ ALTER TABLE events SET (
 autovacuum は `SHARE UPDATE EXCLUSIVE` を取ります（通常の読み書きとは衝突しない）。
 
 - 誰かが衝突するロック（`ALTER TABLE` など）を要求すると、**通常の autovacuum は自分から中断して譲ります**
-- ただし **wraparound 防止のための autovacuum（`to prevent wraparound`）は譲りません**。このとき DDL は autovacuum の終了を待ち、[待ち行列の罠](../postgres-lock/postgres-lock-basics.md) でその後ろの SELECT まで止まります
+- ただし **wraparound 防止のための autovacuum（`to prevent wraparound`）は譲りません**。このとき DDL は autovacuum の終了を待ち、[待ち行列の罠](../postgres-lock/01-basics.md) でその後ろの SELECT まで止まります
 
 ```sql
 SELECT pid, query FROM pg_stat_activity
@@ -191,7 +191,7 @@ WHERE backend_type = 'autovacuum worker';
 
 Visibility Map には「このページは全部凍結済み（all-frozen）」のビットがあり、積極的 VACUUM でもそのページは読み飛ばせます（PG9.6+）。ほとんど更新されない巨大テーブルでも、一度凍結が済めば2回目以降は軽くなります。
 
-MultiXact（→ [外部キー](../postgres-lock/postgres-lock-foreign-key.md) §6）にも同じ仕組みがあり、`autovacuum_multixact_freeze_max_age`（デフォルト4億）を超えると wraparound 防止 VACUUM が走ります。
+MultiXact（→ [外部キー](../postgres-lock/03-foreign-key.md) §6）にも同じ仕組みがあり、`autovacuum_multixact_freeze_max_age`（デフォルト4億）を超えると wraparound 防止 VACUUM が走ります。
 
 ```sql
 -- テーブルごとの「凍結までの距離」

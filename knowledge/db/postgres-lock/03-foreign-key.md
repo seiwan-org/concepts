@@ -1,9 +1,9 @@
 # エッジケース: 外部キーと暗黙の行ロック
 
-対象: [PostgreSQLのロックの基礎](./postgres-lock-basics.md) を読んだ人
+対象: [PostgreSQLのロックの基礎](./01-basics.md) を読んだ人
 ゴール: 「子テーブルに INSERT しただけなのに親テーブルの更新が詰まった」「書いた覚えのない行でデッドロックした」を、**外部キーが裏で取る行ロック** で説明できるようになる
 
-関連: [オンラインDDL](./postgres-lock-online-ddl.md) / [MVCCの基礎](../postgres-mvcc/postgres-mvcc-basics.md)
+関連: [オンラインDDL](./02-online-ddl.md) / [MVCCの基礎](../postgres-mvcc/01-basics.md)
 
 ---
 
@@ -173,7 +173,7 @@ customers id=1 の xmax → MultiXact 5000 → { 101: KEY SHARE, 105: KEY SHARE,
 
 - MultiXact が大量に作られる（`pg_multixact` の肥大化）
 - MultiXact の読み書きで LWLock 競合（`wait_event` に `MultiXactMemberSLRU` / `MultiXactOffsetSLRU` などが出る）
-- MultiXact ID も32bitなので **周回対策（凍結）が必要**（→ [VACUUMと膨張](../postgres-mvcc/postgres-mvcc-vacuum-bloat.md)）
+- MultiXact ID も32bitなので **周回対策（凍結）が必要**（→ [VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md)）
 
 といった問題が出ます。マスタ系の小さなテーブルへの外部キーは、トラフィックが極端に多いなら外部キーを外してアプリ側で整合性を保つ判断もあり得ます。
 
@@ -181,7 +181,7 @@ customers id=1 の xmax → MultiXact 5000 → { 101: KEY SHARE, 105: KEY SHARE,
 
 ## 7. DDL 側の注意（おさらい）
 
-[オンラインDDL](./postgres-lock-online-ddl.md) で扱ったとおり、外部キーの追加は **親テーブルにもロックがかかります**。
+[オンラインDDL](./02-online-ddl.md) で扱ったとおり、外部キーの追加は **親テーブルにもロックがかかります**。
 
 | 操作 | 子テーブル | 親テーブル |
 |---|---|---|
