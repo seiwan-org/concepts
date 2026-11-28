@@ -1,11 +1,24 @@
-# FOR UPDATE SKIP LOCKED ― ロック中の行を飛ばして次を取る
+# FOR UPDATE SKIP LOCKED ― テーブルをジョブキューにする
 
-対象: DB をジョブキューとして使いたい開発者
-ゴール: 複数 Worker が同じタスクを取り合わずに並列処理できる仕組みを説明できる
+対象: 外部のキューを足さずに、PostgreSQL のテーブルで非同期ジョブを処理したい開発者
+ゴール: SKIP LOCKED の動きと、実運用に耐えるジョブ取得パターン（リース・再試行・回収）を設計できる
 
-## できること
+## 1. 何も工夫しないと何が起きるか
 
-他 Worker がロック中のレコードを待たず、次の未処理タスクを取得する。
+複数の Worker が次のクエリで未処理タスクを取ると、問題が起きる。
+
+```sql
+SELECT * FROM tasks WHERE status = 'pending' ORDER BY id LIMIT 1;
+```
+
+| 書き方 | 起きること |
+| --- | --- |
+| `SELECT` だけ | 全 Worker が同じタスクを取り、二重に処理する |
+| `FOR UPDATE` | 2台目以降が1台目のロック解放を待つ。結局1台ずつしか進まない |
+| `FOR UPDATE NOWAIT` | ロック中ならすぐエラー。リトライの嵐になる |
+| `FOR UPDATE SKIP LOCKED` | ロック中の行を飛ばして、次の空いている行を返す |
+
+## 2. 基本形
 
 ```sql
 BEGIN;
@@ -15,31 +28,101 @@ WHERE status = 'pending'
 ORDER BY id
 LIMIT 1
 FOR UPDATE SKIP LOCKED;
--- 同一トランザクション内で取得行を処理中に更新
+-- 取得した行を処理する
+UPDATE tasks SET status = 'done' WHERE id = :id;
 COMMIT;
 ```
-
-> トランザクションを開始し、未処理タスクをID順に探して、ロックされていない1件を取得・ロックする。取得後、同じトランザクション内で状態を更新してからコミットする想定である。この例では更新文自体は省略されている。
-
-## 2つの Worker の動き
-
-Worker A が先に `id = 1` のタスクを取得すると、その行をロックする。
 
 | 時点 | Worker A | Worker B |
 | --- | --- | --- |
 | ① | タスク1を取得してロック | |
-| ② | タスク1を処理中に変更 | ロック中のタスク1を飛ばし、タスク2を取得してロック |
-| ③ | コミットしてロックを解放 | タスク2を処理中に変更してコミット |
+| ② | タスク1を処理中 | タスク1を飛ばし、タスク2を取得してロック |
+| ③ | コミットしてロックを解放 | タスク2を処理中 |
 
-`SKIP LOCKED` があるため、Worker B はタスク1のロック解除を待たずに、次のタスクを探せる。
+## 3. 1文で取る ― UPDATE ... RETURNING
 
-## 使いどころと限界
+取得と状態の変更を1文にまとめると、往復が減り書き漏れもなくなる。
 
-- メール配信、バッチ処理、ジョブキュー、Transactional Outbox に利用可能。
-- 厳密 FIFO、再試行、タイムアウト、障害復旧は別途設計する。外部キューの完全な代替ではない。
+```sql
+UPDATE tasks
+SET status = 'running',
+    locked_by = :worker_id,
+    locked_until = now() + interval '5 minutes',
+    attempts = attempts + 1
+WHERE id = (
+    SELECT id FROM tasks
+    WHERE status = 'pending'
+    ORDER BY id
+    LIMIT 1
+    FOR UPDATE SKIP LOCKED
+)
+RETURNING *;
+```
 
-ジョブキューの詳しい設計は [postgres-lock の 04](../postgres-lock/04-job-queue.md) を参照。
+複数件をまとめて取るなら `LIMIT 10` にし、`WHERE id = (...)` を `WHERE id IN (...)` に変える。
+
+## 4. 2つの設計: ロックを持ち続けるか、リースにするか
+
+| 方式 | 流れ | 長所 | 短所 |
+| --- | --- | --- | --- |
+| A. トランザクション保持 | BEGIN → 取得 → 処理 → 完了に更新 → COMMIT | Worker が落ちたら自動でロールバックされ、タスクが pending に戻る | 処理の間ずっとトランザクションが開く。長いと VACUUM を妨げ、接続も占有する |
+| B. リース（貸し出し） | 3節の UPDATE で running にしてすぐ COMMIT → 処理 → 完了に更新 | トランザクションが短い | Worker が落ちると running のまま残る。回収処理が要る |
+
+処理が数秒で終わるなら A、外部 API 呼び出しなどで長くかかるなら B が向く。
+
+### B の回収処理
+
+```sql
+-- 期限切れのリースを pending に戻す（定期実行）
+UPDATE tasks
+SET status = 'pending', locked_by = NULL, locked_until = NULL
+WHERE status = 'running' AND locked_until < now();
+```
+
+- 試行回数が上限を超えたら `status = 'dead'` にして、人が調べる（デッドレター）。
+- 処理が長引くときは、Worker が `locked_until` を延長する（ハートビート）。
+
+## 5. テーブルとインデックスの例
+
+```sql
+CREATE TABLE tasks (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    status       TEXT NOT NULL DEFAULT 'pending',
+    payload      JSONB NOT NULL,
+    run_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+    attempts     INT NOT NULL DEFAULT 0,
+    locked_by    TEXT,
+    locked_until TIMESTAMPTZ
+);
+
+-- 未処理だけを対象にした部分インデックス
+CREATE INDEX idx_tasks_pending ON tasks (run_at, id) WHERE status = 'pending';
+```
+
+`run_at` を持たせると、「5分後に実行」「失敗したら指数バックオフで再実行」を `WHERE run_at <= now()` で表せる。部分インデックスは [Partial Index](./07-partial-index.md) を参照。
+
+## 6. 注意点
+
+| 注意 | 内容 |
+| --- | --- |
+| 順序は厳密ではない | 飛ばされた行より後ろの行が先に処理される。厳密な FIFO が必要なら別の仕組みが要る |
+| 少なくとも1回 | 処理後・完了更新前に落ちると再実行される。処理は冪等にする |
+| 不要行の膨張 | 更新・削除が多いキューテーブルは不要な行バージョンが溜まりやすい。autovacuum を強めに設定するか、完了行を別テーブルへ移す（[postgres-mvcc の 02](../postgres-mvcc/02-vacuum-bloat.md)） |
+| 一般の参照には使わない | SKIP LOCKED は「ロック中の行が見えない」一貫性のない結果を返す。キュー以外の SELECT では使わない |
+| ロックの強さ | 外部キーで参照される行なら、`FOR NO KEY UPDATE SKIP LOCKED` のほうが子テーブルへの INSERT を妨げない |
+
+## 7. 外部キューとの比較
+
+| 観点 | PostgreSQL + SKIP LOCKED | SQS / RabbitMQ など |
+| --- | --- | --- |
+| 業務データとの原子性 | 同じトランザクションでジョブを登録できる | 別システムなので Outbox などが要る |
+| スループット | 毎秒数百〜数千件程度が目安（構成次第） | より大きな流量に向く |
+| 運用 | 追加インフラなし | 別サービスの監視・課金 |
+| 機能 | 再試行・遅延・デッドレターを自分で作る | 標準で備わっていることが多い |
+
+ジョブキューのロックの詳細は [postgres-lock の 04](../postgres-lock/04-job-queue.md) を参照。
 
 ## 参考
 
+- [SELECT: The Locking Clause](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)
 - [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)
