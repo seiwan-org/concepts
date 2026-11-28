@@ -320,6 +320,8 @@ autovacuum を止めたり、長いトランザクションを放置したりし
 
 関連: [PostgreSQLのロックの基礎](../postgres-lock/postgres-lock-basics.md)
 
+続き: [VACUUMと膨張](./postgres-mvcc-vacuum-bloat.md) / [Serializable と異常現象](./postgres-mvcc-serializable.md) / [InnoDB との比較](./postgres-mvcc-vs-innodb.md)
+
 ---
 
 ## 参考

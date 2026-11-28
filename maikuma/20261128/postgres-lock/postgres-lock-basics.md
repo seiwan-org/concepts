@@ -303,6 +303,8 @@ SELECT pg_advisory_unlock(42);       -- セッション単位のロックを解�
 
 関連: [PostgreSQLのMVCCの基礎](../postgres-mvcc/postgres-mvcc-basics.md)
 
+続き: [オンラインDDL](./postgres-lock-online-ddl.md) / [外部キーと暗黙の行ロック](./postgres-lock-foreign-key.md) / [ジョブキュー](./postgres-lock-job-queue.md) / [ロックの内部](./postgres-lock-internals.md)
+
 ---
 
 ## 参考
