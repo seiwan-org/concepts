@@ -19,7 +19,7 @@ status: planning-breakdown
 | ルート・`knowledge/`・`scratch/` に `AGENTS.md`・`CLAUDE.md` があり、`CLAUDE.md` が `@./AGENTS.md` の1行だけ | エラー |
 | 分野・トピックの階層に `AGENTS.md`・`CLAUDE.md` が無い | エラー |
 | 各トピックに `README.md` があり、frontmatter に `authors`・`created`・`updated` がある | エラー |
-| トピック内の本文ファイル名が `NN-{slug}.md`（README・index.html・assets/ を除く） | エラー（ステップ2でそろえない判断なら警告） |
+| トピック内の本文ファイル名が `NN-{slug}.md`（README・index.html・assets/ を除く） | エラー |
 | 全トピックが分野 `README.md` に載っている。全分野が `knowledge/README.md` に載っている | エラー |
 | Markdown の相対リンクの先が存在する（`knowledge/`・`scratch/`・ルートの md） | エラー |
 | `scratch/` 直下が `YYYY-MM/` だけで、メモに `author`・`date`・`status` がある | エラー |
@@ -73,3 +73,4 @@ status: planning-breakdown
 ## 実行中に判明した変更
 
 - Step1 実行中（2026-11-28）: `knowledge/README.md` にトピック一覧を持たないことになった。索引の検査・生成の対象を分野 `README.md` に変えた（「やること」「決定事項」の表）。
+- Step2 実行後（2026-11-28）: 既存ノートを `NN-{slug}.md` にそろえたので、ファイル名の検査はエラーに確定した。

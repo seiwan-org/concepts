@@ -6,7 +6,7 @@ status: implementing-in-progress
 ## 実装ステータス
 
 - [x] [01-root-rules.md](01-root-rules.md) — ルート・knowledge/・scratch/ のルールと索引を作る
-- [ ] [02-migrate-content.md](02-migrate-content.md) — maikuma/・sekishiro/ の既存ノートを新構成へ移す
+- [x] [02-migrate-content.md](02-migrate-content.md) — maikuma/・sekishiro/ の既存ノートを新構成へ移す
 - [ ] [03-lint.md](03-lint.md) — 構成ルールの検査スクリプトと justfile
 - [ ] [04-install-skills.md](04-install-skills.md) — 既製スキルの導入と .agents/skills のシンボリックリンク
 - [ ] [05-skill-note-and-topic.md](05-skill-note-and-topic.md) — 自作スキル: メモ作成（scratch）・解説トピック作成（knowledge）
@@ -80,12 +80,10 @@ status: implementing-in-progress
 | `plans/` の中身は変更しない。ルートの AGENTS.md からは参照しない | ルート AGENTS.md は knowledge/scratch の運用ルールに絞る。プランやスキルの話を混ぜない（Step1 実行中のユーザー指摘） |
 | ルート AGENTS.md にスキル一覧を置かない | 同上。スキルは `.claude/skills/` から自動で見つかる |
 | 昇格（scratch → knowledge）用のスキルは作らない。手順は `scratch/AGENTS.md` に書く | ユーザーが自作スキルの対象に選ばなかった。必要になったら足す |
+| `paging` は分野 `db` に置く。maikuma 側のファイル名は `NN-{slug}.md` にそろえる。`authors` は git の author 名 | 分野を増やさずに済む。読む順がファイル名でわかる（Step2 着手前のユーザー回答） |
 
 ## 未確定事項（実行前・実行中に確認する）
 
-- [02] `sekishiro/paging/` の分野を `db` にするか、`system-design` などの別の分野にするか（API 設計・UX も扱っているため）。
-- [02] `maikuma/` 側のファイル名（`postgres-mvcc-basics.md` など）を `NN-{slug}.md` の番号付きにそろえるか。推奨はそろえる（読む順がファイル名でわかり、sekishiro 側とも同じ形になる）。
-- [02] `sekishiro/paging/todo.md`（「ベストプラクティスをまとめたい」というメモ）を `scratch/` に移すか、消すか。
 - [03] 分野 `README.md` のトピック一覧を手で書くか、スクリプトで生成するか。推奨は生成（手で書く一覧は古くなりやすい。knowledge-vault の方針）。
 - [04] `imagegen-cli` は `imagegen` CLI と API キー（OpenAI か Gemini）が必要。Se4ki6 さん側の環境で使えない場合の扱い（README に「使う人だけ導入」と書くか）。
 
@@ -111,7 +109,7 @@ status: implementing-in-progress
 ### 移動（中身はリンク修正のみ）
 
 - `maikuma/20261128/*` → `knowledge/db/*`
-- `sekishiro/Postgres/*`・`sekishiro/paging/*` → `knowledge/{分野}/*`
+- `sekishiro/Postgres/*`・`sekishiro/paging/*` → `knowledge/db/*`
 
 ## ルール更新ポイント
 
@@ -128,3 +126,4 @@ status: implementing-in-progress
 ## 実行中に判明した変更
 
 - Step1（2026-11-28）: `knowledge/README.md` は分野一覧だけにし、ルート `AGENTS.md` にプラン・スキルの話を置かないことにした。「目標の構成」「主要な決定事項」「ルール更新ポイント」と Step3〜6 を更新。
+- Step2（2026-11-28）: 未確定事項のうち Step2 の3件を決定し、「主要な決定事項」に追記。`todo.md` は削除。Step3 のファイル名検査はエラー扱いに確定。

@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: implementing-started
+status: implementing-done
 ---
 
 # Step2: 既存ノートを新しい構成へ移す
@@ -12,18 +12,18 @@ status: implementing-started
 - 空になった `maikuma/`・`sekishiro/` を消す。
 - 移した結果、ステップ1のルールが合わない点があれば `knowledge/AGENTS.md` を直す。
 
-### 移動先（案）
+### 移動先
 
 | 移動元 | 移動先 | authors |
 | --- | --- | --- |
-| `maikuma/20261128/db-index/` | `knowledge/db/index/` | seiwan |
+| `maikuma/20261128/db-index/` | `knowledge/db/index/`（`db-index-basics.md` → `01-basics.md` のように番号付きへ改名） | seiwan |
 | `maikuma/20261128/postgres-lock/` | `knowledge/db/postgres-lock/` | seiwan |
 | `maikuma/20261128/postgres-mvcc/` | `knowledge/db/postgres-mvcc/` | seiwan |
 | `sekishiro/Postgres/PostgreSQLのすごい機能.md` | `knowledge/db/postgres-features/README.md` | Se4ki6 |
-| `sekishiro/paging/` | `knowledge/{db または system-design}/paging/`（未確定） | Se4ki6 |
-| `sekishiro/paging/todo.md` | `scratch/2026-11/` へ移すか削除（未確定） | Se4ki6 |
+| `sekishiro/paging/` | `knowledge/db/paging/` | Se4ki6 |
+| `sekishiro/paging/todo.md` | 削除（paging トピック自体がその内容をまとめた結果のため） | Se4ki6 |
 
-`authors` の値は git の author 名から取った。表記（GitHub ユーザー名にするか）は着手前に確認する。
+`authors` は git の author 名（`seiwan`・`Se4ki6`）で書く（ユーザー回答）。
 
 ## 読むべきファイル
 
@@ -70,3 +70,8 @@ status: implementing-started
 
 - **実行主体**: メインエージェント。移動先の確認をユーザーと済ませてから実行する。
 - **TODO化**: 「移動（git mv）」「リンク・frontmatter 修正」「索引更新」の3項目。それぞれ1コミット。
+
+## 実行中に判明した変更
+
+- 2026-11-28: 着手前の確認で、paging は `db`、maikuma 側は `NN-{slug}.md`（トピック名の接頭辞を外す）、`todo.md` は削除、`authors` は git の author 名に決定。「移動先」の表に反映。
+- 2026-11-28: `db-index/README.md` は見出しだけで目次がなかったため、`knowledge/AGENTS.md` の形（説明＋目次の表）で目次を作った。maikuma 側の他の README も同じ形にそろえた。`knowledge/AGENTS.md` の規約は変更不要だった。
