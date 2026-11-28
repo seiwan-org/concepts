@@ -1,0 +1,12 @@
+# 分野 db のトピック一覧（SSOT）。README.md の一覧は `just index` で生成する。
+topics:
+  - slug: index
+    summary: インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル）
+  - slug: paging
+    summary: 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証）
+  - slug: postgres-features
+    summary: PostgreSQL の便利な機能の一覧
+  - slug: postgres-lock
+    summary: PostgreSQL のロックの仕組み
+  - slug: postgres-mvcc
+    summary: PostgreSQL の MVCC の仕組み

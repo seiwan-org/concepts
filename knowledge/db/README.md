@@ -2,6 +2,8 @@
 
 データベースの分野。トピックの一覧。
 
+<!-- 一覧は topics.yaml から `just index` で生成する。手で編集しない -->
+<!-- topics:start -->
 | トピック | 内容 |
 | --- | --- |
 | [index](index/README.md) | インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル） |
@@ -9,3 +11,4 @@
 | [postgres-features](postgres-features/README.md) | PostgreSQL の便利な機能の一覧 |
 | [postgres-lock](postgres-lock/README.md) | PostgreSQL のロックの仕組み |
 | [postgres-mvcc](postgres-mvcc/README.md) | PostgreSQL の MVCC の仕組み |
+<!-- topics:end -->

@@ -25,7 +25,7 @@ status: planning-breakdown
   1. 置き場所を決める: 既存の分野・トピックを `knowledge/README.md`（分野一覧）→ 分野 `README.md` の順に探し、新規か追記かを決める（判断基準は `knowledge/AGENTS.md`）。迷ったらユーザーに聞く。
   2. 対象読者とゴールをユーザーと決める。
   3. `README.md`（frontmatter・目次）と `NN-{slug}.md` を書く。図が要る箇所は図解スキル（ステップ6）を使う。
-  4. 分野 `README.md` のトピック一覧を更新し（生成方式なら `just index`）、`just lint` を実行する。
+  4. 分野の `topics.yaml` にトピックを足して `just index` で README を生成し、`just lint` を実行する。
   5. scratch から作った場合は、元の scratch ファイルを消してよいかユーザーに聞く。
 
 ## 読むべきファイル
@@ -68,3 +68,4 @@ status: planning-breakdown
 ## 実行中に判明した変更
 
 - Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「触るファイル」「ルール更新ポイント」から AGENTS.md を外し、索引の参照先を分野 `README.md` に変えた（`knowledge/README.md` はトピックを持たない）。
+- Step3 着手前（2026-11-28）: トピック一覧が `topics.yaml` の SSOT になったので、手順4を `topics.yaml` の編集＋`just index` に変えた。

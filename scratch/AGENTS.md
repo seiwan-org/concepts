@@ -31,4 +31,8 @@ status: open         # open = 調べかけ / done = 一段落
 1. knowledge の既存トピックへ追記するか、新規トピックにするかを決める（基準は [knowledge/AGENTS.md](../knowledge/AGENTS.md)「追記か新規トピックか」）。
 2. knowledge の書き方に合わせて書き直す（「対象」「ゴール」・番号付きファイル・frontmatter）。
 3. scratch 側のファイルは消す。
-4. 分野の `README.md` のトピック一覧を更新する。
+4. 新規トピックにしたなら、分野の `topics.yaml` に足して `just index` を実行する。
+
+## 規約を変えるとき
+
+このファイルの規約（置き方・frontmatter・見直しの時期）は `tools/lint_repo.py` が検査している。規約を変えたら、スクリプトも同じコミットで直す。

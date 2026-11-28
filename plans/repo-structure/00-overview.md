@@ -7,7 +7,7 @@ status: implementing-in-progress
 
 - [x] [01-root-rules.md](01-root-rules.md) — ルート・knowledge/・scratch/ のルールと索引を作る
 - [x] [02-migrate-content.md](02-migrate-content.md) — maikuma/・sekishiro/ の既存ノートを新構成へ移す
-- [ ] [03-lint.md](03-lint.md) — 構成ルールの検査スクリプトと justfile
+- [x] [03-lint.md](03-lint.md) — 構成ルールの検査スクリプトと justfile
 - [ ] [04-install-skills.md](04-install-skills.md) — 既製スキルの導入と .agents/skills のシンボリックリンク
 - [ ] [05-skill-note-and-topic.md](05-skill-note-and-topic.md) — 自作スキル: メモ作成（scratch）・解説トピック作成（knowledge）
 - [ ] [06-skill-diagram.md](06-skill-diagram.md) — 自作スキル: 図解（writing-mermaid-diagrams を土台に改造）
@@ -37,7 +37,8 @@ status: implementing-in-progress
 │   ├── CLAUDE.md
 │   ├── README.md        # 分野の一覧（トピックは書かない）
 │   └── {分野}/          # db, network, os ... 必要になったら作る
-│       ├── README.md    # この分野のトピック一覧
+│       ├── topics.yaml  # この分野のトピック一覧（SSOT）
+│       ├── README.md    # トピック一覧は topics.yaml から生成
 │       └── {トピック}/
 │           ├── README.md        # 目次・対象読者・ゴール（frontmatter に authors など）
 │           ├── NN-{slug}.md     # 本文。番号は読む順
@@ -81,10 +82,10 @@ status: implementing-in-progress
 | ルート AGENTS.md にスキル一覧を置かない | 同上。スキルは `.claude/skills/` から自動で見つかる |
 | 昇格（scratch → knowledge）用のスキルは作らない。手順は `scratch/AGENTS.md` に書く | ユーザーが自作スキルの対象に選ばなかった。必要になったら足す |
 | `paging` は分野 `db` に置く。maikuma 側のファイル名は `NN-{slug}.md` にそろえる。`authors` は git の author 名 | 分野を増やさずに済む。読む順がファイル名でわかる（Step2 着手前のユーザー回答） |
+| 分野 README のトピック一覧は `knowledge/{分野}/topics.yaml` を SSOT にし、README へは生成する | 手で書く一覧は古くなりやすい。lint で README とのずれを検出できる（Step3 着手前のユーザー回答） |
 
 ## 未確定事項（実行前・実行中に確認する）
 
-- [03] 分野 `README.md` のトピック一覧を手で書くか、スクリプトで生成するか。推奨は生成（手で書く一覧は古くなりやすい。knowledge-vault の方針）。
 - [04] `imagegen-cli` は `imagegen` CLI と API キー（OpenAI か Gemini）が必要。Se4ki6 さん側の環境で使えない場合の扱い（README に「使う人だけ導入」と書くか）。
 
 ## 変更/新規ファイル一覧
@@ -96,7 +97,8 @@ status: implementing-in-progress
 - `AGENTS.md` / `CLAUDE.md` / `justfile`
 - `knowledge/AGENTS.md` / `knowledge/CLAUDE.md` / `knowledge/README.md` / `knowledge/{分野}/README.md`
 - `scratch/AGENTS.md` / `scratch/CLAUDE.md`
-- `tools/lint_repo.py`（索引を生成するなら `tools/build_index.py` も）
+- `tools/lint_repo.py` / `tools/build_index.py`
+- `knowledge/{分野}/topics.yaml`
 - `.claude/skills/imagegen-cli/` / `.claude/skills/interactive-learning/` / `.claude/skills/writing-mermaid-diagrams/`（ステップ6で改名・改造）
 - `.claude/skills/scratch-note/` / `.claude/skills/knowledge-topic/`
 - `.agents/skills`（シンボリックリンク）
@@ -127,3 +129,5 @@ status: implementing-in-progress
 
 - Step1（2026-11-28）: `knowledge/README.md` は分野一覧だけにし、ルート `AGENTS.md` にプラン・スキルの話を置かないことにした。「目標の構成」「主要な決定事項」「ルール更新ポイント」と Step3〜6 を更新。
 - Step2（2026-11-28）: 未確定事項のうち Step2 の3件を決定し、「主要な決定事項」に追記。`todo.md` は削除。Step3 のファイル名検査はエラー扱いに確定。
+- Step3 着手前（2026-11-28）: 分野 README のトピック一覧は `knowledge/{分野}/topics.yaml` を SSOT にして `just index` で生成することに決定。「目標の構成」「主要な決定事項」「変更/新規ファイル一覧」を更新。
+- Step3（2026-11-28）: `tools/lint_repo.py`・`tools/build_index.py`・`justfile` を作成。検査項目を少し足した（詳細は 03-lint.md「実行中に判明した変更」）。Step5 のスキルは `just index`・`just lint` を呼ぶ。

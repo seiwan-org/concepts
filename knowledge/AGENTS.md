@@ -8,7 +8,16 @@
 
 - 名前は英小文字のケバブケース（例: `db`・`network`・`os`）。
 - 既存の分野に入らないときだけ新設する。新設したら [README.md](README.md) の分野一覧に1行足す。
-- 分野フォルダには `README.md`（その分野のトピック一覧）だけを置く。AGENTS.md・CLAUDE.md は置かない。
+- 分野フォルダには `topics.yaml`（トピック一覧の正本）と `README.md` だけを置く。AGENTS.md・CLAUDE.md は置かない。
+- `README.md` のトピック一覧は `<!-- topics:start -->` 〜 `<!-- topics:end -->` の間に `just index` で生成する。手で直さない。
+
+`topics.yaml` の形（並び順がそのまま README の一覧の順になる）:
+
+```yaml
+topics:
+  - slug: index            # トピックフォルダ名
+    summary: インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル）
+```
 
 ## トピックフォルダ
 
@@ -65,4 +74,9 @@ updated: 2026-11-28             # 最後に中身を更新した日（YYYY-MM-DD
 ## 書いた後
 
 - トピックの `README.md` の目次と `updated` を更新する。
-- トピックを足した・名前を変えた・消したら、分野の `README.md` のトピック一覧を更新する。`knowledge/README.md` にはトピックを書かない。
+- トピックを足した・名前を変えた・消したら、分野の `topics.yaml` を直して `just index` を実行する。README の一覧は手で直さない。`knowledge/README.md` にはトピックを書かない。
+- `just lint` でエラーが0になることを確かめる。
+
+## 規約を変えるとき
+
+このファイルの規約は `tools/lint_repo.py`（一覧の生成は `tools/build_index.py`）が検査している。規約を変えたら、スクリプトも同じコミットで直す。

@@ -33,8 +33,9 @@
 
 ## 書いた後に更新するもの
 
-- トピックを足した・名前を変えた・消した → 分野の `README.md`
+- トピックを足した・名前を変えた・消した → 分野の `topics.yaml` を直して `just index`（分野 `README.md` の一覧は手で直さない）
 - 分野を足した・消した → [knowledge/README.md](knowledge/README.md)
+- 作業の最後に `just lint` を実行し、エラーを0にする。
 
 ## ガードレール
 
