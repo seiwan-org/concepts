@@ -16,3 +16,5 @@ topics:
     summary: PostgreSQL のパーティショニング（RANGE / LIST / HASH・プルーニング・制約・ATTACH / DETACH 運用・シャーディングとの違い）
   - slug: postgres-privileges
     summary: PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール）
+  - slug: redis-basics
+    summary: Redis の基礎（データ型・キャッシュ / ロック / ランキングなどの使い方・永続化と Cluster・ElastiCache / MemoryDB / Azure Managed Redis）

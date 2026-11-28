@@ -1,7 +1,7 @@
 ---
 authors: [seiwan]
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # NoSQL の基礎と種類

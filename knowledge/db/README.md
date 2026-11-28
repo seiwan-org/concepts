@@ -14,4 +14,5 @@
 | [postgres-mvcc](postgres-mvcc/README.md) | PostgreSQL の MVCC の仕組み |
 | [postgres-partitioning](postgres-partitioning/README.md) | PostgreSQL のパーティショニング（RANGE / LIST / HASH・プルーニング・制約・ATTACH / DETACH 運用・シャーディングとの違い） |
 | [postgres-privileges](postgres-privileges/README.md) | PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール） |
+| [redis-basics](redis-basics/README.md) | Redis の基礎（データ型・キャッシュ / ロック / ランキングなどの使い方・永続化と Cluster・ElastiCache / MemoryDB / Azure Managed Redis） |
 <!-- topics:end -->
