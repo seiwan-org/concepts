@@ -10,3 +10,5 @@ topics:
     summary: PostgreSQL のロックの仕組み
   - slug: postgres-mvcc
     summary: PostgreSQL の MVCC の仕組み
+  - slug: postgres-privileges
+    summary: PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール）
