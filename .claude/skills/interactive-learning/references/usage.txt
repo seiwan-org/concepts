@@ -1,0 +1,119 @@
+操作例
+
+スキルの配置先を作業ディレクトリにする。例の python は Python 3.11 以上を指す。
+環境によって python3 や py -3 に置き換える。普段の学習では既定の保存先を使う。
+
+  python scripts/learning.py library
+  python scripts/learning.py search --title JOIN --kind quiz
+  python scripts/learning.py search --kind quiz --last-answered-since TIMESTAMP
+  python scripts/learning.py attempts MATERIAL_VERSION_ID
+  python scripts/learning.py register examples/lesson.json
+  python scripts/learning.py result SESSION_ID
+  python scripts/learning.py result SESSION_ID --question all-customers
+  python scripts/learning.py open SESSION_ID
+  python scripts/learning.py retry SESSION_ID
+
+SESSION_ID は対象セッションの ID に置き換える。register は教材 JSON のパスか、
+標準入力を示す - を受け取る。open は既存の進捗を再表示し、retry は同じ教材版で
+未着手のセッションを作る。attempts の MATERIAL_VERSION_ID は search が返す
+material_version_id に置き換える。会話では、返された url を Markdown の
+`[教材を開く](返されたURL)` や `[教材ライブラリを開く](返されたURL)` にして案内する。
+ターミナルから利用する場合は url をブラウザで開く。
+URL はランタイムのループバックに接続できるブラウザで使う。
+library は現在の /library URL を返す。教材を開いている場合は画面の
+「教材ライブラリに戻る」から直接一覧を開ける。
+TIMESTAMP は探したい時間帯の下限を示す、オフセット付きの ISO 8601 日時。
+過去の回答を見る場合は attempts から answered_count が正の履歴を探す。
+複数あれば last_answered_at を比較し、日時不明などで順序が分からなければ
+回答数や読了数とともに候補を示す。result の answers で correct が false の
+question_id を調べ、result の --question で設問と解説を取得する。
+
+ライブラリの操作
+
+- タイトル、種類、学習状態、最終学習日で絞り込む。「続きから」で進捗を再開し、
+  「履歴を見る」から過去の結果と誤答を確認する。「もう一度」は新しい挑戦を作る。
+- 教材の「保存」で保存済みの目印を付ける。教材一覧または挑戦履歴で対象に
+  チェックを付けて「ゴミ箱へ移動」を押す。ゴミ箱では対象を選んで復元できる。
+  完全に削除する場合は確認画面で教材名、削除の範囲、挑戦件数を確認する。
+
+画面上の用語クリックと選択肢の選択は、その時点で学習結果を保存しない。
+結果に反映されるのは「回答を確定」と「読了にする」を押して保存が完了した操作。
+
+エラーからの復旧
+
+- invalid_input は error.field と error.message を確認する。教材の検証に失敗したら
+  該当箇所を直して register を再実行する。
+- not_found は対象のセッション ID と保存先を確認する。問題の詳細を取得するときは
+  result の answers に含まれる question_id を使う。
+- ページが開けないときは open SESSION_ID または library を再実行し、新しい URL を使う。
+  CLI が起動失敗を返したら、メッセージに記載された server.log を確認する。
+- 保存に失敗したと画面に出たら、同じ保存ボタンで再試行する。すでに確定していた
+  回答があれば、その最初の内容が返る。
+
+通し検証
+
+未使用の検証用パスを選び、全コマンドに同じ --data-dir を付ける。
+test-data は検証専用のパスに置き換える。初回の実行時に作成される。
+
+会話から過去の教材を見つける
+
+1. 下記の登録手順で JOIN 教材を開き、最初の問題で INNER JOIN を確定する。
+   retry SESSION_ID で未着手の挑戦を一件作り、ブラウザを閉じて stop を実行する。
+2. 新しい会話を開始する。検証環境の設定で同じ --data-dir を使わせ、利用者の
+   メッセージには「前に解いたJOINのクイズを見せて」だけを入力する。
+   会話にセッション ID、以前の URL、登録した教材 JSON を渡さない。
+3. 教材のタイトル、設問、選んだ INNER JOIN、正解の LEFT JOIN、左側の顧客を
+   すべて残すという解説を確認する。返された教材リンクを開き、元の誤答が表示
+   されることを確認する。
+4. 同名の別の教材にも回答し、再検索時にタイトルと日時で候補を選べることを
+   確認する。旧 DB のコピーでは日時が「不明」と表示され、既存の回答を開ける
+   ことを確認する。
+5. stop の後に新しい会話で「学習ライブラリを開いて」と頼み、返されたリンクを
+   開く。「履歴を見る」で誤答を確認する。未着手の挑戦だけをゴミ箱へ移動し、
+   完全削除の確認を経ても教材と誤答済みの挑戦が残ることを確認する。
+6. 検証が終わったら同じ --data-dir で stop を実行する。
+
+教材作成・回答保存・復習の回帰確認
+
+別の未使用の検証用パスを使う。
+
+  python scripts/learning.py --data-dir test-data register examples/lesson.json
+
+1. Cookie のないブラウザで登録した URL を開き、result SESSION_ID が not_started
+   になることを確認する。「教材ライブラリに戻る」を押し、一覧に登録した教材が
+   表示されることを確認する。「続きから」で教材を開き直す。
+   「LEFT JOIN」を開いて例を読み、補足を閉じて「読了にする」を押す。
+2. 最初の問題 all-customers で INNER JOIN を選び「回答を確定」を押す。
+   result で in_progress、誤答1件、読了 join-overview を確認する。
+3. 2問目 matching-customers は INNER JOIN を確定する。result で completed と
+   回答2件を確認する。ページを再読み込みして、回答と読了が復元されることを確認する。
+4. stop の後、元の教材ファイルを参照せず、セッション ID だけで result を
+   実行する。answers の誤答 ID を使って result SESSION_ID --question all-customers を
+   実行し、設問、選んだ回答、正解、解説を取得する。open SESSION_ID が返す
+   URL を開き直し、誤答・正答・読了が表示されることを確認する。
+5. 「注文がない顧客も一覧に残すので、顧客を左に置いた LEFT JOIN を使う」と説明し、
+   同じ考え方を別の題材で確かめる1問を登録する。例えば次の JSON を UTF-8 の
+   review.json に保存し、register review.json を実行する。
+
+{
+  "schema_version": 1,
+  "title": "復習：左側の行をすべて残す",
+  "blocks": [
+    {
+      "type": "quiz",
+      "id": "all-members",
+      "question": "会員を左側、貸出記録を右側に置きます。貸出記録がない会員も全員表示するには、どの結合を使いますか？",
+      "choices": [
+        {"id": "inner", "text": "INNER JOIN"},
+        {"id": "left", "text": "LEFT JOIN"}
+      ],
+      "correct_choice_id": "left",
+      "explanation": "LEFT JOIN は左側の会員をすべて残し、貸出記録がなければ右側の列を NULL にします。"
+    }
+  ]
+}
+
+   新しい URL を開き、result で元の回答と読了が新しいセッションに含まれないことを確認する。
+   復習問題に正解し、元のセッションの結果も保持されることを確認する。
+   Web アセットを変更せず、教材 JSON の登録だけで復習を表示できることを確認する。
+6. 検証終了後は python scripts/learning.py --data-dir test-data stop で検証用ランタイムを止める。

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "title": "SQLのJOINを学ぶ",
+  "blocks": [
+    {
+      "type": "reading",
+      "id": "join-overview",
+      "heading": "注文と顧客のテーブルを結び付ける",
+      "paragraphs": [
+        [
+          {"text": "注文テーブルに顧客IDがあり、顧客テーブルに同じIDがあるとします。"},
+          {"text": "JOIN", "term_id": "join"},
+          {"text": "を使うと、共通の顧客IDを手がかりに注文と顧客の名前を並べて表示できます。"}
+        ],
+        [
+          {"text": "INNER JOIN", "term_id": "inner"},
+          {"text": "は条件に一致する行の組を返します。これに対して、"},
+          {"text": "LEFT JOIN", "term_id": "left"},
+          {"text": "は左側のテーブルの行をすべて残し、右側に一致する行がなければ右側の列をNULLで埋めます。"}
+        ]
+      ],
+      "terms": [
+        {"id": "join", "definition": "複数のテーブルから取り出した行を、指定した条件で結び付ける操作です。"},
+        {
+          "id": "inner",
+          "definition": "両方のテーブルで結合条件に一致する行の組を返す結合です。",
+          "example": "注文がある顧客の名前と、その顧客の注文番号を並べます。"
+        },
+        {
+          "id": "left",
+          "definition": "左側の行を残し、右側に一致する行があればその内容を結び付ける結合です。",
+          "example": "顧客を左側、注文を右側に置くと、まだ注文していない顧客も一覧に残ります。"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "all-customers",
+      "question": "顧客を左側、注文を右側に置きます。まだ一度も注文していない顧客も含めて一覧を作り、注文がある場合はその注文番号を表示するには、どの方法を選びますか？",
+      "choices": [
+        {"id": "inner", "text": "INNER JOINを使い、顧客IDが一致する顧客と注文の組を表示する。"},
+        {"id": "left", "text": "LEFT JOINを使い、すべての顧客を一覧に残して顧客IDが一致する注文があれば注文番号を表示する。"}
+      ],
+      "correct_choice_id": "left",
+      "explanation": "LEFT JOINは左側の顧客をすべて残します。注文がない顧客の注文番号はNULLになります。",
+      "reading_id": "join-overview"
+    },
+    {
+      "type": "quiz",
+      "id": "matching-customers",
+      "question": "顧客IDが一致した注文と顧客の組を表示する結合はどれですか？",
+      "choices": [
+        {"id": "inner", "text": "INNER JOIN"},
+        {"id": "left", "text": "LEFT JOIN"}
+      ],
+      "correct_choice_id": "inner",
+      "explanation": "INNER JOINは結合条件に一致する行の組だけを返します。"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教材ライブラリ</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/library.js"></script>
+</head>
+<body>
+  <main class="library">
+    <header class="library-header">
+      <h1>教材ライブラリ</h1>
+      <nav class="library-nav" aria-label="ライブラリ内の移動">
+        <button type="button" class="library-button" id="show-materials" aria-current="page">教材一覧</button>
+        <button type="button" class="library-button" id="show-trash">ゴミ箱</button>
+      </nav>
+    </header>
+
+    <form class="library-filters block" id="library-filters">
+      <label class="library-title-filter">教材タイトル
+        <input type="search" name="title">
+      </label>
+      <div class="library-field">
+        <label for="filter-kind">種類</label>
+        <select id="filter-kind" name="kind">
+          <option value="">すべて</option>
+          <option value="quiz">クイズ</option>
+          <option value="reading">読み物</option>
+        </select>
+      </div>
+      <div class="library-field">
+        <label for="filter-status">学習状態</label>
+        <select id="filter-status" name="status">
+          <option value="">すべて</option>
+          <option value="not_started">未着手</option>
+          <option value="in_progress">学習中</option>
+          <option value="completed">完了</option>
+        </select>
+      </div>
+      <fieldset class="library-date-filter">
+        <legend>最終学習日 <span id="library-timezone"></span></legend>
+        <label>開始日 <input type="date" name="studied_from"></label>
+        <label>終了日 <input type="date" name="studied_through"></label>
+      </fieldset>
+      <div class="library-actions">
+        <button class="action">検索</button>
+        <button type="button" class="library-button" id="clear-filters">条件をクリア</button>
+      </div>
+    </form>
+
+    <p id="library-status" class="library-status" role="status">教材を読み込んでいます…</p>
+    <section aria-labelledby="library-view-title">
+      <h2 id="library-view-title" tabindex="-1" hidden></h2>
+      <div id="library-content"></div>
+    </section>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-count">
+    <h2 id="delete-title">完全に削除しますか？</h2>
+    <p id="delete-count"></p>
+    <ul id="delete-targets"></ul>
+    <form method="dialog" class="library-actions">
+      <button value="cancel" class="library-button" autofocus>キャンセル</button>
+      <button value="delete" class="library-button danger">完全に削除</button>
+    </form>
+  </dialog>
+</body>
+</html>

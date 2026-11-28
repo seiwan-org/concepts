@@ -12,3 +12,16 @@
 - 読む: [knowledge/README.md](knowledge/README.md) から、分野 → トピックの順に辿る。
 - 書く: 残す解説は `knowledge/`、書き留めは `scratch/` に置く。書き方は各フォルダの `AGENTS.md` を参照。
 - エージェント向けのルールは [AGENTS.md](AGENTS.md) にまとめている。
+
+## エージェント用スキル
+
+スキルの実体は `.claude/skills/` にある。`.agents/skills` はそこへのシンボリックリンクで、Codex など Claude Code 以外のエージェントも同じスキルを使える（Windows で clone するとシンボリックリンクがただのテキストファイルになることがある）。
+
+| スキル | 用途 | 前提条件 |
+| --- | --- | --- |
+| `interactive-learning` | ブラウザで進めるクイズと読み物。学習記録は `~/.interactive-learning/` に保存される | Python 3.11 以上 |
+| `writing-mermaid-diagrams` | Mermaid 図の書き方 | なし（`TAVILY_API_KEY` があれば Web 検索も使う） |
+| `imagegen-cli` | 解説用の画像・アイコンの生成 | `imagegen` CLI と `OPENAI_API_KEY` か `GEMINI_API_KEY`。使う人だけ用意する。無ければこのスキルが使えないだけで、ほかに影響はない |
+
+- `imagegen-cli` は API の課金が発生する。依頼があるときだけ使う。
+- 既製スキルは seiwan が skill-tools で入れてコミットしている。更新も seiwan 側で行う（`.skill-tools/` はローカルの絶対パスを含むためコミットしない）。

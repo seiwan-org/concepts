@@ -1,0 +1,217 @@
+教材フォーマット v1
+
+目次
+  1. 教材 JSON の入力仕様
+  2. CLI の入出力
+  3. 画面用 HTTP API
+  4. 表示部品
+
+1. 教材 JSON の入力仕様
+
+入力は UTF-8 の JSON オブジェクト。最大 2 MiB。
+各オブジェクトは下記の必須・任意フィールドだけを受け付ける。
+任意フィールドは省略できる。指定する場合は記載の型に従う。
+通常の文字列には空白以外の文字が必要。段落の text の例外は下記を参照。
+ID は文字列で、パターン [a-zA-Z0-9][a-zA-Z0-9_-]{0,63} に全体が一致すること。
+
+列挙値
+  フィールド      JSON 型  許可値
+  schema_version  整数     1
+  blocks[].type   文字列   "reading"（読み物）、"quiz"（単一選択クイズ）
+
+教材オブジェクト
+  フィールド      必須  型・制約
+  schema_version  はい  上記の列挙値
+  title           はい  文字列
+  blocks          はい  ブロックの配列（1件以上）。配列順に表示する。
+
+reading ブロック
+  フィールド  必須  型・制約
+  type        はい  文字列 "reading"
+  id          はい  ID。全ブロック間で一意。
+  heading     はい  文字列
+  paragraphs  はい  段落の配列（1件以上）。各段落はテキスト要素の配列（1件以上）。
+  terms       いいえ  用語オブジェクトの配列（0件以上）。省略時は空配列相当。
+
+  テキスト要素
+    フィールド  必須  型・制約
+    text        はい  文字列。term_id を省略する場合は、空白だけでもよい。
+    term_id     いいえ  同じ reading の terms にある ID。
+    text は配列順にそのまま連結する。語間に必要な空白も指定する。
+    term_id を指定した text が、クリックできる用語の表示名になる。
+
+  用語オブジェクト
+    フィールド  必須  型・制約
+    id          はい  ID。同じ reading の terms 内で一意。
+    definition  はい  文字列
+    example     いいえ  文字列
+
+quiz ブロック
+  フィールド         必須  型・制約
+  type               はい  文字列 "quiz"
+  id                 はい  ID。全ブロック間で一意。
+  question           はい  文字列
+  choices            はい  選択肢オブジェクトの配列（2件以上）。
+  correct_choice_id  はい  同じ quiz の choices にある ID。
+  explanation        はい  文字列
+  reading_id         いいえ  同じ教材の reading ブロックの ID。前後どちらでも参照できる。
+
+  選択肢オブジェクト
+    フィールド  必須  型・制約
+    id          はい  ID。同じ quiz の choices 内で一意。
+    text        はい  文字列
+
+表示確認用の教材例は examples/lesson.json。
+
+2. CLI の入出力
+
+  python scripts/learning.py [--data-dir DIR] COMMAND  （Python 3.11 以上）
+  start                           サーバーを起動または再利用して {"origin": "..."} を返す。
+  library                         サーバーを起動または再利用して {"url": "http://127.0.0.1:<port>/library"} を返す。
+  search [FILTERS]                 教材の候補を {"materials": [...]} で返す。
+  attempts MATERIAL_VERSION_ID [--last-answered-since TIMESTAMP]
+                                  挑戦の履歴を {"attempts": [...]} で返す。
+  register MATERIAL.json          教材を検証し、教材版とセッションを作成する。
+  register -                      標準入力から教材を読む。
+  open SESSION_ID                 セッションを開く現在の URL を取得する。
+  retry SESSION_ID                同じ教材版で新しいセッションを作成する。
+  result SESSION_ID               セッションの進捗を SQLite から取得する。
+  result SESSION_ID --question ID  回答済みの1問の設問、選択肢、回答、正解、解説を取得する。
+  stop                            停止を確認して {"stopped": true} を返す。停止済みなら false。
+
+  register、open、retry は {"session_id": "...", "url": "..."} を返す。
+  登録するたびに新しい教材版が作られ、既存セッションの教材は最初の版に固定される。
+  既定の保存先は ~/.interactive-learning。そこに DB がなく、旧 macOS 保存先
+  ~/Library/Application Support/interactive-learning に DB がある場合は旧保存先を使う。
+  セッションの URL は http://127.0.0.1:<port>/sessions/<session_id>。
+  再起動後の URL は open または library で取得し、リンクをクリックして開く。
+  search、attempts、result はサーバーが停止中でも使える。
+  stop は {"stopped": true} を返す。起動中のサーバーがなければ false。
+
+  search のオプション（すべて任意。複数指定は AND）
+    --title TEXT                       大文字・小文字を区別しないタイトルの部分一致。
+    --kind quiz|reading                指定の種類を一つでも含む教材。
+    --status not_started|in_progress|completed
+                                       教材の学習状態。履歴に in_progress があればそれを優先し、
+                                       次に completed、どちらもなければ not_started。
+    --studied-from YYYY-MM-DD           最終学習日の下限を含む。
+    --studied-through YYYY-MM-DD        最終学習日の上限を含む。
+    --timezone ZONE                    日付判定のタイムゾーン。既定は UTC。
+                                       +09:00 のような固定オフセット、または利用環境に
+                                       タイムゾーンデータがある場合は Asia/Tokyo などの IANA 名。
+    --last-answered-since TIMESTAMP    最終回答日時の下限を含む。ISO 8601 の日時に
+                                       UTC オフセットまたは Z を付ける。
+
+  materials の要素は material_version_id（整数）、title、kinds（種類の配列）、
+  status、registered_at、last_used_at、saved_at、last_studied_at、last_answered_at、
+  has_undated_answers、attempt_count、continue_session_id を持つ。
+  attempts の要素は session_id、material_version_id、status、block_count、
+  answered_count、completed_reading_count、started_at、last_studied_at、
+  last_answered_at、has_undated_answers を持つ。これらの一覧には正解や解説を含めない。
+  日時は UTC の ISO 8601 文字列で、不明または未記録なら null。
+  continue_session_id は進行中の挑戦を優先し、次に未着手の挑戦を指す。該当なしなら null。
+  attempts は開始日時の降順。回答の新しさを比較する場合は last_answered_at を使う。
+  日付範囲を指定した検索では最終学習日が不明な教材を除外する。
+  回答日時で絞るときは、旧 DB から移行された日時不明の回答も
+  has_undated_answers: true の候補として返る。
+
+  通常の result の出力例
+
+  {
+    "session_id": "...",
+    "material_version_id": 1,
+    "status": "in_progress",
+    "answers": [{"question_id": "matching-rows", "choice_id": "left", "correct": false}],
+    "completed_reading_ids": []
+  }
+
+  result.status の列挙値（文字列）
+    "not_started"  回答・読了の保存が0件。
+    "in_progress"  回答・読了の一部を保存済み。
+    "completed"    全問の回答と全読み物の明示的な読了を保存済み。
+  詳細取得で設問を指定する際は、answers に含まれる question_id を使う。
+  詳細出力には session_id、material_version_id、question_id、choice_id、
+  correct（真偽値）、question、choices、correct_choice_id、explanation が含まれる。
+  選んだ選択肢と正解の表示文は、それぞれ choice_id と correct_choice_id に対応する
+  choices の text。
+  エラーは非ゼロ終了とともに {"error":{"code":"invalid_input","field":"$.blocks[0].type",
+  "message":"Expected quiz or reading"}} の形式で stdout に返る。
+  CLI の error.code の列挙値（文字列）
+    "invalid_input"  入力エラー。error.field が付く。
+    "not_found"      教材・セッションが存在しないか、指定の設問に回答がない。
+    "runtime_error"  起動、ストレージ、ファイルの読み込みなどの実行時エラー。
+
+3. 画面用 HTTP API（セッションの URL と同じオリジン）
+
+  GET  /api/sessions/<session_id>
+       result と同じ進捗に加え、表示用の material を返す。
+       クイズブロックの correct_choice_id と explanation は除外する。
+       回答済みの answers の各要素には explanation が付く。
+  POST /api/sessions/<session_id>/answers/<question_id>
+       {"choice_id":"left"} を送信。確定した question_id、choice_id、correct、
+       explanation を返す。同じ問題を再送すると最初の確定結果を返す。
+  POST /api/sessions/<session_id>/readings/<reading_id>
+       {} を送信。{"reading_id":"intro","completed":true} を返す。再送しても1件として記録する。
+
+  ライブラリ
+
+  /library では web/library.html を配信する。教材画面の「教材ライブラリに戻る」からも開ける。
+  GET / は /library へ 303 リダイレクトする。旧 /library/access/… は 404 を返す。
+  保存した旧リンクは library コマンドで現在の URL を取得し直す。
+  ランタイムは 127.0.0.1 で待ち受け、同じマシンから接続するプロセスを信頼する。
+  /library と /library/api/ は URL や Cookie による認証なしで利用できる。
+  接続できるローカルプロセスは履歴を閲覧・更新・削除できる。
+  ライブラリ API は CORS による外部オリジンからの読み取りを許可しない。
+
+  GET  /library/api/materials
+       search と同じ絞り込み・出力。クエリキーは title、kind、status、studied_from、
+       studied_through、timezone、last_answered_since。固定オフセットの + は %2B にする。
+  GET  /library/api/materials/<material_version_id>/attempts
+       attempts と同じ出力。last_answered_since で絞り込める。
+  GET  /library/api/sessions/<session_id>/questions/<question_id>
+       result SESSION_ID --question QUESTION_ID と同じ回答済み設問詳細。
+  POST /library/api/materials/<material_version_id>/resume
+       {} を送信。進行中、未着手の順で挑戦を再開する。該当がなければ新しく作る。
+  POST /library/api/materials/<material_version_id>/retry
+       {} を送信。新しい挑戦を作る。resume と retry は
+       {"session_id":"...","url":"/sessions/..."} を返す。
+  POST /library/api/materials/<material_version_id>/saved
+       {"saved":true} で保存、{"saved":false} で保存解除。{"saved_at": 日時または null} を返す。
+  GET  /library/api/trash
+       {"materials":[...],"attempts":[...]} を返す。教材リストの要素は
+       material_version_id、title、trashed_at、attempt_count を持つ。
+       履歴リストの要素は、ゴミ箱外の教材で個別に移動された挑戦であり、
+       session_id、material_version_id、title、started_at、trashed_at を持つ。
+  POST /library/api/trash/move
+  POST /library/api/trash/restore
+  POST /library/api/trash/preview
+       {"material_ids":[1],"session_ids":[]} の形式で対象を指定する。空の配列も渡す。
+       move と restore は {"ok":true} を返す。preview は対象の ID 配列、
+       materials（各要素に material_version_id、title、delete_material、attempt_count）、
+       全体の attempt_count、token を返す。
+  POST /library/api/trash/delete
+       教材名と削除対象の挑戦件数の確認後に、preview の JSON 全体をそのまま送信する。
+       成功時は削除した対象の確認データを返す。409 の場合は改めてプレビューと確認を行う。
+
+  画面用 API の POST は Content-Type: application/json とランタイムのオリジンを示す Origin が必要。
+  ブラウザでの同一オリジン POST ではブラウザが Origin を設定する。
+  入力エラーは 400（読み込みの時間切れは 408、サイズ超過は 413、Content-Type の不一致は 415）。
+  Host・Origin の欠落や不一致は 403、対象不明は 404、削除対象の状態変更などは 409、
+  実行時エラーは 500。ゴミ箱の教材・挑戦は進捗取得、回答、読了、再挑戦の対象外となる。
+  エラー本体は CLI と同じ JSON 形式。HTTP の error.code は "invalid_input"、
+  "not_found"、"runtime_error"、"forbidden"、"conflict"。
+  教材画面の HTML は web/index.html。静的アセットは
+  /assets/{styles.css,app.js,quiz.js,reading.js,library.js}。
+
+4. 表示部品
+
+  web/app.js が blocks の並び順で表示し、共通の進捗を更新する。
+  quiz は web/quiz.js で単一選択と回答確定を表示し、サーバーで採点・保存した
+  正誤と解説を表示する。reading_id があれば該当する読み物へのリンクを表示する。
+  reading は web/reading.js で段落と用語ボタンを表示する。
+  用語の補足はダイアログに開き、読了は「読了にする」で保存する。
+  教材の文字列はテキストとして描画する。クイズの確定回答と読了は再読み込みで復元する。
+  両方の部品を使った確認用教材は examples/lesson.json。
+  部品を追加するときは scripts/material.py の入力検証、画面の型と表示部品の対応、
+  この仕様と examples/lesson.json を更新する。学習結果を保存する部品では、保存・
+  結果取得・完了判定の契約も更新する。

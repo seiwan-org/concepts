@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-done
 ---
 
 # Step4: 既製スキルの導入と .agents/skills のシンボリックリンク
@@ -48,9 +48,7 @@ status: planning-breakdown
 - `imagegen-cli` は課金が発生する。ルート `AGENTS.md` のガードレール（依頼があるときだけ）とそろえる。
 - Windows で clone するとシンボリックリンクがただのテキストファイルになることがある。2人とも Mac なら問題ないが、README に一言書く。
 
-### 着手前にユーザーに確認すること
-
-- imagegen を使えない人がいる場合の扱い（README に「使う人だけ CLI を入れる」と書く想定）
+- imagegen を使えない人がいる場合は、スキルはコミットしたまま README に「使う人だけ CLI と API キーを用意する」と書く（着手前のユーザー回答）。
 
 ## ルール更新ポイント
 
@@ -64,3 +62,4 @@ status: planning-breakdown
 ## 実行中に判明した変更
 
 - Step1 実行中（2026-11-28）: ルート `AGENTS.md` にスキル一覧を置かないことになった。「やること」「触るファイル」「ルール更新ポイント」から AGENTS.md への追記を外した。
+- Step4（2026-11-28）: 計画どおり3スキルを導入。`interactive-learning` は学習記録を `~/.interactive-learning/` に保存しリポジトリを汚さないことを確認し、README の表に書き添えた。

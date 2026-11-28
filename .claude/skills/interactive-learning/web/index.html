@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学習セッション</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="lesson-header">
+      <a class="library-return" href="/library">教材ライブラリに戻る</a>
+      <h1 id="lesson-title">学習セッション</h1>
+      <div id="lesson-progress" hidden>
+        <label for="progress-bar" id="progress-label" role="status"></label>
+        <progress id="progress-bar"></progress>
+      </div>
+      <p id="load-status" role="status">教材を読み込んでいます…</p>
+      <button type="button" class="action" id="reload-lesson" hidden>教材を読み込む</button>
+    </header>
+    <div id="lesson-blocks"></div>
+  </main>
+
+  <dialog id="term-dialog" aria-labelledby="term-title" aria-describedby="term-definition">
+    <h2 id="term-title"></h2>
+    <p id="term-definition"></p>
+    <div id="term-example" class="example">
+      <h3>例</h3>
+      <p></p>
+    </div>
+    <form method="dialog">
+      <button class="action" autofocus>閉じる</button>
+    </form>
+  </dialog>
+</body>
+</html>
