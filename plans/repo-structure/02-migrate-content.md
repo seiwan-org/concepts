@@ -1,6 +1,6 @@
 ---
 type: Plan Step
-status: planning-breakdown
+status: implementing-started
 ---
 
 # Step2: 既存ノートを新しい構成へ移す
