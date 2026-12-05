@@ -3,7 +3,7 @@
 対象: [PostgreSQLのMVCCの基礎](./01-basics.md) を読んだ人
 ゴール: 「テーブルが膨れて遅くなった」「autovacuum が終わらない」「wraparound の警告が出た」を、**VACUUM がなぜ掃除できなかったのか** で説明し、手を打てるようになる
 
-関連: [Serializable と異常現象](./03-serializable.md) / [InnoDB との比較](./04-vs-innodb.md) / [ロック: ジョブキュー](../postgres-lock/04-job-queue.md) / [インデックス: ページ分割と断片化](../index/03-page-split.md)
+関連: [Serializable と異常現象](./03-serializable.md) / [InnoDB との比較](./04-vs-innodb.md) / [ロック: ジョブキュー](../postgres-lock/04-job-queue.md) / [インデックス: ページ分割と断片化](../index/04-page-split.md)
 
 ---
 
@@ -128,7 +128,7 @@ autovacuum は、テーブルごとに次の条件を満たすと VACUUM しま�
 
 10億行のテーブルでは、2億個のゴミが溜まるまで掃除されません（PG18 では上限 `autovacuum_vacuum_max_threshold`（デフォルト1億）が追加されました）。
 
-INSERT だけのテーブルは、PG13 以降は挿入件数でも起動します（`autovacuum_vacuum_insert_threshold` / `..._insert_scale_factor`）。これがないと Visibility Map が更新されず、Index-Only Scan が効かない（→ [カバリングインデックス](../index/02-covering.md)）、凍結がまとめて来る、といった問題がありました。
+INSERT だけのテーブルは、PG13 以降は挿入件数でも起動します（`autovacuum_vacuum_insert_threshold` / `..._insert_scale_factor`）。これがないと Visibility Map が更新されず、Index-Only Scan が効かない（→ [カバリングインデックス](../index/03-covering.md)）、凍結がまとめて来る、といった問題がありました。
 
 ### 起動しても遅い: コスト制限
 

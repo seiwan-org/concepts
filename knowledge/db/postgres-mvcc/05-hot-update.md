@@ -3,7 +3,7 @@
 対象: [PostgreSQLのMVCCの基礎](./01-basics.md) §7「HOT（Heap-Only Tuple）更新」を読んだ人
 ゴール: 自分のテーブルで HOT 更新が効いているかを `pg_stat_user_tables` で確かめ、効いていないときの理由（インデックス列の更新・ページの空き不足）を説明できるようになる
 
-関連: [VACUUMと膨張](./02-vacuum-bloat.md) / [InnoDB との比較](./04-vs-innodb.md) / [インデックス: カバリング](../index/02-covering.md) / [ロック: ジョブキュー](../postgres-lock/04-job-queue.md)
+関連: [VACUUMと膨張](./02-vacuum-bloat.md) / [InnoDB との比較](./04-vs-innodb.md) / [インデックス: カバリング](../index/03-covering.md) / [ロック: ジョブキュー](../postgres-lock/04-job-queue.md)
 
 ---
 
@@ -77,7 +77,7 @@ flowchart TD
 ```
 
 - **`n_tup_newpage_upd` が多い** → 条件2（ページの空き）で外れている。更新の多いテーブルなら `fillfactor` を下げて（例: 90）ページに空きを残すと、HOT が増えやすい。
-- **`n_tup_upd - n_tup_hot_upd - n_tup_newpage_upd` が多い** → 新版は同じページに入ったのに HOT にならなかった。つまり条件1（インデックス列を変えた）で外れている。更新している列にインデックスが本当に必要かを見直す。カバリングインデックスの `INCLUDE` 列も対象になる点に注意（[インデックス: カバリング](../index/02-covering.md)）。
+- **`n_tup_upd - n_tup_hot_upd - n_tup_newpage_upd` が多い** → 新版は同じページに入ったのに HOT にならなかった。つまり条件1（インデックス列を変えた）で外れている。更新している列にインデックスが本当に必要かを見直す。カバリングインデックスの `INCLUDE` 列も対象になる点に注意（[インデックス: カバリング](../index/03-covering.md)）。
 
 `fillfactor` を下げなくても HOT 更新は起きます。新しい行が自然に別のページへ移り、空きのあるページが残るためです。`fillfactor` は、統計で条件2が原因とわかってから下げれば十分です。
 

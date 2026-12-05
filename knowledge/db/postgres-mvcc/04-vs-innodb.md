@@ -3,7 +3,7 @@
 対象: [PostgreSQLのMVCCの基礎](./01-basics.md) を読んだ人
 ゴール: 同じ「MVCC」でも、**古い版をどこに置くか** で何が変わるのか（VACUUM の有無、UPDATE のコスト、長いトランザクションの痛み方、分離レベルの挙動）を説明できるようになる
 
-関連: [VACUUMと膨張](./02-vacuum-bloat.md) / [Serializable と異常現象](./03-serializable.md) / [インデックス: カバリング](../index/02-covering.md) / [インデックス: LSM-Tree](../index/05-lsm-tree.md)
+関連: [VACUUMと膨張](./02-vacuum-bloat.md) / [Serializable と異常現象](./03-serializable.md) / [インデックス: クラスタ化と非クラスタ化](../index/02-clustered.md) / [インデックス: カバリング](../index/03-covering.md) / [インデックス: LSM-Tree](../index/06-lsm-tree.md)
 
 ---
 
@@ -25,7 +25,7 @@ Oracle も InnoDB と同じ undo 型、SQL Server の RCSI（Read Committed Snap
 
 ### 行の隠し列
 
-InnoDB のテーブルは **主キー順の B+Tree（クラスタ化インデックス）** そのものです（→ [カバリングインデックス](../index/02-covering.md)）。各行には隠し列があります。
+InnoDB のテーブルは **主キー順の B+Tree（クラスタ化インデックス）** そのものです（→ [クラスタ化と非クラスタ化](../index/02-clustered.md)）。各行には隠し列があります。
 
 | 隠し列 | 意味 | PostgreSQL で近いもの |
 |---|---|---|
@@ -94,6 +94,8 @@ PostgreSQL: インデックスは「ヒープ上の物理位置（ctid）」を�
 InnoDB:     セカンダリインデックスは「主キーの値」を指す
 ```
 
+この「行の場所」の持ち方の違い自体は [クラスタ化と非クラスタ化 §3](../index/02-clustered.md) で説明しています。ここでは MVCC の UPDATE で何が起きるかを見ます。
+
 | | PostgreSQL | InnoDB |
 |---|---|---|
 | インデックス列 **以外** を UPDATE | 新しい版の位置が変わるので、**全インデックスにエントリ追加**（HOT 更新なら回避） | 行はその場で書き換え。**セカンダリインデックスは触らない** |
@@ -112,7 +114,7 @@ PostgreSQL 側は HOT 更新（基礎編 §7）、PG14 のボトムアップ削�
 | 判断材料 | Visibility Map（ページ全体が全員に見えるか） | ページの `PAGE_MAX_TRX_ID`（ページを最後に変えたトランザクション） |
 | 見えるか分からないとき | ヒープを読みに行く（Heap Fetches） | クラスタ化インデックスを読みに行く |
 
-詳しくは [カバリングインデックス](../index/02-covering.md) §3 で扱っています。
+詳しくは [カバリングインデックス](../index/03-covering.md) §3 で扱っています。
 
 ### 3.5 ロールバックとクラッシュリカバリ
 

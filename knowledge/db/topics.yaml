@@ -1,7 +1,7 @@
 # 分野 db のトピック一覧（SSOT）。README.md の一覧は `just index` で生成する。
 topics:
   - slug: index
-    summary: インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル）
+    summary: インデックスの仕組み（B-Tree・クラスタ化 / 非クラスタ化・カバリング・LSM-Tree・全文検索・ベクトル）
   - slug: nosql-basics
     summary: NoSQL の基礎と種類（RDB との違い・CAP・データモデリング・DynamoDB / Cosmos DB への橋渡し）
   - slug: paging
