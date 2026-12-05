@@ -1,0 +1,11 @@
+{
+  "name": "vitest-time-ci-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check-reproductions.mjs"
+  },
+  "devDependencies": {
+    "vitest": "3.2.6"
+  }
+}

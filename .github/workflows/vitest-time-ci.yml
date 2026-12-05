@@ -1,0 +1,31 @@
+name: Vitest time reproductions
+
+on:
+  push:
+    branches:
+      - codex/vitest-time-ci
+    paths:
+      - .github/workflows/vitest-time-ci.yml
+      - examples/vitest-time-ci/**
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: examples/vitest-time-ci
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install dependencies from lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Verify Before and After results
+        run: npm test
