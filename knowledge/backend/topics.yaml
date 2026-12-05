@@ -1,0 +1,4 @@
+# 分野 backend のトピック一覧（SSOT）。README.md の一覧は `just index` で生成する。
+topics:
+  - slug: graceful-shutdown
+    summary: グレースフルシャットダウン（シグナル・HTTP サーバーとワーカーの止め方・後片付けの順序・Kubernetes / ECS / Container Apps・タイムアウトの予算）

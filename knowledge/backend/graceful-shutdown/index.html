@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>グレースフルシャットダウンのタイムライン</title>
+<style>
+:root{--ink:#142c27;--muted:#567069;--paper:#f7f8f3;--line:#dbe4da;--green:#176b56;--mint:#dcefe4;--orange:#ab5030;--red:#b23a3a;--navy:#173b34;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8b42;outline-offset:3px}
+.shell{max-width:1100px;margin:auto;padding:0 28px}
+header{padding:56px 0 28px}.eyebrow{font:700 11px var(--mono);letter-spacing:.16em;color:var(--green);text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.3;letter-spacing:-.04em;margin:12px 0}.lead{color:var(--muted);max-width:760px;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px}
+.control{display:grid;gap:4px}.control label{font-size:13px;font-weight:700}.control small{color:var(--muted);font-size:12px;line-height:1.5}
+.control input[type=range]{width:100%;accent-color:var(--green)}.control output{font:700 13px var(--mono);color:var(--green)}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.modes button{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:13px}.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.timeline{position:relative;margin-top:8px}
+.row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin:10px 0}.row .name{font-size:12px;font-weight:700;color:var(--muted);text-align:right;line-height:1.4}
+.track{position:relative;height:30px;background:#eef2ec;border-radius:4px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:11px var(--mono);white-space:nowrap;overflow:hidden;padding:0 4px}
+.s-route{background:#cbe9d9;color:#145744}.s-gap{background:#f6d4cb;color:var(--red);font-weight:700}.s-wait{background:#e6ece4;color:#4b6159}.s-drain{background:#9fd3b8;color:#123f33}.s-clean{background:#d7e6f5;color:#22466b}.s-cut{background:repeating-linear-gradient(45deg,#f6d4cb,#f6d4cb 6px,#fbe9e4 6px,#fbe9e4 12px);color:var(--red);font-weight:700}.s-lb{background:#fbebd9;color:#8a4b1c}
+.marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red);z-index:2}.marker span{position:absolute;top:-20px;left:4px;font:700 11px var(--mono);color:var(--red);white-space:nowrap}
+.marker.term{background:var(--ink)}.marker.term span{color:var(--ink)}
+.axis{position:relative;height:20px;margin-left:162px;font:11px var(--mono);color:var(--muted)}.axis span{position:absolute;transform:translateX(-50%)}
+.verdicts{display:grid;gap:10px}.verdict{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:6px;font-size:14px}
+.verdict.ok{background:#edf5ed;color:#2c5243}.verdict.ng{background:#fbebe6;color:#7d2b22}.verdict b{font:700 12px var(--mono);white-space:nowrap;padding-top:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--muted)}a{color:var(--green)}
+footer{padding:20px 0 48px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.shell{padding:0 18px}.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .name{text-align:left}.axis{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="shell">
+  <div class="eyebrow">Graceful shutdown / timeline</div>
+  <h1>止めるときの時間を、<br>動かして確かめる。</h1>
+  <p class="lead">停止の合図から強制終了まで、各層のタイムアウトがどう重なるかを図にしました。値を変えると、リクエストが落ちる隙間や SIGKILL に切られる部分が赤く表示されます。詳しい説明は <a href="./README.md">README</a> の各章にあります。</p>
+</header>
+<main class="shell">
+  <section class="panel" aria-labelledby="h-settings">
+    <h2 id="h-settings" style="font-size:18px;margin:0 0 12px">基盤と設定</h2>
+    <div class="modes" role="group" aria-label="基盤の種類">
+      <button type="button" data-mode="k8s" aria-pressed="true">Kubernetes（並行して進む）</button>
+      <button type="button" data-mode="ecs" aria-pressed="false">ECS + ALB（外してから SIGTERM）</button>
+    </div>
+    <div class="controls">
+      <div class="control" id="c-prop"><label for="prop">振り分け先から外れるまで <output id="o-prop"></output></label><input id="prop" type="range" min="0" max="30" value="5"><small>K8s: Endpoints の更新が届くまで</small></div>
+      <div class="control" id="c-pre"><label for="pre">preStop の待ち <output id="o-pre"></output></label><input id="pre" type="range" min="0" max="30" value="0"><small>SIGTERM の前に待つ時間</small></div>
+      <div class="control" id="c-lb"><label for="lb">登録解除の遅延 <output id="o-lb"></output></label><input id="lb" type="range" min="0" max="120" value="30"><small>ALB が処理中の接続を待つ最大時間</small></div>
+      <div class="control"><label for="req">最長のリクエスト <output id="o-req"></output></label><input id="req" type="range" min="1" max="60" value="10"><small>処理中の仕事が終わるまでの時間</small></div>
+      <div class="control"><label for="drain">アプリが処理中を待つ期限 <output id="o-drain"></output></label><input id="drain" type="range" min="0" max="60" value="15"><small>SIGTERM 後、これを過ぎたら打ち切る</small></div>
+      <div class="control"><label for="clean">後片付け <output id="o-clean"></output></label><input id="clean" type="range" min="0" max="20" value="3"><small>接続を閉じる・flush</small></div>
+      <div class="control"><label for="grace">基盤の猶予 <output id="o-grace"></output></label><input id="grace" type="range" min="5" max="120" value="30"><small id="grace-help">terminationGracePeriodSeconds</small></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-timeline">
+    <h2 id="h-timeline" style="font-size:18px;margin:0 0 18px">タイムライン</h2>
+    <div class="timeline" id="timeline"></div>
+    <div class="axis" id="axis"></div>
+    <div class="legend">
+      <span><i class="s-route"></i>まだ振り分けてくる</span>
+      <span><i class="s-gap"></i>受付停止後に届く（落ちる）</span>
+      <span><i class="s-lb"></i>LB が処理中を待つ</span>
+      <span><i class="s-wait"></i>preStop の待ち</span>
+      <span><i class="s-drain"></i>処理中を待つ</span>
+      <span><i class="s-clean"></i>後片付け</span>
+      <span><i class="s-cut"></i>打ち切られる</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-verdict">
+    <h2 id="h-verdict" style="font-size:18px;margin:0 0 12px">判定</h2>
+    <div class="verdicts" id="verdicts" aria-live="polite"></div>
+    <p class="note">単純化したモデルです。実際の値は基盤・LB・アプリの実装と負荷によって変わります。負荷をかけながらのデプロイで確かめてください（<a href="./08-timeout-budget.md">08 章</a>）。</p>
+  </section>
+</main>
+<footer class="shell">説明用のシミュレーションです。</footer>
+<script>
+(() => {
+  const ids = ['prop','pre','lb','req','drain','clean','grace'];
+  const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  let mode = 'k8s';
+
+  document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  ids.forEach(id => el[id].addEventListener('input', render));
+
+  function seg(cls, from, to, total, label) {
+    if (to <= from) return '';
+    const l = from / total * 100, w = (to - from) / total * 100;
+    return `<div class="seg ${cls}" style="left:${l}%;width:${w}%" title="${label}">${w > 7 ? label : ''}</div>`;
+  }
+  function marker(cls, t, total, label) {
+    return `<div class="marker ${cls}" style="left:${Math.min(t / total * 100, 99.6)}%"><span>${label}</span></div>`;
+  }
+  function row(name, inner) {
+    return `<div class="row"><div class="name">${name}</div><div class="track">${inner}</div></div>`;
+  }
+
+  function render() {
+    const v = Object.fromEntries(ids.map(id => [id, Number(el[id].value)]));
+    ids.forEach(id => document.getElementById('o-' + id).textContent = v[id] + ' 秒');
+    const k8s = mode === 'k8s';
+    document.getElementById('c-prop').style.display = k8s ? '' : 'none';
+    document.getElementById('c-pre').style.display = k8s ? '' : 'none';
+    document.getElementById('c-lb').style.display = k8s ? 'none' : '';
+    document.getElementById('grace-help').textContent = k8s ? 'terminationGracePeriodSeconds（preStop を含む）' : 'stopTimeout（SIGTERM から数える）';
+
+    // t=0: 削除の開始。各イベントの時刻を求める
+    let routeEnd, sigterm, graceStart, lbEnd = 0;
+    if (k8s) {
+      routeEnd = v.prop;            // 振り分けが止まる
+      sigterm = Math.min(v.pre, v.grace); // preStop の後に SIGTERM
+      graceStart = 0;
+    } else {
+      // ECS: 登録解除 → 処理中が終わるか遅延が切れたら完了 → SIGTERM
+      routeEnd = 0;
+      lbEnd = Math.min(v.lb, v.req);
+      sigterm = lbEnd;
+      graceStart = sigterm;
+    }
+    const kill = graceStart + v.grace;
+    const listenClose = sigterm;    // SIGTERM で受付停止
+    // 処理中の仕事: k8s は振り分けが止まる直前に届いたリクエストが最も遅く終わる
+    const lastArrival = k8s ? Math.max(routeEnd, 0) : 0;
+    const workDone = k8s ? Math.max(sigterm, Math.min(lastArrival, listenClose) + v.req) : sigterm; // ECS: 残った処理中は ALB が切っている
+    const drainDeadline = sigterm + v.drain;
+    const drainEnd = Math.min(workDone, drainDeadline);
+    const cleanEnd = drainEnd + v.clean;
+    const exitAt = Math.min(cleanEnd, kill);
+
+    const total = Math.max(kill, cleanEnd, routeEnd, 10) * 1.08;
+
+    let html = '';
+    // 振り分け
+    let route = '';
+    if (k8s) {
+      route += seg('s-route', 0, Math.min(routeEnd, listenClose), total, '受け付ける');
+      route += seg('s-gap', listenClose, routeEnd, total, '落ちる');
+    } else {
+      route += seg('s-lb', 0, lbEnd, total, 'LB が待つ');
+    }
+    html += row(k8s ? '振り分け<br>(kube-proxy)' : '振り分け<br>(ALB)', route);
+    // アプリ
+    let app = '';
+    if (k8s) app += seg('s-wait', 0, sigterm, total, 'preStop');
+    else app += seg('s-route', 0, sigterm, total, '処理中を終える');
+    app += seg('s-drain', sigterm, Math.min(drainEnd, kill), total, '処理中を待つ');
+    app += seg('s-clean', Math.min(drainEnd, kill), Math.min(cleanEnd, kill), total, '後片付け');
+    if (cleanEnd > kill) app += seg('s-cut', kill, cleanEnd, total, 'SIGKILL で消える');
+    html += row('アプリ', app);
+    // マーカー
+    html += `<div style="position:absolute;inset:0 0 0 162px;pointer-events:none">${marker('term', sigterm / 1, total, 'SIGTERM')}${marker('', kill, total, 'SIGKILL')}</div>`;
+    document.getElementById('timeline').innerHTML = html;
+
+    const ticks = [];
+    const step = total > 80 ? 20 : total > 40 ? 10 : 5;
+    for (let t = 0; t <= total; t += step) ticks.push(`<span style="left:${t / total * 100}%">${t}s</span>`);
+    document.getElementById('axis').innerHTML = ticks.join('');
+
+    // 判定
+    const out = [];
+    if (k8s && routeEnd > listenClose) {
+      out.push(['ng', 'DROP', `受付を止めた後も ${routeEnd - listenClose} 秒間リクエストが届き、接続拒否になります。preStop の待ちを「外れるまで」の ${v.prop} 秒以上にします（06 章）。`]);
+    } else if (k8s) {
+      out.push(['ok', 'ROUTE', '振り分け先から外れてから受付を止めているので、届いたリクエストは落ちません。']);
+    } else {
+      out.push(['ok', 'ROUTE', 'ECS は登録解除が終わってから SIGTERM を送るので、受付停止の隙間はありません。']);
+      if (v.lb < v.req) out.push(['ng', 'LB', `登録解除の遅延 ${v.lb} 秒が最長のリクエスト ${v.req} 秒より短く、遅延が切れた時点の処理中のリクエストは ALB に切られます（07 章）。`]);
+    }
+    if (workDone > drainDeadline) {
+      out.push(['ng', 'CUT', `処理中の仕事が終わるより先にアプリの期限（SIGTERM から ${v.drain} 秒）が来て、残りを打ち切ります。期限を最長のリクエストより長くします（03 章）。`]);
+    }
+    if (cleanEnd > kill) {
+      out.push(['ng', 'KILL', `停止処理が基盤の猶予に収まらず、${(cleanEnd - kill)} 秒分が SIGKILL で消えます（終了コード 137）。猶予を ${Math.ceil(cleanEnd - graceStart + 3)} 秒以上にするか、アプリの期限を短くします（08 章）。`]);
+    } else {
+      out.push(['ok', 'EXIT', `${exitAt} 秒で exit 0。SIGKILL まで ${kill - exitAt} 秒の余裕があります。`]);
+    }
+    document.getElementById('verdicts').innerHTML = out.map(([c, b, t]) => `<div class="verdict ${c}"><b>${c === 'ok' ? '✓' : '✕'} ${b}</b><span>${t}</span></div>`).join('');
+  }
+  render();
+})();
+</script>
+</body>
+</html>

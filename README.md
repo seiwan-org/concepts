@@ -22,7 +22,7 @@
 | `scratch-note` | 気になったことを `scratch/` に短期メモとして書く | なし |
 | `knowledge-topic` | 長期の解説トピックを `knowledge/` に作る・書き足す（scratch からの昇格も） | なし |
 | `interactive-learning` | ブラウザで進めるクイズと読み物。学習記録は `~/.interactive-learning/` に保存される | Python 3.11 以上 |
-| `diagram` | 図の形式（Mermaid・画像・HTML）の選び方と Mermaid の書き方 | なし |
+| `diagram` | 図の形式（Mermaid・画像・HTML）の選び方と Mermaid の書き方。`just mermaid` で描画を検査する | 検査を使うときだけ uv・pnpm・Chrome |
 | `imagegen-cli` | 解説用の画像・アイコンの生成 | `imagegen` CLI と `OPENAI_API_KEY` か `GEMINI_API_KEY`。使う人だけ用意する。無ければこのスキルが使えないだけで、ほかに影響はない |
 
 - `imagegen-cli` は API の課金が発生する。依頼があるときだけ使う。
