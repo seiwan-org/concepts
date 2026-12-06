@@ -22,8 +22,10 @@
 | `scratch-note` | 気になったことを `scratch/` に短期メモとして書く | なし |
 | `knowledge-topic` | 長期の解説トピックを `knowledge/` に作る・書き足す（scratch からの昇格も） | なし |
 | `interactive-learning` | ブラウザで進めるクイズと読み物。学習記録は `~/.interactive-learning/` に保存される | Python 3.11 以上 |
+| `web-lookup` | Web 検索・公式ドキュメント・ライブラリ API・既知 URL の本文取得 | uv。検索先によっては API キー（使う人だけ用意する） |
 | `diagram` | 図の形式（Mermaid・画像・HTML）の選び方と Mermaid の書き方。`just mermaid` で描画を検査する | 検査を使うときだけ uv・pnpm・Chrome |
 | `imagegen-cli` | 解説用の画像・アイコンの生成 | `imagegen` CLI と `OPENAI_API_KEY` か `GEMINI_API_KEY`。使う人だけ用意する。無ければこのスキルが使えないだけで、ほかに影響はない |
 
 - `imagegen-cli` は API の課金が発生する。依頼があるときだけ使う。
-- 既製スキルは seiwan が skill-tools で入れてコミットしている。更新も seiwan 側で行う（`.skill-tools/` はローカルの絶対パスを含むためコミットしない）。
+- 既製スキル（`web-lookup`・`interactive-learning`・`imagegen-cli`）は seiwan が skill-tools で入れてコミットしている。更新も seiwan 側で行う（`.skill-tools/` はローカルの絶対パスを含むためコミットしない）。`scratch-note`・`knowledge-topic`・`diagram` はこのリポジトリ用に書いたスキルで、ここで直す。
+- スキルの置き方の規約は [AGENTS.md](AGENTS.md)「共通ベースライン」8。

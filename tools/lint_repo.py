@@ -13,6 +13,7 @@ Those files are the source of truth: when a rule changes there, change this scri
 
 Checks:
     - root / knowledge / scratch have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
+    - the first line of the root AGENTS.md links README.md
     - no AGENTS.md / CLAUDE.md below knowledge/ and scratch/
     - 分野 / トピック names are kebab-case; 分野 has only README.md and topics.yaml
     - each トピック has README.md with frontmatter authors / created / updated
@@ -110,6 +111,11 @@ class Linter:
             claude = folder / "CLAUDE.md"
             if claude.exists() and claude.read_text(encoding="utf-8").strip() != CLAUDE_BODY:
                 self.err(claude, 1, f"CLAUDE.md の中身は `{CLAUDE_BODY}` の1行だけにする")
+        agents = self.root / "AGENTS.md"
+        if agents.exists():
+            lines = [l for l in agents.read_text(encoding="utf-8").splitlines() if l.strip()]
+            if not lines or "](README.md)" not in lines[0]:
+                self.err(agents, 1, "AGENTS.md の冒頭の行で README.md を指す（共通ベースライン 1）")
         for top in ("knowledge", "scratch"):
             for name in RULE_FILES:
                 for path in sorted((self.root / top).glob(f"*/**/{name}")):
