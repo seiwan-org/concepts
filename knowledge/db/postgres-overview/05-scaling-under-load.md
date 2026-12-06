@@ -209,4 +209,4 @@ ORDER BY id LIMIT 10 FOR UPDATE SKIP LOCKED;
 
 ## 関連
 
-- 設計サンプル: IoT テレメトリ（design リポジトリの `reading/iot-telemetry/01-design.md`）、マルチテナント SaaS（design リポジトリの `reading/saas-multi-tenant/01-design.md`）
+- 設計サンプル: IoT テレメトリ（design リポジトリの `reading/system/iot-telemetry/01-design.md`）、マルチテナント SaaS（design リポジトリの `reading/system/saas-multi-tenant/01-design.md`）

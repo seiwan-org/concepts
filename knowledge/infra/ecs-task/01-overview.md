@@ -87,7 +87,7 @@ stateDiagram-v2
 3. `stopTimeout`(既定 30 秒、Fargate は最大 120 秒)待っても終わらなければ **SIGKILL**
 
 → アプリは SIGTERM を受けたら「新規受付をやめ、処理中のものを片付け、メモリ上のバッファを吐き出して終了」するよう作る。
-例: URL 短縮の設計（design リポジトリの `reading/url-shortener/aws.md`） で「1 秒ぶん溜めて SQS に送る」クリックのバッファは、SIGTERM 時にフラッシュしないと失われる。
+例: URL 短縮の設計（design リポジトリの `reading/system/url-shortener/aws.md`） で「1 秒ぶん溜めて SQS に送る」クリックのバッファは、SIGTERM 時にフラッシュしないと失われる。
 
 - 停止したタスクは **作り直されるのではなく、別の新しいタスクに置き換わる**(IP もメモリも引き継がない)。だからタスクは **使い捨て(ephemeral)** として設計する
 - 停止理由は `stoppedReason` / `stopCode` で確認できる(`OutOfMemoryError`、ヘルスチェック失敗、イメージ取得失敗など)

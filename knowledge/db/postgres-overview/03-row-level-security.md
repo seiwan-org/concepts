@@ -166,4 +166,4 @@ ALTER FUNCTION app.search_tasks(text) OWNER TO search_definer;
 
 ## 関連
 
-- 設計サンプル: マルチテナント SaaS（design リポジトリの `reading/saas-multi-tenant/01-design.md`）
+- 設計サンプル: マルチテナント SaaS（design リポジトリの `reading/system/saas-multi-tenant/01-design.md`）

@@ -47,4 +47,4 @@ Valkey の土台(シングルスレッド実行、データ構造、永続化、
 
 ## 関連
 
-- API レート制限: AWS 版（design リポジトリの `reading/rate-limiter/aws.md`）: ElastiCache Serverless for Valkey をレート制限のカウンタに使う設計
+- API レート制限: AWS 版（design リポジトリの `reading/system/rate-limiter/aws.md`）: ElastiCache Serverless for Valkey をレート制限のカウンタに使う設計

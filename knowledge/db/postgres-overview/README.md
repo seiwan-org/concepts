@@ -44,12 +44,12 @@ PostgreSQL の機能を、システム設計で使う順に一通り押さえる
 
 | 題材 | 主な軸 | 使う機能 | level |
 | --- | --- | --- | --- |
-| EC の共有 DB 権限設計（design リポジトリの `reading/ec-shared-db-roles/01-design.md`） | 権限 | ロール、スキーマ、既定権限、ビュー | 初級 |
-| 商品検索（design リポジトリの `reading/product-search/01-design.md`） | 負荷(検索) | pg_trgm、GIN、正規化列 | 初級〜中級 |
-| 記事メディアの読み取り分散（design リポジトリの `reading/media-read-replicas/01-design.md`） | レプリカ | ストリーミング、遅延対策、read-your-writes | 中級 |
-| マルチテナント SaaS（design リポジトリの `reading/saas-multi-tenant/01-design.md`） | 権限 × 負荷 | RLS、PgBouncer、ノイジーネイバー対策 | 中級〜上級 |
-| IoT テレメトリ（design リポジトリの `reading/iot-telemetry/01-design.md`） | 負荷(書き込み) | パーティション、BRIN、ロールアップ | 中級〜上級 |
-| 決済台帳の高可用構成（design リポジトリの `reading/payment-ledger-ha/01-design.md`） | レプリカ × 耐久 | 同期レプリケーション、Patroni、PITR | 上級 |
+| EC の共有 DB 権限設計（design リポジトリの `reading/system/ec-shared-db-roles/01-design.md`） | 権限 | ロール、スキーマ、既定権限、ビュー | 初級 |
+| 商品検索（design リポジトリの `reading/system/product-search/01-design.md`） | 負荷(検索) | pg_trgm、GIN、正規化列 | 初級〜中級 |
+| 記事メディアの読み取り分散（design リポジトリの `reading/system/media-read-replicas/01-design.md`） | レプリカ | ストリーミング、遅延対策、read-your-writes | 中級 |
+| マルチテナント SaaS（design リポジトリの `reading/system/saas-multi-tenant/01-design.md`） | 権限 × 負荷 | RLS、PgBouncer、ノイジーネイバー対策 | 中級〜上級 |
+| IoT テレメトリ（design リポジトリの `reading/system/iot-telemetry/01-design.md`） | 負荷(書き込み) | パーティション、BRIN、ロールアップ | 中級〜上級 |
+| 決済台帳の高可用構成（design リポジトリの `reading/system/payment-ledger-ha/01-design.md`） | レプリカ × 耐久 | 同期レプリケーション、Patroni、PITR | 上級 |
 
 ## 前提バージョン
 

@@ -123,4 +123,4 @@ CREATE INDEX ON products USING gin (search_text gin_trgm_ops);
 
 ## 関連
 
-- 設計サンプル: 商品検索（design リポジトリの `reading/product-search/01-design.md`）
+- 設計サンプル: 商品検索（design リポジトリの `reading/system/product-search/01-design.md`）

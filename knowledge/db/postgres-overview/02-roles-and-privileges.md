@@ -184,4 +184,4 @@ ALTER ROLE analyst SET default_transaction_read_only = on;
 
 ## 関連
 
-- 設計サンプル: EC の共有 DB 権限設計（design リポジトリの `reading/ec-shared-db-roles/01-design.md`）
+- 設計サンプル: EC の共有 DB 権限設計（design リポジトリの `reading/system/ec-shared-db-roles/01-design.md`）

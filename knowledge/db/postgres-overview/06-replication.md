@@ -230,4 +230,4 @@ sequenceDiagram
 
 ## 関連
 
-- 設計サンプル: 記事メディアの読み取り分散（design リポジトリの `reading/media-read-replicas/01-design.md`）、決済台帳の高可用構成（design リポジトリの `reading/payment-ledger-ha/01-design.md`）
+- 設計サンプル: 記事メディアの読み取り分散（design リポジトリの `reading/system/media-read-replicas/01-design.md`）、決済台帳の高可用構成（design リポジトリの `reading/system/payment-ledger-ha/01-design.md`）
