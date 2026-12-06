@@ -1,0 +1,4 @@
+# 分野 infra のトピック一覧（SSOT）。README.md の一覧は `just index` で生成する。
+topics:
+  - slug: ecs-task
+    summary: Amazon ECS のタスク（タスク定義・サービスとクラスタとの関係・起動タイプ・ライフサイクル・ネットワーク・IAM ロール）

@@ -17,7 +17,7 @@ Checks:
     - no AGENTS.md / CLAUDE.md below knowledge/ and scratch/
     - 分野 / トピック names are kebab-case; 分野 has only README.md and topics.yaml
     - each トピック has README.md with frontmatter authors / created / updated
-    - トピック files are README.md, NN-{slug}.md, index.html and assets/ only
+    - トピック files are README.md, NN-{slug}.md, QA.md, index.html and assets/ only
     - topics.yaml slugs match the トピック folders; every 分野 is listed in knowledge/README.md
     - the marker section of each 分野 README matches topics.yaml (tools/build_index.py)
     - relative Markdown links resolve (root *.md, knowledge/, scratch/)
@@ -47,7 +47,7 @@ RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BODY_FILE = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
 MONTH = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
-TOPIC_EXTRA = {"README.md", "index.html", "assets"}
+TOPIC_EXTRA = {"README.md", "QA.md", "index.html", "assets"}
 DOMAIN_FILES = {"README.md", build_index.TOPICS_FILE}
 TOPIC_KEYS = ("authors", "created", "updated")
 SCRATCH_STATUSES = {"open", "done"}
@@ -159,7 +159,7 @@ class Linter:
                 continue
             if path.is_file() and BODY_FILE.match(path.name):
                 continue
-            self.err(path, 0, "トピックに置けるのは README.md・NN-{slug}.md・index.html・assets/ だけ")
+            self.err(path, 0, "トピックに置けるのは README.md・NN-{slug}.md・QA.md・index.html・assets/ だけ")
         self.check_assets(topic)
 
     def check_assets(self, topic):

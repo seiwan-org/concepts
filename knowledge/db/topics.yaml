@@ -6,6 +6,8 @@ topics:
     summary: NoSQL の基礎と種類（RDB との違い・CAP・データモデリング・DynamoDB / Cosmos DB への橋渡し）
   - slug: paging
     summary: 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証）
+  - slug: postgres-overview
+    summary: PostgreSQL の全体像（プロセス・MVCC・WAL・ロールと権限・RLS・pg_trgm・負荷対策・レプリケーション）
   - slug: postgres-features
     summary: PostgreSQL の便利な機能（排他制約・Range型・SKIP LOCKED・Advisory Lock・UPSERT・インデックス方式・JSONB・全文検索・LISTEN/NOTIFY・論理レプリケーション・RLS・Extension など）
   - slug: postgres-lock
@@ -18,3 +20,7 @@ topics:
     summary: PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール）
   - slug: redis-basics
     summary: Redis の基礎（データ型・キャッシュ / ロック / ランキングなどの使い方・永続化と Cluster・ElastiCache / MemoryDB / Azure Managed Redis）
+  - slug: redis-internals
+    summary: Redis の仕組み（シングルスレッド・永続化・Eviction・Cluster とハッシュスロット・MULTI / Lua / Functions による原子性）
+  - slug: valkey
+    summary: Valkey（Redis からの分岐の経緯・互換性と違い・バージョンごとの改良・マネージドサービス）

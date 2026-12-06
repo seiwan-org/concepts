@@ -6,3 +6,4 @@
 
 - [backend](backend/README.md) — サーバーサイドの設計と運用
 - [db](db/README.md) — データベース
+- [infra](infra/README.md) — インフラとその運用
