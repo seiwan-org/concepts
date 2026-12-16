@@ -8,7 +8,7 @@
 
 <!-- 一覧は curriculum.yaml（生成コピー）から `just index` で生成する。手で編集しない -->
 <!-- topics:start -->
-- [db](db/README.md) — データベース
-- [infra](infra/README.md) — インフラ
-- [backend](backend/README.md) — バックエンド
+- [db](db/README.md) — データベース: データベースの仕組みと設計（共通の基礎・PostgreSQL・NoSQL・Redis 系）
+- [infra](infra/README.md) — インフラ: インフラとその運用（コンテナ基盤・クラウドのマネージドサービス）
+- [backend](backend/README.md) — バックエンド: サーバーサイドの設計と運用
 <!-- topics:end -->

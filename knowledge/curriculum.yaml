@@ -4,6 +4,7 @@ repo: concepts
 domains:
 - slug: db
   title: データベース
+  summary: データベースの仕組みと設計（共通の基礎・PostgreSQL・NoSQL・Redis 系）
   units:
   - slug: fundamentals
     title: 共通の基礎
@@ -58,6 +59,7 @@ domains:
       summary: Valkey（Redis からの分岐の経緯・互換性と違い・バージョンごとの改良・マネージドサービス）
 - slug: infra
   title: インフラ
+  summary: インフラとその運用（コンテナ基盤・クラウドのマネージドサービス）
   units:
   - slug: container
     title: コンテナ
@@ -70,6 +72,7 @@ domains:
       summary: Amazon ECS のタスク（タスク定義・サービスとクラスタとの関係・起動タイプ・ライフサイクル・ネットワーク・IAM ロール）
 - slug: backend
   title: バックエンド
+  summary: サーバーサイドの設計と運用
   units:
   - slug: lifecycle
     title: 起動と停止

@@ -16,6 +16,7 @@ Usage:
     domains:
       - slug: db
         title: データベース
+        summary: ...                   # optional（分野の説明文。knowledge/README.md の一覧に出す）
         units:
           - slug: postgres
             title: PostgreSQL
@@ -71,7 +72,11 @@ def _requires(t):
 
 
 def render_root(domains):
-    return "\n".join(f"- [{d['slug']}]({d['slug']}/README.md) — {d.get('title', '')}" for d in domains)
+    def line(d):
+        text = f"- [{d['slug']}]({d['slug']}/README.md) — {d.get('title', '')}"
+        return f"{text}: {d['summary']}" if d.get("summary") else text
+
+    return "\n".join(line(d) for d in domains)
 
 
 def render_domain(d):
