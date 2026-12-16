@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # Redis の仕組み（シングルスレッド・Cluster・原子性）
 
-Redis を設計で使うときに効いてくる内部の仕組みを、一段深く押さえる。データ型や典型的な使い方から入るなら先に [redis-basics](../redis-basics/README.md) を読む。
+Redis を設計で使うときに効いてくる内部の仕組みを、一段深く押さえる。データ型や典型的な使い方から入るなら先に [redis/basics](../basics/README.md) を読む。
 
 ## 一言でいうと
 

@@ -181,5 +181,5 @@ flowchart TD
 ## 10. 次に読むもの
 
 - 公式のベストプラクティス: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html
-- 一覧画面のページング設計: [paging](../paging/README.md)
-- キャッシュ用途との比較: [redis-basics](../redis-basics/README.md)
+- 一覧画面のページング設計: [paging](../../fundamentals/paging/README.md)
+- キャッシュ用途との比較: [redis/basics](../../redis/basics/README.md)

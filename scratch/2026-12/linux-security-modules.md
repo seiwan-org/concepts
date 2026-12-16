@@ -6,7 +6,7 @@ status: open
 
 # LSM（Linux Security Modules）は何をしているのか
 
-[knowledge の 01-linux-primitives.md](../../knowledge/infra/linux-container-k8s/01-linux-primitives.md) では、LSM を「ファイルやネットワークへのアクセスをポリシーで制限する」の1行で済ませた。ここではその中身を掘る。知りたいのは次の3つ。
+[knowledge の 01-linux-primitives.md](../../knowledge/infra/container/linux-container-k8s/01-linux-primitives.md) では、LSM を「ファイルやネットワークへのアクセスをポリシーで制限する」の1行で済ませた。ここではその中身を掘る。知りたいのは次の3つ。
 
 - LSM とは何で、AppArmor・SELinux とどういう関係か
 - パーミッション・capabilities・seccomp と何が違うのか

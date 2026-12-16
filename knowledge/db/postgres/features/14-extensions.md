@@ -65,7 +65,7 @@ LIMIT 5;
 
 - インデックスは HNSW（検索が速く精度が高い。作成は重い）と IVFFlat（作成が速い。データを入れてから作る）がある。どちらも近似検索で、正確な上位 k 件とは限らない。
 - 業務データと同じテーブルに置けるので、`WHERE tenant_id = ...` で絞ってからの類似検索や、トランザクションでの整合を取りやすい。
-- 仕組みは [index の 07](../index/08-vector.md) を参照。
+- 仕組みは [index の 07](../../fundamentals/index/08-vector.md) を参照。
 
 ## 4. PostGIS ― 地理空間
 
@@ -113,7 +113,7 @@ SELECT * FROM cron.job;                         -- 登録済みのジョブ
 SELECT * FROM cron.job_run_details ORDER BY start_time DESC LIMIT 10;   -- 実行履歴
 ```
 
-[Materialized View](./13-materialized-view.md) の REFRESH、古いデータの削除、パーティションの作成（[postgres-partitioning](../postgres-partitioning/README.md)）などに使う。
+[Materialized View](./13-materialized-view.md) の REFRESH、古いデータの削除、パーティションの作成（[postgres/partitioning](../partitioning/README.md)）などに使う。
 
 ## 7. postgres_fdw ― 別の DB のテーブルを読む
 

@@ -28,7 +28,7 @@ updated: 2026-12-06
 | ライセンス上 BSD 系の OSS にしておきたい | Redis Ltd. の商用サポート・Redis Cloud を使う前提 |
 | AWS ElastiCache / Google Memorystore で安く使いたい | — |
 
-主データにしない、メモリに収まらない量を置かない、などの注意点は Redis と同じ([../redis-internals/README.md](../redis-internals/README.md))。
+主データにしない、メモリに収まらない量を置かない、などの注意点は Redis と同じ([../internals/README.md](../internals/README.md))。
 
 ## 読む順番
 
@@ -36,9 +36,9 @@ updated: 2026-12-06
 
 Valkey の土台(シングルスレッド実行、データ構造、永続化、Cluster、Lua)は Redis と共通なので、先に Redis のドキュメントを読むとよい。
 
-- [../redis-internals/01-overview.md](../redis-internals/01-overview.md)
-- [../redis-internals/02-cluster.md](../redis-internals/02-cluster.md)
-- [../redis-internals/03-scripting.md](../redis-internals/03-scripting.md)
+- [../internals/01-overview.md](../internals/01-overview.md)
+- [../internals/02-cluster.md](../internals/02-cluster.md)
+- [../internals/03-scripting.md](../internals/03-scripting.md)
 
 ## 前提バージョン
 

@@ -9,7 +9,7 @@ description: Creates or extends a long-lived, systematic explanation topic under
 
 長期の解説トピックを `knowledge/` に作る・書き足す。フォルダ構成・frontmatter・本文の書き方は [knowledge/AGENTS.md](../../../knowledge/AGENTS.md) が正本。書く前に必ず読む。
 
-書き方の手本: [knowledge/db/postgres-mvcc/](../../../knowledge/db/postgres-mvcc/README.md)（README の目次と `01-basics.md` の冒頭だけ見ればよい）。
+書き方の手本: [knowledge/db/postgres-mvcc/](../../../knowledge/db/postgres/mvcc/README.md)（README の目次と `01-basics.md` の冒頭だけ見ればよい）。
 
 ## 起動時の情報
 

@@ -3,7 +3,7 @@
 対象: [制約とインデックス](./04-constraints-indexes.md) まで読んだ人
 ゴール: パーティションの追加・削除・切り離しを、本番を止めずに行う手順を選べるようになる。既存の大きなテーブルをパーティション化する方法を説明できるようになる
 
-関連: [ロックの基礎](../postgres-lock/01-basics.md) / [オンラインDDL](../postgres-lock/02-online-ddl.md)
+関連: [ロックの基礎](../lock/01-basics.md) / [オンラインDDL](../lock/02-online-ddl.md)
 
 ---
 
@@ -19,7 +19,7 @@
 | `DETACH PARTITION ... CONCURRENTLY` | `SHARE UPDATE EXCLUSIVE` | `SHARE UPDATE EXCLUSIVE` → 最後に `ACCESS EXCLUSIVE` | 親の読み書きは止めない。トランザクションブロック内では使えない。デフォルトパーティションがあると使えない |
 | `DROP TABLE パーティション` | `ACCESS EXCLUSIVE` | `ACCESS EXCLUSIVE` | 一瞬だが親を止める。先に DETACH CONCURRENTLY してから DROP すると安全 |
 
-`ACCESS EXCLUSIVE` は SELECT とも競合する最も強いロックです。一瞬で終わる操作でも、長いトランザクションが親を使っていると **ロック待ちの列ができ、後ろの SELECT まで全部止まります**。この連鎖と `lock_timeout` の使い方は [オンラインDDL 2節](../postgres-lock/02-online-ddl.md) を参照。
+`ACCESS EXCLUSIVE` は SELECT とも競合する最も強いロックです。一瞬で終わる操作でも、長いトランザクションが親を使っていると **ロック待ちの列ができ、後ろの SELECT まで全部止まります**。この連鎖と `lock_timeout` の使い方は [オンラインDDL 2節](../lock/02-online-ddl.md) を参照。
 
 ## 2. 新しいパーティションを足す
 
@@ -123,7 +123,7 @@ DETACH CONCURRENTLY の中身（公式ドキュメント）:
 
 - autovacuum は **各パーティションを** VACUUM・ANALYZE します。
 - ただし **親（パーティション化テーブル）自体の統計は autovacuum が集めません**。親全体での統計が必要なクエリ（パーティションをまたぐ結合の見積もりなど）のために、定期的に `ANALYZE orders;` を流します。PG19 では `vacuumdb --analyze-only` を対象指定なしで実行したとき、パーティション化テーブルも ANALYZE するようになりました。
-- 更新の無い古いパーティションは、一度凍結されれば autovacuum がほぼ触らなくなります。凍結の仕組みは [VACUUMと膨張 6節](../postgres-mvcc/02-vacuum-bloat.md) を参照。
+- 更新の無い古いパーティションは、一度凍結されれば autovacuum がほぼ触らなくなります。凍結の仕組みは [VACUUMと膨張 6節](../mvcc/02-vacuum-bloat.md) を参照。
 
 ## 8. まとめ
 

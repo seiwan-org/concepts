@@ -103,7 +103,7 @@ return 0
 
 出典: https://redis.io/docs/latest/develop/use/patterns/distributed-locks/
 
-DB にすでに PostgreSQL があるなら、Advisory Lock や `SKIP LOCKED` で足りることも多いです（[postgres-features](../postgres-features/README.md)）。
+DB にすでに PostgreSQL があるなら、Advisory Lock や `SKIP LOCKED` で足りることも多いです（[postgres/features](../../postgres/features/README.md)）。
 
 ## 6. キューとメッセージング
 

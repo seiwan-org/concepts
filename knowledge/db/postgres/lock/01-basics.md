@@ -301,7 +301,7 @@ SELECT pg_advisory_unlock(42);       -- セッション単位のロックを解�
 | デッドロック | 1秒後に検出されて片方がエラー → ロック順を揃える |
 | 運用 | `CREATE INDEX CONCURRENTLY`, `lock_timeout`, 長いトランザクションを避ける |
 
-関連: [PostgreSQLのMVCCの基礎](../postgres-mvcc/01-basics.md)
+関連: [PostgreSQLのMVCCの基礎](../mvcc/01-basics.md)
 
 続き: [オンラインDDL](./02-online-ddl.md) / [外部キーと暗黙の行ロック](./03-foreign-key.md) / [ジョブキュー](./04-job-queue.md) / [ロックの内部](./05-internals.md)
 

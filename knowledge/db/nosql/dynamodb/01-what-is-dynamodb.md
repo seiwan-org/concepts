@@ -1,6 +1,6 @@
 # DynamoDB とは何か ― キーで引くことに振り切ったサーバーレス DB
 
-対象: [nosql-basics](../nosql-basics/README.md) を読んだ人。RDB は触ったことがあり、DynamoDB は名前だけ知っている人
+対象: [nosql/basics](../basics/README.md) を読んだ人。RDB は触ったことがあり、DynamoDB は名前だけ知っている人
 ゴール: DynamoDB が「何を捨てて何を得ているか」を説明し、RDB とどちらを使うかを判断できるようになる
 
 ---
@@ -9,7 +9,7 @@
 
 DynamoDB は **キーを指定した読み書きが、データ量に関係なく速いまま保たれる、AWS のフルマネージド NoSQL** です。
 
-[nosql-basics の 02 章](../nosql-basics/02-types.md) の分類では、キーバリュー型とドキュメント型の両方の性質を持ちます。キーで1件を引くのが基本で、値（項目）の中身は JSON のような入れ子を持てます。
+[nosql/basics の 02 章](../basics/02-types.md) の分類では、キーバリュー型とドキュメント型の両方の性質を持ちます。キーで1件を引くのが基本で、値（項目）の中身は JSON のような入れ子を持てます。
 
 ```text
 キー（顧客ID＋注文ID）を渡す  →  その1件が返る       … 得意
@@ -48,7 +48,7 @@ RDB は「どんな問い合わせにも答えられる」代わりに、デー�
 | Lambda などサーバーレス構成のデータストア | 複数テーブルをまたぐ複雑なトランザクションが中心の業務 |
 | セッション・カート・設定・イベント履歴・IoT のデータ | 1件が大きいデータ（1項目は 400KB まで。本体は S3 に置く） |
 
-迷ったときの目安は [nosql-basics 01 章 6 節](../nosql-basics/01-what-is-nosql.md) と同じです。**「どう読むか」を先に書き出せるなら DynamoDB、書き出せないなら RDB** が安全です。
+迷ったときの目安は [nosql/basics 01 章 6 節](../basics/01-what-is-nosql.md) と同じです。**「どう読むか」を先に書き出せるなら DynamoDB、書き出せないなら RDB** が安全です。
 
 ## 5. RDB との役割分担
 
@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 - DynamoDB に置いたデータを集計したいときは、DynamoDB の中で頑張らず、Streams（[05 章 6 節](./05-capacity-and-operations.md)）や S3 へのエクスポートで分析基盤に流す
-- RDB の手前に置くキャッシュ用途なら、[Redis](../redis-basics/README.md) のほうが向くことが多い（DynamoDB の応答は数ミリ秒、Redis はマイクロ秒単位）
+- RDB の手前に置くキャッシュ用途なら、[Redis](../../redis/basics/README.md) のほうが向くことが多い（DynamoDB の応答は数ミリ秒、Redis はマイクロ秒単位）
 
 ## 6. このトピックの読み方
 

@@ -1,0 +1,81 @@
+# 生成物。正本はルートの learning/curriculum.yaml。手で直さない。
+# 正本を直したらルートで `just sync` を実行して書き出す。
+repo: concepts
+domains:
+- slug: db
+  title: データベース
+  units:
+  - slug: fundamentals
+    title: 共通の基礎
+    topics:
+    - slug: index
+      title: DB のインデックスの仕組み
+      summary: インデックスの仕組み（B-Tree・クラスタ化 / 非クラスタ化・カバリング・LSM-Tree・全文検索・ベクトル）
+    - slug: paging
+      title: 一覧画面のページング設計
+      summary: 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証）
+  - slug: postgres
+    title: PostgreSQL
+    topics:
+    - slug: overview
+      title: PostgreSQL の全体像
+      summary: PostgreSQL の全体像（プロセス・MVCC・WAL・ロールと権限・RLS・pg_trgm・負荷対策・レプリケーション）
+    - slug: mvcc
+      title: PostgreSQL の MVCC の仕組み
+      summary: PostgreSQL の MVCC の仕組み
+    - slug: lock
+      title: PostgreSQL のロックの仕組み
+      summary: PostgreSQL のロックの仕組み
+    - slug: privileges
+      title: PostgreSQL の権限管理
+      summary: PostgreSQL の権限管理（ロール・GRANT・ADMIN OPTION・定義済みロール）
+    - slug: partitioning
+      title: PostgreSQL のパーティショニング
+      summary: PostgreSQL のパーティショニング（RANGE / LIST / HASH・プルーニング・制約・ATTACH / DETACH 運用・シャーディングとの違い）
+    - slug: features
+      title: PostgreSQL の便利な機能
+      summary: PostgreSQL の便利な機能（排他制約・Range型・SKIP LOCKED・Advisory Lock・UPSERT・インデックス方式・JSONB・全文検索・LISTEN/NOTIFY・論理レプリケーション・RLS・Extension など）
+  - slug: nosql
+    title: NoSQL
+    topics:
+    - slug: basics
+      title: NoSQL の基礎と種類
+      summary: NoSQL の基礎と種類（RDB との違い・CAP・データモデリング・DynamoDB / Cosmos DB への橋渡し）
+    - slug: dynamodb
+      title: DynamoDB の基礎
+      summary: DynamoDB の基礎（主キーとパーティション・Query / Scan・条件付き書き込み・GSI / LSI とキー設計・キャパシティ・TTL / Streams）
+  - slug: redis
+    title: Redis 系
+    topics:
+    - slug: basics
+      title: Redis の基礎
+      summary: Redis の基礎（データ型・キャッシュ / ロック / ランキングなどの使い方・永続化と Cluster・ElastiCache / MemoryDB / Azure Managed Redis）
+    - slug: internals
+      title: Redis の仕組み
+      summary: Redis の仕組み（シングルスレッド・永続化・Eviction・Cluster とハッシュスロット・MULTI / Lua / Functions による原子性）
+    - slug: valkey
+      title: Valkey
+      summary: Valkey（Redis からの分岐の経緯・互換性と違い・バージョンごとの改良・マネージドサービス）
+- slug: infra
+  title: インフラ
+  units:
+  - slug: container
+    title: コンテナ
+    topics:
+    - slug: linux-container-k8s
+      title: Linux・コンテナ・Kubernetes の繋がり
+      summary: Linux・コンテナ・Kubernetes の繋がり（namespace・cgroup・OCI ランタイム・CRI・Pod とリソース制限の実体）
+    - slug: ecs-task
+      title: ECS タスク
+      summary: Amazon ECS のタスク（タスク定義・サービスとクラスタとの関係・起動タイプ・ライフサイクル・ネットワーク・IAM ロール）
+- slug: backend
+  title: バックエンド
+  units:
+  - slug: lifecycle
+    title: 起動と停止
+    topics:
+    - slug: graceful-shutdown
+      title: グレースフルシャットダウン
+      summary: グレースフルシャットダウン（シグナル・HTTP サーバーとワーカーの止め方・後片付けの順序・Kubernetes / ECS / Container Apps・タイムアウトの予算）
+      requires:
+      - concepts/infra/container/linux-container-k8s

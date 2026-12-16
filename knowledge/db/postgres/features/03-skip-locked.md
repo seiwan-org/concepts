@@ -107,7 +107,7 @@ CREATE INDEX idx_tasks_pending ON tasks (run_at, id) WHERE status = 'pending';
 | --- | --- |
 | 順序は厳密ではない | 飛ばされた行より後ろの行が先に処理される。厳密な FIFO が必要なら別の仕組みが要る |
 | 少なくとも1回 | 処理後・完了更新前に落ちると再実行される。処理は冪等にする |
-| 不要行の膨張 | 更新・削除が多いキューテーブルは不要な行バージョンが溜まりやすい。autovacuum を強めに設定するか、完了行を別テーブルへ移す（[postgres-mvcc の 02](../postgres-mvcc/02-vacuum-bloat.md)） |
+| 不要行の膨張 | 更新・削除が多いキューテーブルは不要な行バージョンが溜まりやすい。autovacuum を強めに設定するか、完了行を別テーブルへ移す（[postgres/mvcc の 02](../mvcc/02-vacuum-bloat.md)） |
 | 一般の参照には使わない | SKIP LOCKED は「ロック中の行が見えない」一貫性のない結果を返す。キュー以外の SELECT では使わない |
 | ロックの強さ | 外部キーで参照される行なら、`FOR NO KEY UPDATE SKIP LOCKED` のほうが子テーブルへの INSERT を妨げない |
 
@@ -120,7 +120,7 @@ CREATE INDEX idx_tasks_pending ON tasks (run_at, id) WHERE status = 'pending';
 | 運用 | 追加インフラなし | 別サービスの監視・課金 |
 | 機能 | 再試行・遅延・デッドレターを自分で作る | 標準で備わっていることが多い |
 
-ジョブキューのロックの詳細は [postgres-lock の 04](../postgres-lock/04-job-queue.md) を参照。
+ジョブキューのロックの詳細は [postgres/lock の 04](../lock/04-job-queue.md) を参照。
 
 ## 参考
 

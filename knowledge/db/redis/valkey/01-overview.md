@@ -1,7 +1,7 @@
 # 01. Valkey の全体像
 
 Redis の基本(シングルスレッド実行、データ構造、永続化、Cluster、Lua)は分かっている前提で、**「Valkey ならではの点」** に絞って整理する。
-共通部分は [../redis-internals/01-overview.md](../redis-internals/01-overview.md) を参照。
+共通部分は [../internals/01-overview.md](../internals/01-overview.md) を参照。
 
 ## 1. 誕生の経緯
 

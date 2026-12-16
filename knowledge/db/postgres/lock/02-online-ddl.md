@@ -3,7 +3,7 @@
 対象: [PostgreSQLのロックの基礎](./01-basics.md) を読んだ人
 ゴール: 「この ALTER TABLE は本番で流して大丈夫か？」を、**取るロックの強さ** と **保持する時間（テーブル書き換え・全件スキャンの有無）** の2軸で判断できるようになる
 
-関連: [外部キーと暗黙の行ロック](./03-foreign-key.md) / [MVCC: VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md)
+関連: [外部キーと暗黙の行ロック](./03-foreign-key.md) / [MVCC: VACUUMと膨張](../mvcc/02-vacuum-bloat.md)
 
 ---
 
@@ -86,7 +86,7 @@ PG11 以降、**揮発性でない（行ごとに値が変わらない）デフ�
 6. 古いカラムを削除           ALTER TABLE t DROP COLUMN id_old;               （一瞬）
 ```
 
-ステップ3のバッチ更新は行ロックしか取らず、こまめに COMMIT すれば他の処理を長く待たせません（ただし大量の古い版が出るので VACUUM が追いつくか見ておく → [VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md)）。
+ステップ3のバッチ更新は行ロックしか取らず、こまめに COMMIT すれば他の処理を長く待たせません（ただし大量の古い版が出るので VACUUM が追いつくか見ておく → [VACUUMと膨張](../mvcc/02-vacuum-bloat.md)）。
 
 ### 3.3 `SET NOT NULL`
 

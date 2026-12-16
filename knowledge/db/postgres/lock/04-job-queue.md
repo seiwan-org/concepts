@@ -3,7 +3,7 @@
 対象: [PostgreSQLのロックの基礎](./01-basics.md) §8 を読んだ人
 ゴール: `FOR UPDATE SKIP LOCKED` を使ったジョブキューを、**ワーカーが落ちたとき**・**テーブルが膨張したとき**・**コネクションプーラーを挟んだとき** まで含めて設計できるようになる
 
-関連: [MVCC: VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md) / [ロックの内部](./05-internals.md)
+関連: [MVCC: VACUUMと膨張](../mvcc/02-vacuum-bloat.md) / [ロックの内部](./05-internals.md)
 
 ---
 
@@ -120,7 +120,7 @@ UPDATE jobs SET status='done' WHERE id = ...   （または DELETE）
 
 ## 5. キューテーブルは MVCC 的に最悪のワークロード
 
-キューテーブルは「INSERT → UPDATE（running）→ UPDATE（done）or DELETE」が高速に繰り返されます。[MVCCの基礎](../postgres-mvcc/01-basics.md) を思い出すと、**1ジョブあたり複数の古い版（デッドタプル）** が生まれることになります。
+キューテーブルは「INSERT → UPDATE（running）→ UPDATE（done）or DELETE」が高速に繰り返されます。[MVCCの基礎](../mvcc/01-basics.md) を思い出すと、**1ジョブあたり複数の古い版（デッドタプル）** が生まれることになります。
 
 ```
 ジョブ1件の一生:

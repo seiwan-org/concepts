@@ -21,7 +21,7 @@ description: Draws diagrams for this repository's notes — choosing between a M
 - 迷ったら Mermaid。差分が読め、表示先を選ばない。
 - **scratch では Mermaid だけを使う。** 画像・HTML は消す前提のメモには作らない。必要になったら knowledge へ昇格してから作る。
 - **画像は依頼があるとき、または提案してユーザーが了承したときだけ作る**（生成は課金を伴う）。作るときは `imagegen-cli` スキルに従う。サイズ・スタイル・費用の判断はそちらが正本。
-- HTML の手本は [knowledge/db/paging/index.html](../../../knowledge/db/paging/index.html)。外部ファイルに依存しない1ファイルにし、トピックの `README.md` に紹介を1行書く（[knowledge/AGENTS.md](../../../knowledge/AGENTS.md)「`README.md` の本文」）。
+- HTML の手本は [knowledge/db/paging/index.html](../../../knowledge/db/fundamentals/paging/index.html)。外部ファイルに依存しない1ファイルにし、トピックの `README.md` に紹介を1行書く（[knowledge/AGENTS.md](../../../knowledge/AGENTS.md)「`README.md` の本文」）。
 - 画像は本文から相対パス（`assets/xxx.png`）で参照する。どこからも参照されない画像は `just lint` が警告する。
 
 ## 2. Mermaid を書く

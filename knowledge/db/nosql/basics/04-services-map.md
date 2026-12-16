@@ -71,4 +71,4 @@ Cosmos DB は API を選んで使います。ネイティブの **API for NoSQL*
 4. 整合性とトランザクションの範囲
 5. 課金の単位と、高くつく操作（全件走査・クロスパーティション）
 
-Redis は [redis-basics](../redis-basics/README.md) で掘り下げています。
+Redis は [redis/basics](../../redis/basics/README.md) で掘り下げています。

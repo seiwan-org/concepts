@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # PostgreSQL の全体像（権限・拡張・負荷対策・レプリカ）
 
-PostgreSQL の機能を、システム設計で使う順に一通り押さえる。個別の深掘りは [postgres-mvcc](../postgres-mvcc/README.md)・[postgres-privileges](../postgres-privileges/README.md)・[postgres-features](../postgres-features/README.md)・[postgres-partitioning](../postgres-partitioning/README.md) にある。
+PostgreSQL の機能を、システム設計で使う順に一通り押さえる。個別の深掘りは [postgres/mvcc](../mvcc/README.md)・[postgres/privileges](../privileges/README.md)・[postgres/features](../features/README.md)・[postgres/partitioning](../partitioning/README.md) にある。
 
 ## 一言でいうと
 
@@ -27,7 +27,7 @@ PostgreSQL の機能を、システム設計で使う順に一通り押さえる
 | 業務データの正本、整合性が重要なデータ | 単一ノードに収まらない書き込み量(→ シャーディング製品) |
 | 中規模までの検索・サジェスト | 形態素解析・スコアチューニングが要る本格検索(→ 検索エンジン) |
 | 中規模までの時系列、ジョブキュー | 大規模なストリーム基盤(→ Kafka など) |
-| マルチテナント SaaS の共有 DB | 超低レイテンシのカウンタ・ランキング(→ [Redis](../redis-internals/README.md)) |
+| マルチテナント SaaS の共有 DB | 超低レイテンシのカウンタ・ランキング(→ [Redis](../../redis/internals/README.md)) |
 
 ## 読む順番
 

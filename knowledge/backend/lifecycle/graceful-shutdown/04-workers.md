@@ -50,7 +50,7 @@ while not stopping:
 - **SQS**: 受信したメッセージは「可視性タイムアウト」の間ほかのコンシューマーから見えなくなる。期限内に削除（`DeleteMessage`）しなければ、再び見えるようになって別のコンシューマーに配信される。
 - **RabbitMQ / AMQP**: 手動 ack モードなら、ack する前に接続が切れたメッセージはキューに戻される。
 - **Kafka**: オフセットをコミットするまでは「処理済み」とみなされず、再起動後にコミット済みの位置から読み直す。
-- **DB をキューにする場合**（`SELECT ... FOR UPDATE SKIP LOCKED`）: トランザクション内でジョブを処理していれば、接続が切れるとロールバックされてジョブは未処理に戻る（[postgres-features](../../db/postgres-features/README.md) の SKIP LOCKED）。
+- **DB をキューにする場合**（`SELECT ... FOR UPDATE SKIP LOCKED`）: トランザクション内でジョブを処理していれば、接続が切れるとロールバックされてジョブは未処理に戻る（[postgres/features](../../../db/postgres/features/README.md) の SKIP LOCKED）。
 
 この仕組みのおかげで、**ワーカーが途中で死んでもジョブは失われません**。ただし、その代わりに **同じジョブが2回処理されることがある**（少なくとも1回配信、at-least-once）という性質を受け入れることになります。
 
@@ -92,6 +92,6 @@ while not stopping:
 
 定期ジョブは「止めた瞬間に実行時刻が来た」「止めている間に実行時刻が過ぎた」という問題があります。
 
-- 複数台で動かすなら、同時に2台で動かないよう **分散ロック** を取る（[redis-basics](../../db/redis-basics/README.md) の分散ロック、または DB の Advisory Lock）。
+- 複数台で動かすなら、同時に2台で動かないよう **分散ロック** を取る（[redis/basics](../../../db/redis/basics/README.md) の分散ロック、または DB の Advisory Lock）。
 - ロックには必ず期限（TTL）を付ける。プロセスが SIGKILL で死んでもロックが永遠に残らないようにするため。グレースフルに止まるときは、期限を待たずに自分でロックを返す（[05 章](./05-resources.md)）。
 - 「実行時刻を過ぎたら次回まで待つ」のか「起動時に取りこぼしを実行する」のかを決めておく。

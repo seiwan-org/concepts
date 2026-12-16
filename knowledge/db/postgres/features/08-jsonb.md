@@ -97,7 +97,7 @@ ALTER TABLE customers
 
 ## 7. ドキュメント DB との比較
 
-MongoDB などと比べると、JSONB は「トランザクション・JOIN・制約と同じ場所で柔軟なデータを持てる」点が強い。逆に、巨大なドキュメントの部分更新や水平分散は得意ではない（[nosql-basics](../nosql-basics/README.md)）。
+MongoDB などと比べると、JSONB は「トランザクション・JOIN・制約と同じ場所で柔軟なデータを持てる」点が強い。逆に、巨大なドキュメントの部分更新や水平分散は得意ではない（[nosql/basics](../../nosql/basics/README.md)）。
 
 ## 参考
 

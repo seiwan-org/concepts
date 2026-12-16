@@ -53,4 +53,4 @@ flowchart TB
 
 - 2026 年時点の Linux（cgroup v2）と Kubernetes（containerd をランタイムにした構成）を前提にする。
 - Windows コンテナ、VM ベースのランタイム（Kata Containers・gVisor・Firecracker）は扱わない。これらは「コンテナ = ホストのカーネルを共有するプロセス」という前提を変える別の方式。
-- 関連トピック: [ECS タスク](../ecs-task/README.md)（Pod に相当する ECS の単位）、[graceful shutdown](../../backend/graceful-shutdown/README.md)（シグナルと Pod の終了）
+- 関連トピック: [ECS タスク](../ecs-task/README.md)（Pod に相当する ECS の単位）、[graceful shutdown](../../../backend/lifecycle/graceful-shutdown/README.md)（シグナルと Pod の終了）

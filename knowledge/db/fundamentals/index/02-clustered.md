@@ -3,7 +3,7 @@
 対象: [DBインデックスの基礎](./01-basics.md) を読んだ人
 ゴール: CLUSTERED と NONCLUSTERED の違い、クラスタ化インデックスがテーブルに1つしか作れない理由、DB ごとの違い（SQL Server・InnoDB・PostgreSQL）、主キーの選び方に効く理由を説明できるようになる
 
-関連: [カバリングインデックス](./03-covering.md) / [ページ分割とフラグメンテーション](./04-page-split.md) / [PostgreSQL と InnoDB の MVCC](../postgres-mvcc/04-vs-innodb.md)
+関連: [カバリングインデックス](./03-covering.md) / [ページ分割とフラグメンテーション](./04-page-split.md) / [PostgreSQL と InnoDB の MVCC](../../postgres/mvcc/04-vs-innodb.md)
 
 ---
 
@@ -71,7 +71,7 @@
 | 行が別のページへ動いたとき（ページ分割など） | 物理位置が変わるので、**指しているインデックスを直す必要がある** | キーの値は変わらないので、**非クラスタ化インデックスは触らなくてよい** |
 | 非クラスタ化インデックスの大きさ | 位置は固定長で小さい（TID は6バイト） | **クラスタ化キーの長さ分** 太る |
 
-PostgreSQL はヒープ側、InnoDB はクラスタ化キー側を選んでいます。UPDATE のときにどのインデックスへ書き込むかがこの差で大きく変わります。詳しくは [PostgreSQL と InnoDB の MVCC §3.3](../postgres-mvcc/04-vs-innodb.md) を参照してください。
+PostgreSQL はヒープ側、InnoDB はクラスタ化キー側を選んでいます。UPDATE のときにどのインデックスへ書き込むかがこの差で大きく変わります。詳しくは [PostgreSQL と InnoDB の MVCC §3.3](../../postgres/mvcc/04-vs-innodb.md) を参照してください。
 
 ---
 

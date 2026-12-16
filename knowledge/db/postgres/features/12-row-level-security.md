@@ -55,7 +55,7 @@ CREATE POLICY delete_own ON posts FOR DELETE USING (author = current_user);
 ```
 
 - `FOR SELECT / INSERT / UPDATE / DELETE / ALL` でコマンドを限定する。
-- `TO ロール名` で対象のロールを限定する（ロールは [postgres-privileges](../postgres-privileges/README.md)）。
+- `TO ロール名` で対象のロールを限定する（ロールは [postgres/privileges](../privileges/README.md)）。
 
 ## 5. PERMISSIVE と RESTRICTIVE
 

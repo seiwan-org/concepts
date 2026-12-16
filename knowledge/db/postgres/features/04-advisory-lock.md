@@ -97,7 +97,7 @@ WHERE locktype = 'advisory';
 | テーブルロック（`LOCK TABLE`） | テーブル全体 | 該当するモードの全処理が待つ |
 | Advisory Lock | 任意の数値キー | 同じキーを取る処理同士だけが待つ |
 
-ロック全般は [postgres-lock](../postgres-lock/README.md) を参照。
+ロック全般は [postgres/lock](../lock/README.md) を参照。
 
 ## 参考
 

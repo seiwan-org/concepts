@@ -100,7 +100,7 @@ flowchart TD
 | 使える場所 | テーブル・LSI・GSI | テーブル・LSI（**GSI では使えない**） |
 | 指定 | 何もしない | `ConsistentRead=true` |
 
-「書いた直後に読み直して画面に出す」ような箇所だけ強い整合性にし、それ以外は既定のままにするのが普通です。考え方は [nosql-basics 01 章 4 節](../nosql-basics/01-what-is-nosql.md) を参照。
+「書いた直後に読み直して画面に出す」ような箇所だけ強い整合性にし、それ以外は既定のままにするのが普通です。考え方は [nosql/basics 01 章 4 節](../basics/01-what-is-nosql.md) を参照。
 
 出典: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
 
@@ -113,7 +113,7 @@ Query と Scan は、**1回の応答で読めるのが 1MB まで** です。続
 - `Limit` も読む件数の上限であり、フィルタ後の件数ではない
 - SDK のページネーター（boto3 の `get_paginator`、AWS SDK for JavaScript の `paginateQuery` など）を使うと繰り返しを任せられる
 
-一覧画面の「次へ」は、この `LastEvaluatedKey` をカーソルとして使います。オフセット指定（「101 件目から」）はできません。方式の比較は [paging](../paging/README.md) を参照。
+一覧画面の「次へ」は、この `LastEvaluatedKey` をカーソルとして使います。オフセット指定（「101 件目から」）はできません。方式の比較は [paging](../../fundamentals/paging/README.md) を参照。
 
 ## 8. 条件付き書き込み
 

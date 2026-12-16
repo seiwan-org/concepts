@@ -7,16 +7,16 @@
 
 | 優先 | 学習項目 | 身につく設計力 | 学習先 |
 | --- | --- | --- | --- |
-| 1 | MVCC・分離レベル | 同時実行制御 | [postgres-mvcc](../postgres-mvcc/README.md) |
+| 1 | MVCC・分離レベル | 同時実行制御 | [postgres/mvcc](../mvcc/README.md) |
 | 2 | Range型・Exclusion Constraint・UPSERT | 整合性を DB で保証する | [01](./01-exclusion-constraint.md)・[02](./02-range-types.md)・[05](./05-upsert.md) |
-| 3 | 行ロック・Advisory Lock | 排他制御 | [postgres-lock](../postgres-lock/README.md)・[04](./04-advisory-lock.md) |
-| 4 | B-Tree・GIN・GiST・BRIN・部分インデックス | 検索性能 | [index](../index/README.md)・[06](./06-index-types.md)・[07](./07-partial-index.md) |
+| 3 | 行ロック・Advisory Lock | 排他制御 | [postgres/lock](../lock/README.md)・[04](./04-advisory-lock.md) |
+| 4 | B-Tree・GIN・GiST・BRIN・部分インデックス | 検索性能 | [index](../../fundamentals/index/README.md)・[06](./06-index-types.md)・[07](./07-partial-index.md) |
 | 5 | SKIP LOCKED | 並列処理・ジョブキュー | [03](./03-skip-locked.md) |
 | 6 | WAL・論理レプリケーション・CDC | 分散設計・移行 | [11](./11-logical-replication.md) |
 | 7 | JSONB・全文検索 | データモデリング | [08](./08-jsonb.md)・[09](./09-fulltext-search.md) |
 | 8 | LISTEN / NOTIFY | イベント駆動 | [10](./10-listen-notify.md) |
-| 9 | VACUUM・Autovacuum | DB 内部・運用 | [postgres-mvcc の 02](../postgres-mvcc/02-vacuum-bloat.md) |
-| 10 | RLS・権限 | セキュリティ | [12](./12-row-level-security.md)・[postgres-privileges](../postgres-privileges/README.md) |
+| 9 | VACUUM・Autovacuum | DB 内部・運用 | [postgres/mvcc の 02](../mvcc/02-vacuum-bloat.md) |
+| 10 | RLS・権限 | セキュリティ | [12](./12-row-level-security.md)・[postgres/privileges](../privileges/README.md) |
 
 MVCC が先頭なのは、ロック・排他制約・SKIP LOCKED・VACUUM の挙動が全て「行の版とスナップショット」の上に成り立っているから。
 

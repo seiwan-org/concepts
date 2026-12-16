@@ -3,7 +3,7 @@
 対象: PostgreSQL を業務で使っている DB 初心者〜中級者
 ゴール: 「このテーブルはパーティショニングすべきか」を、得られるもの（プルーニング・データの寿命管理）と払うコスト（制約・運用・計画のオーバーヘッド）から判断できるようになる
 
-関連: [MVCC: VACUUMと膨張](../postgres-mvcc/02-vacuum-bloat.md) / [インデックスの基礎](../index/01-basics.md)
+関連: [MVCC: VACUUMと膨張](../mvcc/02-vacuum-bloat.md) / [インデックスの基礎](../../fundamentals/index/01-basics.md)
 
 ---
 
@@ -40,7 +40,7 @@ flowchart TB
 
 | やり方 | 何が起きるか |
 | --- | --- |
-| `DELETE FROM orders WHERE order_date < ...` | 数千万行に1行ずつ削除の印を付ける。WAL が大量に出る。終わった後も死んだ行が残り、VACUUM が掃除するまでテーブルは縮まない（[膨張](../postgres-mvcc/02-vacuum-bloat.md)） |
+| `DELETE FROM orders WHERE order_date < ...` | 数千万行に1行ずつ削除の印を付ける。WAL が大量に出る。終わった後も死んだ行が残り、VACUUM が掃除するまでテーブルは縮まない（[膨張](../mvcc/02-vacuum-bloat.md)） |
 | `DROP TABLE orders_2023_11` | ファイルを消すだけ。行数に関係なく一瞬。VACUUM も要らない |
 
 PostgreSQL の `DELETE` は MVCC の仕組み上「行を消す」のではなく「消えた版を作る」操作なので、大量削除は特に重くなります。**消す単位でパーティションを切っておけば、削除がファイル単位の操作に変わる** のが最大の利点です。
@@ -102,7 +102,7 @@ flowchart TB
 
 - 数 GB 程度のマスタテーブル
 - 主キー（ID）での1件取得ばかりで、パーティションキーにできる列が WHERE に出ない
-- 「遅いから分ければ速くなるだろう」という理由だけ。まず [EXPLAIN とインデックス](../index/01-basics.md) を見る
+- 「遅いから分ければ速くなるだろう」という理由だけ。まず [EXPLAIN とインデックス](../../fundamentals/index/01-basics.md) を見る
 
 ## 5. まとめ
 

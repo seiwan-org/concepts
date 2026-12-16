@@ -14,7 +14,7 @@
 | ③ | INSERT → コミット | |
 | ④ | | INSERT → コミット（重複予約が成立） |
 
-MVCC では B から A の未コミット行は見えないため、どちらのチェックも通ってしまう（[postgres-mvcc](../postgres-mvcc/README.md)）。防ぐには、テーブルロック・Advisory Lock・Serializable 分離レベルのどれかが必要になる。排他制約を使えば、DB がこれを制約として保証する。
+MVCC では B から A の未コミット行は見えないため、どちらのチェックも通ってしまう（[postgres/mvcc](../mvcc/README.md)）。防ぐには、テーブルロック・Advisory Lock・Serializable 分離レベルのどれかが必要になる。排他制約を使えば、DB がこれを制約として保証する。
 
 ## 2. UNIQUE 制約の一般化として理解する
 
@@ -124,7 +124,7 @@ EXCLUDE USING GIST (vehicle_id WITH =, driver_id WITH <>, during WITH &&)
 | アプリで SELECT → INSERT | 弱い | 1節のとおり壊れる |
 | Redis などの分散ロック | 条件付き | ロックの期限切れ・取り忘れで破れる。インフラが増える |
 | Advisory Lock（部屋IDをキー） | 強い | 全ての書き込み経路がロックを取る約束が必要（[Advisory Lock](./04-advisory-lock.md)） |
-| Serializable | 強い | リトライ処理が必須（[postgres-mvcc の 03](../postgres-mvcc/03-serializable.md)） |
+| Serializable | 強い | リトライ処理が必須（[postgres/mvcc の 03](../mvcc/03-serializable.md)） |
 | 排他制約 | 強い | 書き込み経路に関係なく DB が保証する |
 
 ## 参考

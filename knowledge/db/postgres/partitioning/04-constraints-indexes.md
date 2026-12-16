@@ -3,7 +3,7 @@
 対象: [宣言的パーティショニングの基本](./02-basics.md) を読んだ人
 ゴール: 「主キーにパーティションキーを含めなければならない」理由を説明でき、一意性・外部キー・インデックス作成をパーティション化テーブルでどう設計するか判断できるようになる
 
-関連: [インデックスの基礎](../index/01-basics.md) / [オンラインDDL](../postgres-lock/02-online-ddl.md)
+関連: [インデックスの基礎](../../fundamentals/index/01-basics.md) / [オンラインDDL](../lock/02-online-ddl.md)
 
 ---
 
@@ -80,7 +80,7 @@ ALTER TABLE orders ADD PRIMARY KEY (order_id, order_date);  -- OK
 - パーティションを `DETACH` するとき、そのテーブルを参照している外部キーの検査が走り、参照元に `SHARE` ロックがかかります。
 - パーティションを `DROP` するときも、参照されている行があれば失敗します。古いデータを捨てる運用をするテーブルは、**他から外部キーで参照させない** 設計のほうが楽です。
 
-外部キーそのものの仕組みとロックは [外部キーと暗黙の行ロック](../postgres-lock/03-foreign-key.md) を参照。
+外部キーそのものの仕組みとロックは [外部キーと暗黙の行ロック](../lock/03-foreign-key.md) を参照。
 
 ## 4. `INSERT ... ON CONFLICT`
 
@@ -114,7 +114,7 @@ ALTER INDEX orders_amount_idx ATTACH PARTITION orders_2026_11_amount_idx;
 -- すべて取り付けると、親のインデックスが自動で VALID になる
 ```
 
-主キー・ユニーク制約も同じ流れで作れます（`ALTER TABLE ONLY orders ADD UNIQUE ...` → 各パーティションに作る → `ALTER INDEX ... ATTACH PARTITION`）。`CREATE INDEX CONCURRENTLY` 自体の落とし穴は [オンラインDDL 4節](../postgres-lock/02-online-ddl.md) を参照。
+主キー・ユニーク制約も同じ流れで作れます（`ALTER TABLE ONLY orders ADD UNIQUE ...` → 各パーティションに作る → `ALTER INDEX ... ATTACH PARTITION`）。`CREATE INDEX CONCURRENTLY` 自体の落とし穴は [オンラインDDL 4節](../lock/02-online-ddl.md) を参照。
 
 ## 6. パーティションごとに違うインデックス
 

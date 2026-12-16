@@ -45,7 +45,7 @@ PID namespace の最初のプロセスは、その namespace の PID 1（init）
 - ハンドラを登録していないシグナルは、PID 1 には届いても無視される（`SIGTERM` を送っても終了しない）。
 - PID 1 が終了すると、その namespace の全プロセスが `SIGKILL` される。＝「コンテナのメインプロセスが終わるとコンテナが終わる」の実体。
 
-アプリが `SIGTERM` を扱わないとコンテナが止まらない、という話はここから来る。詳しくは [graceful shutdown: シグナル](../../backend/graceful-shutdown/02-signals.md)。
+アプリが `SIGTERM` を扱わないとコンテナが止まらない、という話はここから来る。詳しくは [graceful shutdown: シグナル](../../../backend/lifecycle/graceful-shutdown/02-signals.md)。
 
 出典: [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)
 

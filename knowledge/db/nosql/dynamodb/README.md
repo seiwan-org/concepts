@@ -6,7 +6,7 @@ updated: 2026-12-12
 
 # DynamoDB の基礎
 
-AWS のフルマネージド NoSQL である Amazon DynamoDB について、データモデル・読み書きの API・インデックスとキー設計・キャパシティと運用機能を押さえる。[nosql-basics](../nosql-basics/README.md) の 04 章で「キーバリュー＋ドキュメント」と位置付けたサービスを掘り下げる続編。
+AWS のフルマネージド NoSQL である Amazon DynamoDB について、データモデル・読み書きの API・インデックスとキー設計・キャパシティと運用機能を押さえる。[nosql/basics](../basics/README.md) の 04 章で「キーバリュー＋ドキュメント」と位置付けたサービスを掘り下げる続編。
 
 | 順番 | ドキュメント | 内容 |
 | --- | --- | --- |

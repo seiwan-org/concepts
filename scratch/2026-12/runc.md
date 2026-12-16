@@ -6,7 +6,7 @@ status: open
 
 # runc は何をして、なぜすぐ終了するのか
 
-[knowledge の 02-container.md](../../knowledge/infra/linux-container-k8s/02-container.md) では、runc を「`config.json` を読んでプロセスを起動し、自分は終了するコマンド」とだけ書いた。ここではその中身を掘る。知りたいのは次の3つ。
+[knowledge の 02-container.md](../../knowledge/infra/container/linux-container-k8s/02-container.md) では、runc を「`config.json` を読んでプロセスを起動し、自分は終了するコマンド」とだけ書いた。ここではその中身を掘る。知りたいのは次の3つ。
 
 - runc に何を渡すと、何が起きるのか
 - `create` と `start` がなぜ分かれているのか

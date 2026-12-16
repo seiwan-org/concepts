@@ -121,7 +121,7 @@ Service の ClusterIP は、どのインターフェースにも付いていな�
 ## ライフサイクルとセキュリティ
 
 - **probe**: kubelet が定期的に HTTP リクエストを送る・TCP 接続する・コンテナの namespace に入ってコマンドを実行する。失敗が続くと再起動（liveness）や Service からの除外（readiness）を行う。
-- **Pod の終了**: kubelet がランタイム経由で、各コンテナの PID 1 に `SIGTERM` を送り、`terminationGracePeriodSeconds` を過ぎたら `SIGKILL` を送る。詳しくは [graceful shutdown: Kubernetes](../../backend/graceful-shutdown/06-kubernetes.md)。
+- **Pod の終了**: kubelet がランタイム経由で、各コンテナの PID 1 に `SIGTERM` を送り、`terminationGracePeriodSeconds` を過ぎたら `SIGKILL` を送る。詳しくは [graceful shutdown: Kubernetes](../../../backend/lifecycle/graceful-shutdown/06-kubernetes.md)。
 - **`securityContext`**: `runAsUser`・`capabilities`・`seccompProfile`・`privileged`・`readOnlyRootFilesystem` は、[01-linux-primitives.md](01-linux-primitives.md)「できる操作を絞る」の機能の設定そのもの。出典: [Configure a Security Context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 
 ## まとめ

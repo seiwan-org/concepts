@@ -371,7 +371,7 @@ autovacuum を止めたり、長いトランザクションを放置したりし
 | 書き込み同士 | MVCCでは解決しない。行ロックで待ち、RR以上ではエラーになりうる |
 | VACUUM | デッドタプルの掃除とXIDの凍結。autovacuumに任せ、長いトランザクションを避ける |
 
-関連: [PostgreSQLのロックの基礎](../postgres-lock/01-basics.md)
+関連: [PostgreSQLのロックの基礎](../lock/01-basics.md)
 
 続き: [VACUUMと膨張](./02-vacuum-bloat.md) / [Serializable と異常現象](./03-serializable.md) / [InnoDB との比較](./04-vs-innodb.md)
 
