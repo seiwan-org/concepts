@@ -15,7 +15,7 @@
 
 ## 置き場所の決め方
 
-- 何度も読み返す・体系立てて書く → `knowledge/{分野}/{トピック}/`
+- 何度も読み返す・体系立てて書く → `knowledge/{分野}/{単元}/{トピック}/`（正本に未登録の新しいトピックは `knowledge/inbox/{トピック}/`）
 - 気になったことの書き留め・調べかけ → `scratch/{YYYY-MM}/`
 - 迷ったら scratch に置き、まとまったら knowledge へ昇格する（手順は [scratch/AGENTS.md](scratch/AGENTS.md)）。
 
@@ -27,14 +27,13 @@
 ## 探し方
 
 1. [knowledge/README.md](knowledge/README.md)（分野の一覧）を読む。
-2. 該当する分野の `README.md`（トピックの一覧）→ トピックの `README.md` の順に辿る。
+2. 該当する分野の `README.md`（単元ごとのトピックの一覧）→ 必要なら単元の `README.md`（学ぶ順と前提）→ トピックの `README.md` の順に辿る。
 3. 今回の作業に関係するトピックだけを開く。無関係なトピックは開かない。開くとしても README で概要をつかむ程度にとどめる。
 4. README を辿って見つからないときだけ全文検索する。`rg` は `knowledge/` と `scratch/` に絞って使う。
 
 ## 書いた後に更新するもの
 
-- トピックを足した・名前を変えた・消した → 分野の `topics.yaml` を直して `just index`（分野 `README.md` の一覧は手で直さない）
-- 分野を足した・消した → [knowledge/README.md](knowledge/README.md)
+- トピック・単元・分野を足した・名前を変えた・動かした・消した → 階層の正本はルート（engineer-learn）の `learning/curriculum.yaml`。ルートで正本を直して `just sync` し、ここで `just index`（`knowledge/curriculum.yaml` と各 README の一覧は生成物なので手で直さない）。concepts だけを開いているときは `knowledge/inbox/` に置いておき、登録はルートで行う（[knowledge/AGENTS.md](knowledge/AGENTS.md)「階層の正本」）
 - 作業の最後に `just lint`（共通ベースライン 7）。
 
 ## ガードレール

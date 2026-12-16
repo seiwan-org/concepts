@@ -32,7 +32,7 @@ status: open         # open = 調べかけ / done = 一段落
 1. knowledge の既存トピックへ追記するか、新規トピックにするかを決める（基準は [knowledge/AGENTS.md](../knowledge/AGENTS.md)「追記か新規トピックか」）。
 2. knowledge の書き方に合わせて書き直す（「対象」「ゴール」・番号付きファイル・frontmatter）。
 3. scratch 側のファイルは消す。
-4. 新規トピックにしたなら、分野の `topics.yaml` に足して `just index` を実行する。
+4. 新規トピックにしたなら、ルートの正本 `learning/curriculum.yaml` に登録して `just sync` → `just index` を実行する（[knowledge/AGENTS.md](../knowledge/AGENTS.md)「階層の正本」）。concepts だけを開いているときは `knowledge/inbox/` に置く。
 
 ## 規約を変えるとき
 

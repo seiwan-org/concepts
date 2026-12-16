@@ -17,7 +17,7 @@ description: Writes a short-lived study memo under scratch/YYYY-MM/ in this repo
 
 ## 手順
 
-1. **knowledge に同じ話題がないか確かめる。** [knowledge/README.md](../../../knowledge/README.md) → 該当分野の `README.md` を辿り、見つからなければ `rg -il '<キーワード>' knowledge/` で探す。
+1. **knowledge に同じ話題がないか確かめる。** [knowledge/README.md](../../../knowledge/README.md) → 該当分野の `README.md`（単元ごとのトピック一覧）を辿り、見つからなければ `rg -il '<キーワード>' knowledge/` で探す。
    - 同じ話題のトピックがあれば、「knowledge の既存トピックに追記するか、scratch にメモするか」をユーザーに聞く。追記なら knowledge-topic スキルに切り替える。
    - `scratch/` に同じ話題のメモがあれば、新しく作らずそのメモに書き足す。
 2. **ファイルを作る。** `scratch/{今月}/{slug}.md`。`{slug}` は話題を表す英小文字のケバブケース（例: `postgres-hot-update`）。frontmatter は `author`（上の git user.name）・`date`（今日）・`status: open`。

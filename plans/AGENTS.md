@@ -57,7 +57,7 @@
 | スキル | 用途 |
 | --- | --- |
 | `scratch-note` | 短期の勉強メモを `scratch/YYYY-MM/` に書く |
-| `knowledge-topic` | 長期の解説トピックを `knowledge/{分野}/{トピック}/` に作る・書き足す |
+| `knowledge-topic` | 長期の解説トピックを `knowledge/{分野}/{単元}/{トピック}/` に作る・書き足す |
 | `diagram` | 図の形式（Mermaid・画像・`index.html`）を選び、GitHub と VS Code で崩れない Mermaid を書く |
 | `imagegen-cli` | 画像を生成する（課金あり。依頼か了承があるときだけ） |
 | `interactive-learning` | ブラウザで解くクイズ・読み物を作る |

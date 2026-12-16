@@ -4,12 +4,12 @@
 
 | フォルダ | 中身 |
 | --- | --- |
-| [knowledge/](knowledge/README.md) | 長期の参考書。分野ごと・トピックごとにまとめた解説 |
+| [knowledge/](knowledge/README.md) | 長期の参考書。分野 > 単元 > トピックの3段にまとめた解説 |
 | [scratch/](scratch/AGENTS.md) | 短期の勉強メモ。月ごとのフォルダに置き、古くなったら消す |
 
 ## 使い方
 
-- 読む: [knowledge/README.md](knowledge/README.md) から、分野 → トピックの順に辿る。
+- 読む: [knowledge/README.md](knowledge/README.md) から、分野 → 単元 → トピックの順に辿る。一覧の並びが学ぶ順。階層と順番の正本は親リポジトリ engineer-learn の `learning/curriculum.yaml` で、`knowledge/curriculum.yaml` はその生成コピー（手で直さない）。
 - 書く: 残す解説は `knowledge/`、書き留めは `scratch/` に置く。書き方は各フォルダの `AGENTS.md` を参照。
 - エージェント向けのルールは [AGENTS.md](AGENTS.md) にまとめている。
 

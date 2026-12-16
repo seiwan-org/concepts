@@ -15,13 +15,13 @@ description: Draws diagrams for this repository's notes — choosing between a M
 | 形式 | 向いているもの | 置き場所 |
 | --- | --- | --- |
 | Mermaid | 構造・処理の流れ・状態遷移・シーケンス・ER など、テキストで直し続けたい図 | 本文の ` ```mermaid ` フェンスに直接書く |
-| 画像 | 概念のイメージ・比喩など、構造ではなく印象を伝えたいもの | `knowledge/{分野}/{トピック}/assets/` |
+| 画像 | 概念のイメージ・比喩など、構造ではなく印象を伝えたいもの | `knowledge/{分野}/{単元}/{トピック}/assets/` |
 | HTML | 値を変えて挙動を確かめたいもの（操作して理解する図解） | トピック直下の `index.html` |
 
 - 迷ったら Mermaid。差分が読め、表示先を選ばない。
 - **scratch では Mermaid だけを使う。** 画像・HTML は消す前提のメモには作らない。必要になったら knowledge へ昇格してから作る。
 - **画像は依頼があるとき、または提案してユーザーが了承したときだけ作る**（生成は課金を伴う）。作るときは `imagegen-cli` スキルに従う。サイズ・スタイル・費用の判断はそちらが正本。
-- HTML の手本は [knowledge/db/paging/index.html](../../../knowledge/db/fundamentals/paging/index.html)。外部ファイルに依存しない1ファイルにし、トピックの `README.md` に紹介を1行書く（[knowledge/AGENTS.md](../../../knowledge/AGENTS.md)「`README.md` の本文」）。
+- HTML の手本は [knowledge/db/fundamentals/paging/index.html](../../../knowledge/db/fundamentals/paging/index.html)。外部ファイルに依存しない1ファイルにし、トピックの `README.md` に紹介を1行書く（[knowledge/AGENTS.md](../../../knowledge/AGENTS.md)「`README.md` の本文」）。
 - 画像は本文から相対パス（`assets/xxx.png`）で参照する。どこからも参照されない画像は `just lint` が警告する。
 
 ## 2. Mermaid を書く
@@ -32,8 +32,8 @@ description: Draws diagrams for this repository's notes — choosing between a M
 4. レンダリングして確かめる。文法エラーが無いことと、交差が無く文字が読めることは別。人は VS Code のプレビューで見る。エージェントは `just mermaid` で検査し、出てきた確認用シートだけを Read で見る。
 
    ```bash
-   just mermaid knowledge/backend/graceful-shutdown          # ファイルかディレクトリ（複数可）
-   just mermaid knowledge/db/index/01-basics.md --all         # 警告のない図もシートに入れる
+   just mermaid knowledge/backend/lifecycle/graceful-shutdown # ファイルかディレクトリ（複数可）
+   just mermaid knowledge/db/fundamentals/index/01-basics.md --all # 警告のない図もシートに入れる
    ```
 
    - 実体は [scripts/check_mermaid.py](scripts/check_mermaid.py)。ブロックを抜き出して mermaid-cli をまとめて1回だけ起動し、PNG を出力先（既定は OS の一時ディレクトリの `mermaid-check/`。`--out` か環境変数 `MERMAID_CHECK_DIR` で変える。エージェントはスクラッチ用の場所を渡す）に置く。

@@ -2,22 +2,21 @@
 
 # knowledge の書き方
 
-長期の参考書を置く。構成は `knowledge/{分野}/{トピック}/` の2段。
+長期の参考書を置く。構成は `knowledge/{分野}/{単元}/{トピック}/` の3段。
 
-## 分野フォルダ
+## 階層の正本
 
-- 名前は英小文字のケバブケース（例: `db`・`network`・`os`）。
-- 既存の分野に入らないときだけ新設する。新設したら [README.md](README.md) の分野一覧に1行足す。
-- 分野フォルダには `topics.yaml`（トピック一覧の正本）と `README.md` だけを置く。AGENTS.md・CLAUDE.md は置かない。
-- `README.md` のトピック一覧は `<!-- topics:start -->` 〜 `<!-- topics:end -->` の間に `just index` で生成する。手で直さない。
+- 分野・単元・トピックの名前（slug）・表示名・一覧の説明（summary）・並び順・前提（`requires`）の正本は、ルート（engineer-learn）の `learning/curriculum.yaml`。並び順がそのまま推奨の学ぶ順になる。
+- [curriculum.yaml](curriculum.yaml)（このフォルダ）はルートの `just sync` が書き出す生成コピー。手で直さない。
+- トピック・単元・分野の追加・名前変更・移動・削除は、ルートで正本を直して `just sync` → ここで `git mv` と `just index` → concepts でコミット → ルートで参照を更新してコミット、の順に行う（ルートの AGENTS.md「階層の正本」）。
+- 正本に未登録の新しいトピックは `inbox/{トピック}/` に置いて書き始めてよい（concepts だけを開いているときなど）。`just lint` は警告を出す。正本に登録したら所定の場所へ移す（[inbox/README.md](inbox/README.md)）。理由: 正本を1つに保ちつつ、書き始めるのを止めない。
 
-`topics.yaml` の形（並び順がそのまま README の一覧の順になる）:
+## 分野フォルダ・単元フォルダ
 
-```yaml
-topics:
-  - slug: index            # トピックフォルダ名
-    summary: インデックスの仕組み（B-Tree・カバリング・LSM-Tree・全文検索・ベクトル）
-```
+- 名前は英小文字のケバブケース（例: 分野 `db`、単元 `postgres`）。トピック名は単元名と重なる接頭辞を落とす（例: `postgres-mvcc` ではなく `postgres/mvcc`）。
+- 既存の分野・単元に入らないときだけ新設する。単元は1トピックだけでもよい。
+- 分野フォルダ・単元フォルダには `README.md` だけを置く。AGENTS.md・CLAUDE.md は置かない。
+- 一覧（[README.md](README.md) の分野一覧・分野 `README.md` の単元ごとの表・単元 `README.md` の順と前提つきの表）は `<!-- topics:start -->` 〜 `<!-- topics:end -->` の間に `just index` で生成する。手で直さない。単元 `README.md` が無ければ `just index` が作る。
 
 ## トピックフォルダ
 
@@ -46,7 +45,7 @@ updated: 2026-11-28             # 最後に中身を更新した日（YYYY-MM-DD
 ---
 ```
 
-項目はこの3つだけにする。tags は付けない（分野フォルダで足りる）。
+項目はこの3つだけにする。tags は付けない（分野・単元のフォルダで足りる）。
 
 ### `README.md` の本文
 
@@ -65,7 +64,7 @@ updated: 2026-11-28             # 最後に中身を更新した日（YYYY-MM-DD
   ゴール: 「SELECT が UPDATE を待たない」理由を説明できるようになる
   ```
 
-- 関連トピックへは相対リンクで張る（例: `../postgres-lock/README.md`）。
+- 関連トピックへは相対リンクで張る（例: 同じ単元なら `../lock/README.md`、別の単元なら `../../redis/basics/README.md`）。
 - 図（Mermaid・画像・`index.html`）の選び方と描き方は [diagram スキル](../.claude/skills/diagram/SKILL.md) に従う。画像は `assets/` に置き、相対パスで参照する。
 
 ## 追記か新規トピックか
@@ -76,7 +75,7 @@ updated: 2026-11-28             # 最後に中身を更新した日（YYYY-MM-DD
 ## 書いた後
 
 - トピックの `README.md` の目次と `updated` を更新する。
-- トピックを足した・名前を変えた・消したら、分野の `topics.yaml` を直して `just index` を実行する。README の一覧は手で直さない。`knowledge/README.md` にはトピックを書かない。
+- トピックを足した・名前を変えた・動かした・消したら、「階層の正本」の手順で正本を直して `just index` を実行する。README の一覧は手で直さない。
 - `just lint` でエラーが0になることを確かめる。
 
 ## 規約を変えるとき
