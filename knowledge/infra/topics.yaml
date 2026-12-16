@@ -2,3 +2,5 @@
 topics:
   - slug: ecs-task
     summary: Amazon ECS のタスク（タスク定義・サービスとクラスタとの関係・起動タイプ・ライフサイクル・ネットワーク・IAM ロール）
+  - slug: linux-container-k8s
+    summary: Linux・コンテナ・Kubernetes の繋がり（namespace・cgroup・OCI ランタイム・CRI・Pod とリソース制限の実体）

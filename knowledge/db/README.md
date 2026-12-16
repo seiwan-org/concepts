@@ -8,6 +8,7 @@
 | --- | --- |
 | [index](index/README.md) | インデックスの仕組み（B-Tree・クラスタ化 / 非クラスタ化・カバリング・LSM-Tree・全文検索・ベクトル） |
 | [nosql-basics](nosql-basics/README.md) | NoSQL の基礎と種類（RDB との違い・CAP・データモデリング・DynamoDB / Cosmos DB への橋渡し） |
+| [dynamodb-basics](dynamodb-basics/README.md) | DynamoDB の基礎（主キーとパーティション・Query / Scan・条件付き書き込み・GSI / LSI とキー設計・キャパシティ・TTL / Streams） |
 | [paging](paging/README.md) | 一覧画面のページング設計（方式選定・インデックス・API・UX・性能検証） |
 | [postgres-overview](postgres-overview/README.md) | PostgreSQL の全体像（プロセス・MVCC・WAL・ロールと権限・RLS・pg_trgm・負荷対策・レプリケーション） |
 | [postgres-features](postgres-features/README.md) | PostgreSQL の便利な機能（排他制約・Range型・SKIP LOCKED・Advisory Lock・UPSERT・インデックス方式・JSONB・全文検索・LISTEN/NOTIFY・論理レプリケーション・RLS・Extension など） |
