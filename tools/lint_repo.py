@@ -15,11 +15,12 @@ Checks:
     - root / knowledge / scratch have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
     - the first line of the root AGENTS.md links README.md
     - no AGENTS.md / CLAUDE.md below knowledge/ and scratch/
-    - 分野 / トピック names are kebab-case; 分野 has only README.md and topics.yaml
+    - knowledge/{分野}/{単元}/{トピック}/ matches knowledge/curriculum.yaml (generated copy of the
+      root learning/curriculum.yaml); 分野 and 単元 folders have only README.md
     - each トピック has README.md with frontmatter authors / created / updated
     - トピック files are README.md, NN-{slug}.md, QA.md, index.html and assets/ only
-    - topics.yaml slugs match the トピック folders; every 分野 is listed in knowledge/README.md
-    - the marker section of each 分野 README matches topics.yaml (tools/build_index.py)
+    - the generated lists in knowledge/README.md, 分野 and 単元 READMEs match curriculum.yaml (tools/build_index.py)
+    - warn: topics in knowledge/inbox/ (not yet registered in the root SSOT)
     - relative Markdown links resolve (root *.md, knowledge/, scratch/)
     - scratch/ holds only YYYY-MM/ folders; each memo has author / date / status
     - warn: scratch month folders two or more months before the current month
@@ -48,7 +49,8 @@ KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BODY_FILE = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
 MONTH = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
 TOPIC_EXTRA = {"README.md", "QA.md", "index.html", "assets"}
-DOMAIN_FILES = {"README.md", build_index.TOPICS_FILE}
+KNOWLEDGE_FILES = {"README.md", "AGENTS.md", "CLAUDE.md", build_index.CURRICULUM_FILE}
+UNREGISTERED = "curriculum.yaml に無いフォルダ。新しいトピックは knowledge/inbox/ に置き、ルートの learning/curriculum.yaml に登録してから移す"
 TOPIC_KEYS = ("authors", "created", "updated")
 SCRATCH_STATUSES = {"open", "done"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
@@ -123,19 +125,68 @@ class Linter:
 
     def check_knowledge(self):
         knowledge = self.root / "knowledge"
-        index_text = (knowledge / "README.md").read_text(encoding="utf-8") if (knowledge / "README.md").exists() else ""
-        for domain in build_index.domain_dirs(knowledge):
-            if not KEBAB.match(domain.name):
-                self.err(domain, 0, "分野フォルダ名は英小文字のケバブケースにする")
-            if f"]({domain.name}/README.md)" not in index_text:
-                self.err(knowledge / "README.md", 0, f"分野 {domain.name} が分野の一覧に無い")
-            for path in self.children(domain):
-                if path.is_file() and path.name not in DOMAIN_FILES:
-                    self.err(path, 0, "分野フォルダには README.md と topics.yaml だけを置く")
-            topic_dirs = [p for p in self.children(domain) if p.is_dir()]
-            for topic in topic_dirs:
-                self.check_topic(topic)
-            self.check_topic_index(domain, [p.name for p in topic_dirs])
+        try:
+            domains = build_index.load_curriculum(knowledge)
+        except (OSError, ValueError, yaml.YAMLError) as e:
+            self.err(knowledge / build_index.CURRICULUM_FILE, 0, f"生成コピーが読めない（ルートで `just sync`）: {e}")
+            return
+        for path in self.children(knowledge):
+            if path.is_file() and path.name not in KNOWLEDGE_FILES:
+                self.err(path, 0, "knowledge/ 直下のファイルは README.md・AGENTS.md・CLAUDE.md・curriculum.yaml だけ")
+        expected = {d["slug"]: d for d in domains}
+        folders = [p for p in self.children(knowledge) if p.is_dir() and p.name != build_index.INBOX]
+        for slug in [s for s in expected if not (knowledge / s).is_dir()]:
+            self.err(knowledge / build_index.CURRICULUM_FILE, 0, f"分野 {slug} のフォルダが無い")
+        for domain in folders:
+            if domain.name not in expected:
+                self.err(domain, 0, UNREGISTERED)
+                continue
+            self.check_level(domain, expected[domain.name]["units"], "単元")
+            for unit in [p for p in self.children(domain) if p.is_dir()]:
+                u = next((u for u in expected[domain.name]["units"] if u["slug"] == unit.name), None)
+                if u is None:
+                    continue
+                self.check_level(unit, u["topics"], "トピック")
+                for topic in [p for p in self.children(unit) if p.is_dir()]:
+                    self.check_topic(topic)
+        self.check_inbox(knowledge / build_index.INBOX)
+        self.check_generated(domains, knowledge)
+
+    def check_level(self, folder, entries, label):
+        """分野 / 単元 folder: only README.md as a file, and sub-folders == curriculum entries."""
+        for path in self.children(folder):
+            if path.is_file() and path.name != "README.md":
+                self.err(path, 0, f"{label}の親フォルダには README.md だけを置く")
+        names = {p.name for p in self.children(folder) if p.is_dir()}
+        slugs = [e["slug"] for e in entries]
+        for slug in [s for s in slugs if s not in names]:
+            self.err(folder, 0, f"{label} {slug} のフォルダが無い（curriculum.yaml にはある）")
+        for name in sorted(names - set(slugs)):
+            self.err(folder / name, 0, UNREGISTERED)
+
+    def check_inbox(self, inbox):
+        if not inbox.is_dir():
+            return
+        for path in self.children(inbox):
+            if path.is_file():
+                if path.name != "README.md":
+                    self.err(path, 0, "inbox/ 直下には README.md とトピックフォルダだけを置く")
+                continue
+            self.warn(path, 0, "正本に未登録のトピック。ルートの learning/curriculum.yaml に登録して移す")
+            self.check_topic(path)
+
+    def check_generated(self, domains, knowledge):
+        for readme, body, _ in build_index.targets(domains, knowledge):
+            if not readme.exists():
+                if readme.parent.is_dir():
+                    self.err(readme, 0, "必須ファイル README.md が無い（`just index` で生成する）")
+                continue
+            text = readme.read_text(encoding="utf-8")
+            new = build_index.apply(text, body)
+            if new is None:
+                self.err(readme, 0, f"マーカー {build_index.START} / {build_index.END} が無い")
+            elif new != text:
+                self.err(readme, 0, "一覧が curriculum.yaml とずれている（`just index` で再生成する）")
 
     def check_topic(self, topic):
         if not KEBAB.match(topic.name):
@@ -175,35 +226,6 @@ class Linter:
             if image.is_file() and image.suffix.lower() in IMAGE_EXT:
                 if image.relative_to(topic).as_posix() not in unquote(texts):
                     self.warn(image, 0, "どこからも参照されていない画像")
-
-    def check_topic_index(self, domain, folders):
-        topics_file = domain / build_index.TOPICS_FILE
-        if not topics_file.exists():
-            self.err(domain, 0, f"必須ファイル {build_index.TOPICS_FILE} が無い")
-            return
-        try:
-            topics = build_index.load_topics(domain)
-        except (ValueError, yaml.YAMLError) as e:
-            self.err(topics_file, 0, str(e))
-            return
-        slugs = [t["slug"] for t in topics]
-        for slug in sorted({s for s in slugs if slugs.count(s) > 1}):
-            self.err(topics_file, 0, f"slug {slug} が重複している")
-        for slug in sorted(set(slugs) - set(folders)):
-            self.err(topics_file, 0, f"slug {slug} のトピックフォルダが無い")
-        for name in sorted(set(folders) - set(slugs)):
-            self.err(topics_file, 0, f"トピック {name} が topics.yaml に無い")
-
-        readme = domain / "README.md"
-        if not readme.exists():
-            self.err(domain, 0, "必須ファイル README.md が無い")
-            return
-        text = readme.read_text(encoding="utf-8")
-        new = build_index.apply(text, topics)
-        if new is None:
-            self.err(readme, 0, f"マーカー {build_index.START} / {build_index.END} が無い")
-        elif new != text:
-            self.err(readme, 0, "トピック一覧が topics.yaml とずれている（`just index` で再生成する）")
 
     def check_scratch(self):
         scratch = self.root / "scratch"
