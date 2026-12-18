@@ -9,6 +9,7 @@
 <!-- 一覧は curriculum.yaml（生成コピー）から `just index` で生成する。手で編集しない -->
 <!-- topics:start -->
 - [db](db/README.md) — データベース: データベースの仕組みと設計（共通の基礎・PostgreSQL・NoSQL・Redis 系）
+- [linux](linux/README.md) — Linux: Linux の根本の仕組み（カーネルとプロセス・メモリ・ファイル・権限と隔離・ネットワーク・起動）。コマンドの使い方ではなく、コンテナや Kubernetes の土台になる仕組みを学ぶ
 - [infra](infra/README.md) — インフラ: インフラとその運用（コンテナ基盤・クラウドのマネージドサービス）
 - [backend](backend/README.md) — バックエンド: サーバーサイドの設計と運用
 <!-- topics:end -->

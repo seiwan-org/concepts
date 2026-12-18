@@ -6,5 +6,5 @@
 <!-- topics:start -->
 | 順 | トピック | 内容 | 前提 |
 | --- | --- | --- | --- |
-| 1 | [graceful-shutdown](graceful-shutdown/README.md) | グレースフルシャットダウン（シグナル・HTTP サーバーとワーカーの止め方・後片付けの順序・Kubernetes / ECS / Container Apps・タイムアウトの予算） | `concepts/infra/container/linux-container-k8s` |
+| 1 | [graceful-shutdown](graceful-shutdown/README.md) | グレースフルシャットダウン（シグナル・HTTP サーバーとワーカーの止め方・後片付けの順序・Kubernetes / ECS / Container Apps・タイムアウトの予算） | `concepts/infra/container/linux-container-k8s`・`concepts/linux/kernel/signal` |
 <!-- topics:end -->

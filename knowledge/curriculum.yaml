@@ -57,6 +57,97 @@ domains:
     - slug: valkey
       title: Valkey
       summary: Valkey（Redis からの分岐の経緯・互換性と違い・バージョンごとの改良・マネージドサービス）
+- slug: linux
+  title: Linux
+  summary: Linux の根本の仕組み（カーネルとプロセス・メモリ・ファイル・権限と隔離・ネットワーク・起動）。コマンドの使い方ではなく、コンテナや Kubernetes の土台になる仕組みを学ぶ
+  units:
+  - slug: kernel
+    title: カーネルとプロセス
+    topics:
+    - slug: kernel-userspace
+      title: カーネルとユーザー空間
+      summary: カーネルとユーザー空間（特権モード・システムコール・libc・カーネルが握る資源・「OS が何をしているか」の全体像）
+    - slug: process
+      title: プロセスとスレッド
+      summary: プロセスとスレッド（fork / exec・親子関係・プロセスの状態・ゾンビと孤児・PID 1 の役目・スレッドとの違い）
+    - slug: signal
+      title: シグナル
+      summary: シグナル（送られ方と届き方・既定の動作とハンドラ・SIGTERM / SIGKILL / SIGCHLD・PID 1 とシグナル・終了コード）
+    - slug: scheduler
+      title: スケジューラと CPU 時間
+      summary: スケジューラと CPU 時間（実行可能キュー・EEVDF / CFS・nice と重み・コンテキストスイッチ・load average・CPU 制限の実体）
+  - slug: memory
+    title: メモリ
+    topics:
+    - slug: virtual-memory
+      title: 仮想メモリ
+      summary: 仮想メモリ（アドレス空間・ページとページテーブル・ページフォルト・mmap・共有ライブラリ・Copy-on-Write・RSS / VSZ の意味）
+      requires:
+      - concepts/linux/kernel/process
+    - slug: page-cache-oom
+      title: ページキャッシュとメモリ不足
+      summary: ページキャッシュとメモリ不足（ページキャッシュ・回収（reclaim）・swap・「空きメモリ」の読み方・OOM killer の選び方）
+  - slug: filesystem
+    title: ファイルとストレージ
+    topics:
+    - slug: file-descriptor
+      title: ファイルディスクリプタと「すべてはファイル」
+      summary: ファイルディスクリプタと「すべてはファイル」（fd・標準入出力とリダイレクト・パイプ・ソケット・fd の継承・/proc と /sys）
+      requires:
+      - concepts/linux/kernel/process
+    - slug: vfs-mount
+      title: VFS とマウント
+      summary: VFS とマウント（inode と dentry・ハードリンクとシンボリックリンク・マウントの木・bind mount・tmpfs・overlayfs・chroot / pivot_root）
+    - slug: io-model
+      title: I/O の仕組み
+      summary: I/O の仕組み（ブロッキングとノンブロッキング・select / epoll・io_uring・ページキャッシュ経由の書き込みと fsync・ブロックデバイス）
+      requires:
+      - concepts/linux/memory/page-cache-oom
+  - slug: isolation
+    title: 権限と隔離
+    topics:
+    - slug: users-permissions
+      title: ユーザーと権限
+      summary: ユーザーと権限（UID / GID・パーミッション・setuid・root の特別扱い・capabilities による root 権限の分割）
+      requires:
+      - concepts/linux/filesystem/vfs-mount
+    - slug: namespace
+      title: namespace
+      summary: namespace（種類ごとに何が分かれるか・clone / unshare / setns・PID / mount / network / user namespace・/proc から見える姿）
+      requires:
+      - concepts/linux/kernel/process
+      - concepts/linux/filesystem/vfs-mount
+    - slug: cgroup
+      title: cgroup
+      summary: cgroup（cgroup v2 の木・コントローラ・CPU の重みと上限・メモリの上限と OOM・I/O と PID 数の制限・systemd との関係）
+      requires:
+      - concepts/linux/kernel/scheduler
+      - concepts/linux/memory/page-cache-oom
+    - slug: seccomp-lsm
+      title: seccomp と LSM
+      summary: seccomp と LSM（システムコールの絞り込み・AppArmor / SELinux・no_new_privs・多層で操作を絞る考え方）
+  - slug: network
+    title: ネットワーク
+    topics:
+    - slug: socket-stack
+      title: ソケットとネットワークスタック
+      summary: ソケットとネットワークスタック（ソケットと fd・TCP の状態とバックログ・カーネル内のパケットの通り道・ポートと bind・ループバック）
+      requires:
+      - concepts/linux/filesystem/file-descriptor
+    - slug: virtual-network
+      title: 仮想ネットワークと netfilter
+      summary: 仮想ネットワークと netfilter（network namespace・veth・bridge・ルーティング・netfilter / iptables / nftables・NAT・コンテナ間通信の実体）
+      requires:
+      - concepts/linux/isolation/namespace
+  - slug: boot
+    title: 起動とサービス管理
+    topics:
+    - slug: boot-systemd
+      title: 起動の流れと systemd
+      summary: 起動の流れと systemd（ブートローダ・カーネル・initramfs・PID 1・unit と依存関係・サービスの停止とシグナル・cgroup によるサービス管理・journald）
+      requires:
+      - concepts/linux/kernel/signal
+      - concepts/linux/isolation/cgroup
 - slug: infra
   title: インフラ
   summary: インフラとその運用（コンテナ基盤・クラウドのマネージドサービス）
@@ -67,6 +158,9 @@ domains:
     - slug: linux-container-k8s
       title: Linux・コンテナ・Kubernetes の繋がり
       summary: Linux・コンテナ・Kubernetes の繋がり（namespace・cgroup・OCI ランタイム・CRI・Pod とリソース制限の実体）
+      requires:
+      - concepts/linux/isolation/namespace
+      - concepts/linux/isolation/cgroup
     - slug: ecs-task
       title: ECS タスク
       summary: Amazon ECS のタスク（タスク定義・サービスとクラスタとの関係・起動タイプ・ライフサイクル・ネットワーク・IAM ロール）
@@ -82,3 +176,4 @@ domains:
       summary: グレースフルシャットダウン（シグナル・HTTP サーバーとワーカーの止め方・後片付けの順序・Kubernetes / ECS / Container Apps・タイムアウトの予算）
       requires:
       - concepts/infra/container/linux-container-k8s
+      - concepts/linux/kernel/signal
