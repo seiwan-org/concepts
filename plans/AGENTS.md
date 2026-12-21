@@ -60,4 +60,5 @@
 | `knowledge-topic` | 長期の解説トピックを `knowledge/{分野}/{単元}/{トピック}/` に作る・書き足す |
 | `diagram` | 図の形式（Mermaid・画像・`index.html`）を選び、GitHub と VS Code で崩れない Mermaid を書く |
 | `imagegen-cli` | 画像を生成する（課金あり。依頼か了承があるときだけ） |
-| `interactive-learning` | ブラウザで解くクイズ・読み物を作る |
+
+教材を読む・テストする学習の仕組み（`interactive-learning` スキルと進捗の記録）はこのリポジトリには無く、親リポジトリ engineer-learn のルートを開いて使う。
