@@ -1,7 +1,7 @@
 ---
 authors: [seiwan]
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-21
 ---
 
 # Redis の仕組み（シングルスレッド・Cluster・原子性）
@@ -30,10 +30,13 @@ Redis を設計で使うときに効いてくる内部の仕組みを、一段�
 
 ## 読む順番
 
-1. [01-overview.md](01-overview.md): Redis の特徴の全体像(シングルスレッド、データ構造、永続化、レプリケーション、Sentinel、Eviction、Pub/Sub・Stream)
-2. [02-cluster.md](02-cluster.md): Redis Cluster(ハッシュスロット、リダイレクト、ハッシュタグ、フェイルオーバー、制約)
-3. [03-scripting.md](03-scripting.md): 原子性の道具箱(MULTI/EXEC、WATCH、Lua スクリプト、Redis Functions)
-4. [QA.md](QA.md): 質問と回答のログ
+| 順番 | ドキュメント | 内容 |
+| --- | --- | --- |
+| 01 | [Redis の特徴(全体像)](./01-overview.md) | シングルスレッド、データ構造、永続化、レプリケーション、Sentinel、Eviction、Pub/Sub・Stream |
+| 02 | [Redis Cluster](./02-cluster.md) | ハッシュスロット、リダイレクト、ハッシュタグ、フェイルオーバー、制約 |
+| 03 | [原子性の道具箱](./03-scripting.md) | MULTI/EXEC、WATCH、Lua スクリプト、Redis Functions |
+
+質問と回答のログは [QA.md](QA.md) にある。
 
 ## 前提バージョン
 

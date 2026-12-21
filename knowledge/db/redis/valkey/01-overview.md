@@ -1,5 +1,8 @@
 # 01. Valkey の全体像
 
+対象: Redis の基本（シングルスレッド実行・データ構造・永続化・Cluster・Lua）を分かっている人
+ゴール: Valkey が生まれた経緯と Redis との互換性・違いを説明し、マネージドサービスで Redis と Valkey のどちらを使うか判断できるようになる
+
 Redis の基本(シングルスレッド実行、データ構造、永続化、Cluster、Lua)は分かっている前提で、**「Valkey ならではの点」** に絞って整理する。
 共通部分は [../internals/01-overview.md](../internals/01-overview.md) を参照。
 

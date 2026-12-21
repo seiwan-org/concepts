@@ -1,5 +1,8 @@
 # 03. 原子性の道具箱 — MULTI/EXEC、WATCH、Lua、Functions
 
+対象: [Redis の特徴(全体像)](./01-overview.md) を読んだ人
+ゴール: MULTI/EXEC・WATCH・Lua スクリプト・Redis Functions の違いを説明し、割り込まれずに処理したい場面で使い分けられるようになる
+
 Redis で「複数の操作をまとめて、他のクライアントに割り込まれずに実行したい」ときの選択肢を整理する。
 主役は **Lua スクリプト** と、その後継の **Redis Functions**。
 

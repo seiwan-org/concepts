@@ -1,7 +1,7 @@
 ---
 authors: [seiwan]
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-21
 ---
 
 # PostgreSQL の全体像（権限・拡張・負荷対策・レプリカ）
@@ -31,12 +31,14 @@ PostgreSQL の機能を、システム設計で使う順に一通り押さえる
 
 ## 読む順番
 
-1. [01-overview.md](01-overview.md): 全体像(プロセス、MVCC、WAL、VACUUM)。以降の章の土台
-2. [02-roles-and-privileges.md](02-roles-and-privileges.md): ロールと権限。サービス間・人の権限をどう分けるか
-3. [03-row-level-security.md](03-row-level-security.md): Row Level Security。マルチテナントの行分離と落とし穴
-4. [04-pg-trgm.md](04-pg-trgm.md): pg_trgm。あいまい検索と、日本語での注意点
-5. [05-scaling-under-load.md](05-scaling-under-load.md): 負荷に耐える道具箱(接続プール、インデックス、VACUUM、パーティション)
-6. [06-replication.md](06-replication.md): レプリカ(物理・論理、同期、遅延、フェイルオーバー)
+| 順番 | ドキュメント | 内容 |
+| --- | --- | --- |
+| 01 | [PostgreSQL の全体像](./01-overview.md) | プロセス、MVCC、WAL、VACUUM。以降の章の土台 |
+| 02 | [ロールと権限](./02-roles-and-privileges.md) | サービス間・人の権限をどう分けるか |
+| 03 | [Row Level Security(RLS)](./03-row-level-security.md) | マルチテナントの行分離と落とし穴 |
+| 04 | [pg_trgm](./04-pg-trgm.md) | あいまい検索と、日本語での注意点 |
+| 05 | [負荷に耐える道具箱](./05-scaling-under-load.md) | 接続プール、インデックス、VACUUM、パーティション |
+| 06 | [レプリケーション](./06-replication.md) | 物理・論理、同期、遅延、フェイルオーバー |
 
 ## 設計サンプル(読み解き)
 

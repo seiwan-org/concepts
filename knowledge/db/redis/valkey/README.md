@@ -1,7 +1,7 @@
 ---
 authors: [seiwan]
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-21
 ---
 
 # Valkey
@@ -32,7 +32,9 @@ updated: 2026-12-06
 
 ## 読む順番
 
-1. [01-overview.md](01-overview.md): Valkey の全体像(誕生の経緯、Redis との互換性と違い、バージョンごとの改良、マネージドサービス)
+| 順番 | ドキュメント | 内容 |
+| --- | --- | --- |
+| 01 | [Valkey の全体像](./01-overview.md) | 誕生の経緯、Redis との互換性と違い、バージョンごとの改良、マネージドサービス |
 
 Valkey の土台(シングルスレッド実行、データ構造、永続化、Cluster、Lua)は Redis と共通なので、先に Redis のドキュメントを読むとよい。
 
