@@ -35,8 +35,9 @@ description: Creates or extends a long-lived, systematic explanation topic under
 
 ### 3. 書く
 
-- 新規トピック: `knowledge/{分野}/{単元}/{トピック}/README.md`（frontmatter は `authors`・`created`・`updated` の3つだけ）と `NN-{slug}.md` を作る。1ファイルで足りるなら README だけでよい。
-- 追記: 次の番号で `NN-{slug}.md` を足し、README の目次と `updated` を更新する。自分が `authors` にいなければ追加する。新しい章が既存の章の節を掘り下げるものなら、その節の末尾から新しい章へ1行リンクを張る。
+- 新規トピック: `knowledge/{分野}/{単元}/{トピック}/README.md`（frontmatter は `authors`・`created`・`updated` の3つだけ。本文は H1・1〜2文の説明・`| 順番 | ドキュメント | 内容 |` の目次表）と `NN-{slug}.md` を作る。1章だけでも本文は `01-{slug}.md` に書き、README には書かない。章をまだ書かないときは、目次表に `（未執筆）` の行で予定を書く（未執筆トピック）。
+- 章ファイル: 1行目に H1、その直後に `対象: `・`ゴール: ` の行、節は `## ` 見出し。用語を引けるようにしたいときは章末に `## 用語`（`- **{語}**: {定義}`）を置く。使ってよい Markdown 要素と書式の細部は knowledge/AGENTS.md「本文の書き方」。
+- 追記: 次の番号で `NN-{slug}.md` を足し、README の目次表に行を足して `updated` を更新する。既存の章の slug（`NN-` の後ろ）は変えない（学習記録が切れる）。自分が `authors` にいなければ追加する。新しい章が既存の章の節を掘り下げるものなら、その節の末尾から新しい章へ1行リンクを張る。
 - 依頼者が `authors` にいないトピックを大きく書き換えるときは、先に確認する（ルート AGENTS.md「ガードレール」）。
 - 図が要る箇所は diagram スキルを使う（形式の選び方・置き場所もそちら）。
 - 調べた事実の出典は本文中に URL で残す。

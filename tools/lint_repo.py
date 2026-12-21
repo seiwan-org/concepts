@@ -19,6 +19,12 @@ Checks:
       root learning/curriculum.yaml); 分野 and 単元 folders have only README.md
     - each トピック has README.md with frontmatter authors / created / updated
     - トピック files are README.md, NN-{slug}.md, QA.md, index.html and assets/ only
+    - chapters (NN-{slug}.md): no frontmatter, line 1 is the only H1 outside code fences, then
+      `対象: ` and `ゴール: ` lines; slugs are unique in the topic; an optional `## 用語` section is
+      the last `## ` section and holds only `- **{語}**: {定義}` lines
+    - トピック README has one `| 順番 | ドキュメント | 内容 |` table; its links match the
+      NN-*.md files in file order; rows without a link start with （未執筆）(a topic with no
+      chapter is unwritten)
     - the generated lists in knowledge/README.md, 分野 and 単元 READMEs match curriculum.yaml (tools/build_index.py)
     - warn: topics in knowledge/inbox/ (not yet registered in the root SSOT)
     - relative Markdown links resolve (root *.md, knowledge/, scratch/)
@@ -57,6 +63,11 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
+TOC_HEADER = "| 順番 | ドキュメント | 内容 |"
+TOC_LINK_RE = re.compile(r"^\[[^\]]+\]\((?:\./)?(\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md)\)$")
+UNWRITTEN = "（未執筆）"
+GLOSSARY = "## 用語"
+GLOSSARY_ITEM_RE = re.compile(r"^- \*\*[^*]+\*\*: \S")
 
 
 class Linter:
@@ -211,7 +222,85 @@ class Linter:
             if path.is_file() and BODY_FILE.match(path.name):
                 continue
             self.err(path, 0, "トピックに置けるのは README.md・NN-{slug}.md・QA.md・index.html・assets/ だけ")
+        chapters = sorted(p for p in self.children(topic) if p.is_file() and BODY_FILE.match(p.name))
+        slugs = {}
+        for chapter in chapters:
+            self.check_chapter(chapter)
+            slug = chapter.stem[3:]
+            if slug in slugs:
+                self.err(chapter, 0, f"章の slug が {slugs[slug]} と重なる（章 ID はトピック内で一意にする）")
+            slugs.setdefault(slug, chapter.name)
+        if readme.exists():
+            self.check_toc(readme, [c.name for c in chapters])
         self.check_assets(topic)
+
+    @staticmethod
+    def outside_fences(lines):
+        """Yield (line_no, line) for lines outside code fences."""
+        in_fence = False
+        for no, line in enumerate(lines, 1):
+            if FENCE_RE.match(line):
+                in_fence = not in_fence
+                continue
+            if not in_fence:
+                yield no, line
+
+    def check_chapter(self, path):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if not lines or not lines[0].startswith("# "):
+            msg = "章に frontmatter は付けない。1行目を H1 にする" if lines and lines[0] == "---" else "1行目を H1（`# 章の表示名`）にする"
+            self.err(path, 1, msg)
+        for no, line in self.outside_fences(lines):
+            if no > 1 and line.startswith("# "):
+                self.err(path, no, "H1 は1行目の1つだけにする（節は `## `）")
+        head = [(no, l) for no, l in enumerate(lines[1:], 2) if l.strip()][:2]
+        for i, (prefix, label) in enumerate((("対象: ", "対象"), ("ゴール: ", "ゴール"))):
+            if len(head) <= i or not head[i][1].startswith(prefix) or not head[i][1][len(prefix):].strip():
+                self.err(path, head[i][0] if len(head) > i else 1,
+                         f"「{label}: …」の行が無い。H1 の直後に「対象: …」「ゴール: …」をこの順で置く（knowledge/AGENTS.md「本文の書き方」）")
+                break
+        sections = [(no, l) for no, l in self.outside_fences(lines) if l.startswith("## ")]
+        for k, (no, line) in enumerate(sections):
+            if line.strip() != GLOSSARY:
+                continue
+            if k != len(sections) - 1:
+                self.err(path, no, "`## 用語` は章の最後の `## ` 節にする")
+                continue
+            for item_no, item in enumerate(lines[no:], no + 1):
+                if item.strip() and not GLOSSARY_ITEM_RE.match(item):
+                    self.err(path, item_no, "`## 用語` の中身は `- **{語}**: {定義}` の行だけにする")
+
+    def check_toc(self, readme, chapters):
+        lines = readme.read_text(encoding="utf-8").splitlines()
+        headers = [no for no, l in self.outside_fences(lines) if l.strip() == TOC_HEADER]
+        if len(headers) != 1:
+            self.err(readme, headers[1] if headers else 0,
+                     f"目次の表（`{TOC_HEADER}`）を1つだけ置く（knowledge/AGENTS.md「README.md の本文」）")
+            return
+        linked = []
+        for no, line in enumerate(lines[headers[0] + 1:], headers[0] + 2):
+            if not line.startswith("|"):
+                break
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) != 3:
+                self.err(readme, no, "目次の行は「順番・ドキュメント・内容」の3列にする")
+                continue
+            if not cells[0].isdigit():
+                self.err(readme, no, "目次の順番は数字にする")
+            if m := TOC_LINK_RE.match(cells[1]):
+                linked.append((no, m.group(1)))
+            elif not cells[1].startswith(UNWRITTEN):
+                self.err(readme, no, f"目次のドキュメント欄は章ファイルへのリンク1つか、{UNWRITTEN} で始まる予定にする")
+        names = [name for _, name in linked]
+        for name in sorted(set(chapters) - set(names)):
+            self.err(readme, headers[0], f"目次の表に {name} の行が無い")
+        for no, name in linked:
+            if name not in chapters:
+                self.err(readme, no, f"目次のリンク先 {name} が無い")
+        if [n for n in names if n in chapters] != [c for c in chapters if c in names]:
+            self.err(readme, headers[0], "目次の章はファイル名の順に並べる")
+        if len(set(names)) != len(names):
+            self.err(readme, headers[0], "目次の表に同じ章が2回ある")
 
     def check_assets(self, topic):
         assets = topic / "assets"
